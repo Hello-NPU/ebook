@@ -5,6 +5,6 @@
 - [03. Model Optimization: NPU 100% 활용하기](https://wikidocs.net/504044)
 - [04. Low Precision & Quantization: 성능과 효율 사이](https://wikidocs.net/504045)
 - [05. RBLN SDK 시작하기: Hello, NPU!](https://wikidocs.net/504046)
-- 06. NPU SW Architecture
+- [06. NPU SW Architecture](https://wikidocs.net/504060)
 
 원고가 아직 없는 장은 목차 자리만 먼저 만들어 두었으며, 세미나 발표 내용을 바탕으로 채웁니다.

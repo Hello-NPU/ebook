@@ -245,7 +245,7 @@ KV 캐시를 줄인다는 기법들은 줄이는 대상이 서로 다릅니다.
 - **PagedAttention**: 토큰 하나의 KV 크기를 줄이지 않습니다. KV를 고정 크기 블록으로 나누어 필요할 때 할당하므로, 최대 길이만큼 미리 예약하던 공간의 낭비가 줄어듭니다. 같은 메모리에 더 많은 요청을 넣을 여지가 생깁니다.
 - **Prefix caching**: 공통 prefix의 Prefill과 저장을 공유합니다. 새 토큰이 그 prefix를 Attention에서 참조하는 비용은 남습니다.
 
-PagedAttention의 블록 관리와 Prefix caching의 동작은 [10. LLM과 vLLM 이해하기](https://wikidocs.net/504050)에서 자세히 다룹니다.
+PagedAttention의 블록 관리와 Prefix caching의 동작은 [10. LLM과 vLLM 이해하기](https://wikidocs.net/504064)에서 자세히 다룹니다.
 
 ### 4.5 이미지와 영상 입력
 
