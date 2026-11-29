@@ -1,0 +1,2844 @@
+{
+  "schema_version": 1,
+  "prepared_date": "2026-11-29",
+  "description": "Historical measurements from completed experiments; not newly rerun. Source file hashes refer to the original local records. Export contains selected measurements, not a full runnable dataset.",
+  "clip": {
+    "npu_measurement_utc": "2026-11-04T07:21:24.937441+00:00",
+    "gpu_measurement_utc": "2026-11-05T02:16:53.312024+00:00",
+    "model": {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "weights": "pytorch_model.bin"
+    },
+    "npu_host_environment": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "packages": {
+        "torch": "2.9.0+cpu",
+        "transformers": "4.57.6",
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "optimum-rbln": "0.10.1",
+        "rebel-compiler": "0.10.1",
+        "huggingface-hub": "0.36.2"
+      },
+      "rbln_smi_available": true,
+      "npu_name": "RBLN-CA22",
+      "cpu_name": "AMD EPYC 9254 24-Core Processor",
+      "cpu_affinity_count": 6,
+      "torch_interop_threads": 6
+    },
+    "gpu_host_environment": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "packages": {
+        "torch": "2.9.0+cu128",
+        "transformers": "4.57.6",
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "optimum-rbln": null,
+        "rebel-compiler": null,
+        "huggingface-hub": "0.36.2"
+      },
+      "rbln_smi_available": false,
+      "cpu_name": "AMD Ryzen 9 7950X 16-Core Processor",
+      "gpu_name": "NVIDIA RTX A5000",
+      "gpu_count_used": 1,
+      "cuda_version": "12.8",
+      "visible_physical_gpu": "1",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "torch_interop_threads": 6,
+      "float32_matmul_tf32": false,
+      "cudnn_tf32": false
+    },
+    "npu_policy": {
+      "cpu_threads": 4,
+      "npu_host_threads": 3,
+      "warmup_calls": 10,
+      "measured_rounds": 10,
+      "cached_search_repeats": 100,
+      "workloads": {
+        "whole": [
+          "U01:whole",
+          "U02:whole",
+          "U03:whole",
+          "U04:whole",
+          "U05:whole",
+          "U06:whole",
+          "U08:whole",
+          "U09:whole",
+          "U11:whole",
+          "U12:whole",
+          "U13:whole",
+          "U15:whole",
+          "U16:whole",
+          "U17:whole",
+          "U18:whole",
+          "U19:whole",
+          "U20:whole",
+          "U22:whole",
+          "U23:whole",
+          "U24:whole"
+        ],
+        "focused": [
+          "U01:form",
+          "U02:form",
+          "U03:form",
+          "U04:form",
+          "U05:form",
+          "U06:form",
+          "U08:form",
+          "U09:form",
+          "U11:form",
+          "U12:form",
+          "U13:form",
+          "U15:form",
+          "U16:form",
+          "U17:form",
+          "U18:form",
+          "U19:form",
+          "U20:form",
+          "U22:form",
+          "U23:form",
+          "U24:form",
+          "U01:surface",
+          "U02:surface",
+          "U03:surface",
+          "U04:surface",
+          "U05:surface",
+          "U06:surface",
+          "U08:surface",
+          "U09:surface",
+          "U11:surface",
+          "U12:surface",
+          "U13:surface",
+          "U15:surface",
+          "U16:surface",
+          "U17:surface",
+          "U18:surface",
+          "U19:surface",
+          "U20:surface",
+          "U22:surface",
+          "U23:surface",
+          "U24:surface",
+          "U01:assembly",
+          "U02:assembly",
+          "U03:assembly",
+          "U04:assembly",
+          "U05:assembly",
+          "U06:assembly",
+          "U08:assembly",
+          "U09:assembly",
+          "U11:assembly",
+          "U12:assembly",
+          "U13:assembly",
+          "U15:assembly",
+          "U16:assembly",
+          "U17:assembly",
+          "U18:assembly",
+          "U19:assembly",
+          "U20:assembly",
+          "U22:assembly",
+          "U23:assembly",
+          "U24:assembly"
+        ]
+      },
+      "scope": "CPU and NPU receive identical inputs within each workload. Whole: 20 photos; focused: 60 axis regions from the same 20 products, three times the image count. Ten paired rounds alternate device and workload order. Encoder includes transfer, normalization and validation; registration additionally reads/decodes original files, crops and preprocesses. Excludes model loading, compilation, query encoding and manual annotation. Filesystem cache uncontrolled/likely warm."
+    },
+    "gpu_policy": {
+      "batch_size": 1,
+      "dtype": "float32",
+      "tf32": false,
+      "cpu_threads": 4,
+      "gpu_host_threads": 3,
+      "interop_threads": 6,
+      "affinity_cpu_count": 6,
+      "warmup_calls": 10,
+      "measured_rounds": 10,
+      "same_images_and_preprocessing": "v6 whole=20 and focused=60; all 92 views for output consistency",
+      "comparison_limits": "GPU/new CPU host differs from prior EPYC/NPU host. No network transfer included. No claimed power efficiency."
+    },
+    "npu_timing_scope": "CPU and NPU receive identical inputs within each workload. Whole: 20 photos; focused: 60 axis regions from the same 20 products, three times the image count. Ten paired rounds alternate device and workload order. Encoder includes transfer, normalization and validation; registration additionally reads/decodes original files, crops and preprocesses. Excludes model loading, compilation, query encoding and manual annotation. Filesystem cache uncontrolled/likely warm.",
+    "gpu_timing_scope": "Same frozen v6 photos and tensors. Encoder includes CPU-to-GPU input transfer, output-to-CPU transfer, normalization and validation. Registration additionally reads, decodes, crops and preprocesses original images. CUDA is synchronized. Model loading, compilation and network transfer are excluded. Ten paired alternating CPU/GPU rounds after warmup. Filesystem cache uncontrolled/likely warm.",
+    "hardware_comparison": {
+      "status": "verified",
+      "rows": [
+        {
+          "label": "CPU · EPYC 9254",
+          "session": "previous-lab",
+          "host_cpu": "AMD EPYC 9254 24-Core Processor",
+          "measured_at": "2026-11-04T07:21:24.937441+00:00",
+          "model": {
+            "model_id": "openai/clip-vit-base-patch32",
+            "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+            "weights": "pytorch_model.bin"
+          },
+          "whole": {
+            "encoder_median_ms": 1043.7196628190577,
+            "registration_median_ms": 3237.626778660342
+          },
+          "focused": {
+            "encoder_median_ms": 4002.655544085428,
+            "registration_median_ms": 7445.425699930638
+          }
+        },
+        {
+          "label": "NPU · RBLN-CA22",
+          "session": "previous-lab",
+          "host_cpu": "AMD EPYC 9254 24-Core Processor",
+          "measured_at": "2026-11-04T07:21:24.937441+00:00",
+          "model": {
+            "model_id": "openai/clip-vit-base-patch32",
+            "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+            "weights": "pytorch_model.bin"
+          },
+          "whole": {
+            "encoder_median_ms": 164.40947260707617,
+            "registration_median_ms": 2145.6498748157173
+          },
+          "focused": {
+            "encoder_median_ms": 838.9164954423904,
+            "registration_median_ms": 4350.04865238443
+          }
+        },
+        {
+          "label": "CPU · Ryzen 9 7950X",
+          "session": "new-gpu-host",
+          "host_cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "measured_at": "2026-11-05T02:16:53.312024+00:00",
+          "model": {
+            "model_id": "openai/clip-vit-base-patch32",
+            "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+            "weights": "pytorch_model.bin"
+          },
+          "whole": {
+            "encoder_median_ms": 629.634671844542,
+            "registration_median_ms": 1810.4761610738933
+          },
+          "focused": {
+            "encoder_median_ms": 1889.04117513448,
+            "registration_median_ms": 4061.826281249523
+          }
+        },
+        {
+          "label": "GPU · RTX A5000 × 1",
+          "session": "new-gpu-host",
+          "host_cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "measured_at": "2026-11-05T02:16:53.312024+00:00",
+          "model": {
+            "model_id": "openai/clip-vit-base-patch32",
+            "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+            "weights": "pytorch_model.bin"
+          },
+          "whole": {
+            "encoder_median_ms": 49.3025123141706,
+            "registration_median_ms": 1220.2382474206388
+          },
+          "focused": {
+            "encoder_median_ms": 146.24194195494056,
+            "registration_median_ms": 2307.631706353277
+          }
+        }
+      ],
+      "batch_size": 1,
+      "measured_rounds": 10,
+      "whole_count": 20,
+      "focused_count": 60,
+      "limits": [
+        "GPU and new CPU run on Ryzen 9 7950X; prior lab CPU and NPU ran on EPYC 9254. Cross-host registration times include different host and storage performance.",
+        "These are separate measurement sessions, not simultaneous three-device measurements.",
+        "One RTX A5000 only; no multi-GPU aggregation.",
+        "Frozen curated data, not new preference-quality validation. No power-efficiency or manufacturing claim."
+      ],
+      "minimum_cpu_gpu_cosine": 0.999999999900993,
+      "sources": [
+        "results/experiment-v6-run01.json",
+        "results/gpu-comparison-v1.json"
+      ],
+      "gpu_model_load_seconds": 0.2625575615093112
+    },
+    "original_cpu_npu_seconds": {
+      "whole": {
+        "cpu": {
+          "encoder_seconds": [
+            1.5264312298968434,
+            1.495963571127504,
+            1.486277331598103,
+            1.0180199700407684,
+            1.0128066763281822,
+            1.0269844266586006,
+            1.0149667719379067,
+            1.046483676880598,
+            1.0409556487575173,
+            1.5157402092590928
+          ],
+          "registration_seconds": [
+            3.0231761932373047,
+            3.344124482013285,
+            3.2558635221794248,
+            3.15977949090302,
+            3.257096906658262,
+            3.2193900351412594,
+            3.4568737018853426,
+            2.9731283052824438,
+            3.097299835179001,
+            3.345509661361575
+          ],
+          "encoder_median_ms": 1043.7196628190577,
+          "registration_median_ms": 3237.626778660342
+        },
+        "npu": {
+          "encoder_seconds": [
+            0.2958343061618507,
+            0.29756526509299874,
+            0.2995746969245374,
+            0.15590125834569335,
+            0.15457090409472585,
+            0.16168697830289602,
+            0.16055264696478844,
+            0.1671319669112563,
+            0.15495976991951466,
+            0.2897386699914932
+          ],
+          "registration_seconds": [
+            2.1257255589589477,
+            2.2724977880716324,
+            2.0928688552230597,
+            2.163657478056848,
+            2.178440779913217,
+            2.1089543998241425,
+            2.3221020540222526,
+            2.1276422715745866,
+            2.0744804278947413,
+            2.1834115888923407
+          ],
+          "encoder_median_ms": 164.40947260707617,
+          "registration_median_ms": 2145.6498748157173
+        },
+        "input_count_per_round": 20,
+        "input_ids": [
+          "U01:whole",
+          "U02:whole",
+          "U03:whole",
+          "U04:whole",
+          "U05:whole",
+          "U06:whole",
+          "U08:whole",
+          "U09:whole",
+          "U11:whole",
+          "U12:whole",
+          "U13:whole",
+          "U15:whole",
+          "U16:whole",
+          "U17:whole",
+          "U18:whole",
+          "U19:whole",
+          "U20:whole",
+          "U22:whole",
+          "U23:whole",
+          "U24:whole"
+        ],
+        "encoder_speedup_cpu_over_npu": 6.348293965478824,
+        "registration_speedup_cpu_over_npu": 1.508925951368655
+      },
+      "focused": {
+        "cpu": {
+          "encoder_seconds": [
+            4.563674395903945,
+            4.488433795049787,
+            4.481683610007167,
+            3.5236274781636894,
+            3.062338741030544,
+            3.0846186890266836,
+            3.0869632102549076,
+            4.534792787395418,
+            3.1356563647277653,
+            4.569917025975883
+          ],
+          "registration_seconds": [
+            7.692323520313948,
+            7.403614847920835,
+            7.637762364000082,
+            7.487236551940441,
+            7.803564299829304,
+            6.901810101699084,
+            8.156323845963925,
+            7.37713451590389,
+            7.030762237031013,
+            6.933975353371352
+          ],
+          "encoder_median_ms": 4002.655544085428,
+          "registration_median_ms": 7445.425699930638
+        },
+        "npu": {
+          "encoder_seconds": [
+            0.8926924541592598,
+            0.8877187510952353,
+            0.8902631332166493,
+            0.8902737540192902,
+            0.48848666111007333,
+            0.46375620272010565,
+            0.8148003928363323,
+            0.8630325980484486,
+            0.4668403100222349,
+            0.8008223911747336
+          ],
+          "registration_seconds": [
+            4.256417560856789,
+            4.330052028875798,
+            4.297529030125588,
+            4.385399937164038,
+            4.31809190986678,
+            4.549719206057489,
+            4.370045275893062,
+            4.407599227037281,
+            4.277995774988085,
+            4.408102788962424
+          ],
+          "encoder_median_ms": 838.9164954423904,
+          "registration_median_ms": 4350.04865238443
+        },
+        "input_count_per_round": 60,
+        "input_ids": [
+          "U01:form",
+          "U02:form",
+          "U03:form",
+          "U04:form",
+          "U05:form",
+          "U06:form",
+          "U08:form",
+          "U09:form",
+          "U11:form",
+          "U12:form",
+          "U13:form",
+          "U15:form",
+          "U16:form",
+          "U17:form",
+          "U18:form",
+          "U19:form",
+          "U20:form",
+          "U22:form",
+          "U23:form",
+          "U24:form",
+          "U01:surface",
+          "U02:surface",
+          "U03:surface",
+          "U04:surface",
+          "U05:surface",
+          "U06:surface",
+          "U08:surface",
+          "U09:surface",
+          "U11:surface",
+          "U12:surface",
+          "U13:surface",
+          "U15:surface",
+          "U16:surface",
+          "U17:surface",
+          "U18:surface",
+          "U19:surface",
+          "U20:surface",
+          "U22:surface",
+          "U23:surface",
+          "U24:surface",
+          "U01:assembly",
+          "U02:assembly",
+          "U03:assembly",
+          "U04:assembly",
+          "U05:assembly",
+          "U06:assembly",
+          "U08:assembly",
+          "U09:assembly",
+          "U11:assembly",
+          "U12:assembly",
+          "U13:assembly",
+          "U15:assembly",
+          "U16:assembly",
+          "U17:assembly",
+          "U18:assembly",
+          "U19:assembly",
+          "U20:assembly",
+          "U22:assembly",
+          "U23:assembly",
+          "U24:assembly"
+        ],
+        "encoder_speedup_cpu_over_npu": 4.7712204561846,
+        "registration_speedup_cpu_over_npu": 1.7115729719136616
+      }
+    },
+    "original_same_host_cpu_gpu_seconds": {
+      "whole": {
+        "cpu": {
+          "encoder_seconds": [
+            0.6338600041344762,
+            0.632435574196279,
+            0.6366017963737249,
+            0.6293901475146413,
+            0.6314080310985446,
+            0.6287799291312695,
+            0.6295737670734525,
+            0.6296955766156316,
+            0.6288922885432839,
+            0.6286143036559224
+          ],
+          "registration_seconds": [
+            1.8108964478597045,
+            1.8117645289748907,
+            1.8100558742880821,
+            1.7973305629566312,
+            1.824093741364777,
+            1.8116035480052233,
+            1.8014188911765814,
+            1.8212224077433348,
+            1.805395258590579,
+            1.808109050616622
+          ],
+          "encoder_median_ms": 629.634671844542,
+          "encoder_quartiles_ms": [
+            629.0167532861233,
+            632.1786884218454
+          ],
+          "registration_median_ms": 1810.4761610738933,
+          "registration_quartiles_ms": [
+            1806.0737065970898,
+            1811.7242837324739
+          ]
+        },
+        "cuda": {
+          "encoder_seconds": [
+            0.045321096666157246,
+            0.04913685377687216,
+            0.04948602896183729,
+            0.049313612282276154,
+            0.04951905831694603,
+            0.049267192371189594,
+            0.04942903947085142,
+            0.049291412346065044,
+            0.04934232123196125,
+            0.04926750157028437
+          ],
+          "registration_seconds": [
+            1.2154020825400949,
+            1.2291709082201123,
+            1.2168786218389869,
+            1.222144735045731,
+            1.2183317597955465,
+            1.2132350569590926,
+            1.2291817478835583,
+            1.2334650745615363,
+            1.2130952700972557,
+            1.2251679981127381
+          ],
+          "encoder_median_ms": 49.3025123141706,
+          "encoder_quartiles_ms": [
+            49.26726967096329,
+            49.40735991112888
+          ],
+          "registration_median_ms": 1220.2382474206388,
+          "registration_quartiles_ms": [
+            1215.7712173648179,
+            1228.1701806932688
+          ]
+        },
+        "input_ids": [
+          "U01:whole",
+          "U02:whole",
+          "U03:whole",
+          "U04:whole",
+          "U05:whole",
+          "U06:whole",
+          "U08:whole",
+          "U09:whole",
+          "U11:whole",
+          "U12:whole",
+          "U13:whole",
+          "U15:whole",
+          "U16:whole",
+          "U17:whole",
+          "U18:whole",
+          "U19:whole",
+          "U20:whole",
+          "U22:whole",
+          "U23:whole",
+          "U24:whole"
+        ],
+        "input_count_per_round": 20
+      },
+      "focused": {
+        "cpu": {
+          "encoder_seconds": [
+            1.8861359069123864,
+            1.887027146294713,
+            1.8864916060119867,
+            1.8894486874341965,
+            1.889222172088921,
+            1.888860178180039,
+            1.8907304359599948,
+            1.888409810140729,
+            1.8926765732467175,
+            1.8900503711774945
+          ],
+          "registration_seconds": [
+            4.07095059286803,
+            4.0752284387126565,
+            4.079585024155676,
+            4.059560706838965,
+            4.060575149022043,
+            4.056379571557045,
+            4.062085727229714,
+            4.053189913742244,
+            4.068104800768197,
+            4.061566835269332
+          ],
+          "encoder_median_ms": 1889.04117513448,
+          "encoder_quartiles_ms": [
+            1887.372812256217,
+            1889.89995024167
+          ],
+          "registration_median_ms": 4061.826281249523,
+          "registration_quartiles_ms": [
+            4059.8143173847347,
+            4070.2391448430717
+          ]
+        },
+        "cuda": {
+          "encoder_seconds": [
+            0.1476837368682027,
+            0.14073855429887772,
+            0.14683859888464212,
+            0.14015634171664715,
+            0.14568590465933084,
+            0.14034444000571966,
+            0.1480013532564044,
+            0.14679797925055027,
+            0.14779815543442965,
+            0.14496364537626505
+          ],
+          "registration_seconds": [
+            2.321165181696415,
+            2.3051386270672083,
+            2.3094354830682278,
+            2.309997847303748,
+            2.3006549226120114,
+            2.3058409616351128,
+            2.2975754821673036,
+            2.30815392639488,
+            2.3099395548924804,
+            2.307109486311674
+          ],
+          "encoder_median_ms": 146.24194195494056,
+          "encoder_quartiles_ms": [
+            141.79482706822455,
+            147.47245237231255
+          ],
+          "registration_median_ms": 2307.631706353277,
+          "registration_quartiles_ms": [
+            2305.3142107091844,
+            2309.813536936417
+          ]
+        },
+        "input_ids": [
+          "U01:form",
+          "U02:form",
+          "U03:form",
+          "U04:form",
+          "U05:form",
+          "U06:form",
+          "U08:form",
+          "U09:form",
+          "U11:form",
+          "U12:form",
+          "U13:form",
+          "U15:form",
+          "U16:form",
+          "U17:form",
+          "U18:form",
+          "U19:form",
+          "U20:form",
+          "U22:form",
+          "U23:form",
+          "U24:form",
+          "U01:surface",
+          "U02:surface",
+          "U03:surface",
+          "U04:surface",
+          "U05:surface",
+          "U06:surface",
+          "U08:surface",
+          "U09:surface",
+          "U11:surface",
+          "U12:surface",
+          "U13:surface",
+          "U15:surface",
+          "U16:surface",
+          "U17:surface",
+          "U18:surface",
+          "U19:surface",
+          "U20:surface",
+          "U22:surface",
+          "U23:surface",
+          "U24:surface",
+          "U01:assembly",
+          "U02:assembly",
+          "U03:assembly",
+          "U04:assembly",
+          "U05:assembly",
+          "U06:assembly",
+          "U08:assembly",
+          "U09:assembly",
+          "U11:assembly",
+          "U12:assembly",
+          "U13:assembly",
+          "U15:assembly",
+          "U16:assembly",
+          "U17:assembly",
+          "U18:assembly",
+          "U19:assembly",
+          "U20:assembly",
+          "U22:assembly",
+          "U23:assembly",
+          "U24:assembly"
+        ],
+        "input_count_per_round": 60
+      }
+    },
+    "preference_distribution": {
+      "form": {
+        "0": 1,
+        "1": 16,
+        "2": 3
+      },
+      "surface": {
+        "0": 1,
+        "1": 3,
+        "2": 16
+      },
+      "assembly": {
+        "0": 6,
+        "1": 9,
+        "2": 5
+      }
+    },
+    "top6_quality": {
+      "form": {
+        "A": {
+          "positive_count": 2,
+          "zero_count": 0,
+          "score_sum": 8,
+          "positive_pool_count": 3
+        },
+        "B": {
+          "positive_count": 2,
+          "zero_count": 0,
+          "score_sum": 8,
+          "positive_pool_count": 3
+        },
+        "C": {
+          "positive_count": 1,
+          "zero_count": 1,
+          "score_sum": 6,
+          "positive_pool_count": 3
+        }
+      },
+      "surface": {
+        "A": {
+          "positive_count": 6,
+          "zero_count": 0,
+          "score_sum": 12,
+          "positive_pool_count": 16
+        },
+        "B": {
+          "positive_count": 5,
+          "zero_count": 0,
+          "score_sum": 11,
+          "positive_pool_count": 16
+        },
+        "C": {
+          "positive_count": 4,
+          "zero_count": 0,
+          "score_sum": 10,
+          "positive_pool_count": 16
+        }
+      },
+      "assembly": {
+        "A": {
+          "positive_count": 2,
+          "zero_count": 2,
+          "score_sum": 6,
+          "positive_pool_count": 5
+        },
+        "B": {
+          "positive_count": 3,
+          "zero_count": 0,
+          "score_sum": 9,
+          "positive_pool_count": 5
+        },
+        "C": {
+          "positive_count": 2,
+          "zero_count": 1,
+          "score_sum": 7,
+          "positive_pool_count": 5
+        }
+      }
+    },
+    "cpu_npu_top6_agreement": {
+      "form": {
+        "A": {
+          "common_top6": 6,
+          "exact_top6_order_match": false
+        },
+        "B": {
+          "common_top6": 6,
+          "exact_top6_order_match": true
+        },
+        "C": {
+          "common_top6": 6,
+          "exact_top6_order_match": true
+        }
+      },
+      "surface": {
+        "A": {
+          "common_top6": 6,
+          "exact_top6_order_match": false
+        },
+        "B": {
+          "common_top6": 6,
+          "exact_top6_order_match": true
+        },
+        "C": {
+          "common_top6": 6,
+          "exact_top6_order_match": true
+        }
+      },
+      "assembly": {
+        "A": {
+          "common_top6": 6,
+          "exact_top6_order_match": false
+        },
+        "B": {
+          "common_top6": 6,
+          "exact_top6_order_match": true
+        },
+        "C": {
+          "common_top6": 6,
+          "exact_top6_order_match": false
+        }
+      }
+    },
+    "cpu_npu_embedding_agreement": {
+      "minimum_cosine": 0.9988509435126426,
+      "median_cosine": 0.999781671306146
+    },
+    "axis_reference_ids": {
+      "form": [
+        "T04",
+        "T08"
+      ],
+      "surface": [
+        "U07",
+        "U10"
+      ],
+      "assembly": [
+        "U21",
+        "U07"
+      ]
+    },
+    "baseline_reference_ids": [
+      "T02",
+      "T04",
+      "T08"
+    ],
+    "interpretation_limits": [
+      "Previously seen curated v5 pool, not independent validation.",
+      "A to B changes reference identities and count (3 to 2).",
+      "B to C changes rectangular input views with references and labels fixed.",
+      "Surface labels are imbalanced; disclose random expectation.",
+      "No combined overall accuracy. Human-selected regions are not NPU automation."
+    ],
+    "hardware_notes": {
+      "npu": "RBLN-CA22, 15.7 GiB device memory, KMD 3.0.0",
+      "gpu": "RTX A5000, 24564 MiB reported device memory, one of two installed cards used",
+      "source": "Device snapshots in original run reports; process listings omitted from public export."
+    }
+  },
+  "personalization": {
+    "v5": {
+      "experiment_id": "metal-npu-v5",
+      "status": "actual_npu_and_review_ui_complete",
+      "new_images": 18,
+      "profile": {
+        "rating_2_count": 12,
+        "rating_1_count": 6,
+        "rating_0_zero_weight_count": 5,
+        "unrated_excluded_count": 6,
+        "use_ratings_used": false
+      },
+      "top5": {
+        "style": [
+          "Y18",
+          "Y10",
+          "Y09",
+          "Y12",
+          "Y08"
+        ],
+        "personal": [
+          "Y18",
+          "Y09",
+          "Y08",
+          "Y07",
+          "Y03"
+        ]
+      },
+      "user_preferred_method": "style"
+    },
+    "v6": {
+      "experiment_id": "metal-npu-v6",
+      "status": "user_evaluation_complete_no_primary_metric_improvement",
+      "new_candidates": 18,
+      "category_counts": {
+        "wall_clock": 6,
+        "tray": 6,
+        "desk_storage": 6
+      },
+      "methods": {
+        "A": "style_percentile",
+        "B": "0.70 * style_percentile + 0.30 * positive_percentile",
+        "C": "0.70 * style_percentile + 0.30 * positive_percentile - 0.15 * negative_percentile"
+      },
+      "top3": {
+        "wall_clock": {
+          "A": [
+            "Z02",
+            "Z03",
+            "Z05"
+          ],
+          "B": [
+            "Z03",
+            "Z02",
+            "Z05"
+          ],
+          "C": [
+            "Z03",
+            "Z02",
+            "Z05"
+          ]
+        },
+        "tray": {
+          "A": [
+            "Z08",
+            "Z07",
+            "Z11"
+          ],
+          "B": [
+            "Z08",
+            "Z07",
+            "Z12"
+          ],
+          "C": [
+            "Z08",
+            "Z07",
+            "Z12"
+          ]
+        },
+        "desk_storage": {
+          "A": [
+            "Z13",
+            "Z18",
+            "Z17"
+          ],
+          "B": [
+            "Z13",
+            "Z18",
+            "Z14"
+          ],
+          "C": [
+            "Z13",
+            "Z18",
+            "Z17"
+          ]
+        }
+      },
+      "top3_form2_counts": {
+        "wall_clock": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "tray": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "desk_storage": {
+          "A": 1,
+          "B": 1,
+          "C": 1
+        }
+      },
+      "recommendation_quality": "사전 기준인 품목별 상위3개 중 형태2점 수는 세 방식이 모두 같다. 트레이는 후보 전체에 형태2점이 없어 순위 조정만으로 선호 후보를 추천할 수 없었다.",
+      "primary_quality_improvement_observed": false,
+      "use_ratings_used": false,
+      "model_training": false
+    },
+    "v7": {
+      "experiment_id": "metal-npu-v7",
+      "status": "user_evaluation_complete_reason_penalty_worsened_storage",
+      "new_candidates": 18,
+      "category_counts": {
+        "wall_clock": 6,
+        "tray": 6,
+        "desk_storage": 6
+      },
+      "methods": {
+        "A": "style_percentile",
+        "B": "0.70 * style_percentile + 0.30 * positive_percentile",
+        "C": "B - 0.15 * mean(reason_percentiles)"
+      },
+      "top3": {
+        "wall_clock": {
+          "A": [
+            "AA05",
+            "AA02",
+            "AA03"
+          ],
+          "B": [
+            "AA05",
+            "AA02",
+            "AA06"
+          ],
+          "C": [
+            "AA05",
+            "AA02",
+            "AA06"
+          ]
+        },
+        "tray": {
+          "A": [
+            "AA11",
+            "AA07",
+            "AA10"
+          ],
+          "B": [
+            "AA11",
+            "AA07",
+            "AA10"
+          ],
+          "C": [
+            "AA11",
+            "AA07",
+            "AA10"
+          ]
+        },
+        "desk_storage": {
+          "A": [
+            "AA13",
+            "AA14",
+            "AA17"
+          ],
+          "B": [
+            "AA13",
+            "AA14",
+            "AA17"
+          ],
+          "C": [
+            "AA13",
+            "AA14",
+            "AA16"
+          ]
+        }
+      },
+      "top3_form2_counts": {
+        "wall_clock": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "tray": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "desk_storage": {
+          "A": 2,
+          "B": 2,
+          "C": 1
+        }
+      },
+      "recommendation_quality": "불호 이유 감점은 이번 후보에서 개선을 보이지 않았다. 시계·트레이 순위는 그대로였고, 정리 소품은 형태2점 AA17 대신 0점 AA16이 상위3개에 들어가 악화됐다.",
+      "primary_quality_improvement_observed": false,
+      "reason_proxy_validated": false,
+      "use_ratings_used": false,
+      "model_training": false
+    },
+    "v8": {
+      "status": "user_evaluation_complete_style_outperformed_photo_reference",
+      "category_counts": {
+        "wall_clock": 6,
+        "desk_storage": 6
+      },
+      "methods": [
+        "A",
+        "B"
+      ],
+      "top3": {
+        "wall_clock": {
+          "A": [
+            "AB01",
+            "AB02",
+            "AB06"
+          ],
+          "B": [
+            "AB02",
+            "AB05",
+            "AB04"
+          ]
+        },
+        "desk_storage": {
+          "A": [
+            "AB10",
+            "AB11",
+            "AB09"
+          ],
+          "B": [
+            "AB07",
+            "AB08",
+            "AB11"
+          ]
+        }
+      },
+      "top3_form2_counts": {
+        "wall_clock": {
+          "A": 3,
+          "B": 2
+        },
+        "desk_storage": {
+          "A": 2,
+          "B": 1
+        }
+      },
+      "recommendation_quality": "이번 후보에서는 바우하우스 문장 기준 A가 사진 기준 B보다 상위3개에 형태2점을 더 많이 포함했다. 전체12개 중 형태2점은8개, 형태·용도 모두2점은7개다.",
+      "primary_quality_improvement_observed": false,
+      "model_training": false
+    },
+    "v9": {
+      "status": "user_evaluation_complete_observed_form2_tie",
+      "category_counts": {
+        "wall_clock": 6,
+        "desk_storage": 6
+      },
+      "methods": [
+        "A",
+        "B"
+      ],
+      "top3": {
+        "wall_clock": {
+          "A": [
+            "AC01",
+            "AC05",
+            "AC02"
+          ],
+          "B": [
+            "AC01",
+            "AC03",
+            "AC05"
+          ]
+        },
+        "desk_storage": {
+          "A": [
+            "AC07",
+            "AC11",
+            "AC08"
+          ],
+          "B": [
+            "AC07",
+            "AC11",
+            "AC12"
+          ]
+        }
+      },
+      "top3_form2_counts": {
+        "wall_clock": {
+          "A": 1,
+          "B": 1
+        },
+        "desk_storage": {
+          "A": 1,
+          "B": 1
+        }
+      },
+      "top3_form_numeric_counts": {
+        "wall_clock": {
+          "A": 2,
+          "B": 2
+        },
+        "desk_storage": {
+          "A": 3,
+          "B": 3
+        }
+      },
+      "top3_form_abstain_counts": {
+        "wall_clock": {
+          "A": 1,
+          "B": 1
+        },
+        "desk_storage": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "recommendation_quality": "상위3개 형태2점 수는 두 방식이 같다. 시계는 각1개(숫자평가2개·판단불가1개), 정리 소품은 각1개(숫자평가3개). AC09는 두 방식 모두 상위3개에서 놓쳤다.",
+      "primary_quality_improvement_observed": false,
+      "model_training": false
+    },
+    "v5_profile_definition": {
+      "formula": "normalize(sum(form_rating_i * normalize(npu_image_embedding_i)))",
+      "positive_image_count": 18,
+      "weight_sum": 30,
+      "zero_is_explicit_repulsion": false,
+      "unrated_is_zero": false,
+      "model_training": false,
+      "use_ratings_used": false
+    }
+  },
+  "generation": {
+    "comparison": {
+      "complete": true,
+      "experiment": "metal-novel-hardware-comparison-v1",
+      "attempt": "report_selected_shelf_and_clock",
+      "devices": {
+        "cpu": {
+          "NS01": {
+            "median_seconds": 378.1558343498036,
+            "seconds": [
+              378.1558343498036
+            ],
+            "repeat_pixels_identical": null,
+            "output": "../../attempts/comparison01/benchmark/cpu/NS01-rep1.png",
+            "source_results": "../../attempts/comparison01/benchmark/cpu/single-sample-results.json"
+          },
+          "NS02": {
+            "median_seconds": 384.69235073029995,
+            "seconds": [
+              384.69235073029995
+            ],
+            "repeat_pixels_identical": null,
+            "output": "../../attempts/comparison-clock01/benchmark/cpu/NS02-rep1.png",
+            "source_results": "../../attempts/comparison-clock01/benchmark/cpu/results.json"
+          }
+        },
+        "gpu": {
+          "NS01": {
+            "median_seconds": 7.212091026827693,
+            "seconds": [
+              7.202874056063592,
+              7.212091026827693,
+              7.23949311953038
+            ],
+            "repeat_pixels_identical": true,
+            "output": "../../attempts/comparison01/benchmark/gpu/NS01-rep1.png",
+            "source_results": "../../attempts/comparison01/benchmark/gpu/results.json"
+          },
+          "NS02": {
+            "median_seconds": 7.2153691770508885,
+            "seconds": [
+              7.206968564540148,
+              7.2153691770508885,
+              7.254797516390681
+            ],
+            "repeat_pixels_identical": true,
+            "output": "../../attempts/comparison-clock01/benchmark/gpu/NS02-rep1.png",
+            "source_results": "../../attempts/comparison-clock01/benchmark/gpu/results.json"
+          }
+        },
+        "npu": {
+          "NS01": {
+            "median_seconds": 6.42622468713671,
+            "seconds": [
+              6.42622468713671,
+              6.440910507924855,
+              6.037061581388116
+            ],
+            "repeat_pixels_identical": true,
+            "output": "../../attempts/comparison01/benchmark/npu/NS01-rep1.png",
+            "source_results": "../../attempts/comparison01/benchmark/npu/results.json"
+          },
+          "NS02": {
+            "median_seconds": 6.38904492277652,
+            "seconds": [
+              6.405769841745496,
+              6.38904492277652,
+              6.021739995107055
+            ],
+            "repeat_pixels_identical": true,
+            "output": "../../attempts/comparison-clock01/benchmark/npu/NS02-rep1.png",
+            "source_results": "../../attempts/comparison-clock01/benchmark/npu/results.json"
+          }
+        }
+      },
+      "image_quality_pass": false,
+      "fabrication_validated": false,
+      "cpu_sample_count": 1,
+      "npu_gpu_sample_count": 3,
+      "cpu_clock_is_first_call": true
+    },
+    "measurement_sources": {
+      "cpu-NS01": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/cpu/single-sample-results.json",
+        "status": "complete_single_sample_shelf",
+        "environment": {
+          "at": "2026-11-12T07:18:53.879639+00:00",
+          "versions": {
+            "torch": "2.9.0+cpu",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      },
+      "cpu-NS02": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/cpu/results.json",
+        "status": "complete",
+        "environment": {
+          "at": "2026-11-12T07:34:12.761965+00:00",
+          "versions": {
+            "torch": "2.9.0+cpu",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      },
+      "gpu-NS01": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/gpu/results.json",
+        "status": "complete",
+        "environment": {
+          "at": "2026-11-12T07:17:23.705975+00:00",
+          "versions": {
+            "torch": "2.9.0+cu128",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      },
+      "gpu-NS02": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/gpu/results.json",
+        "status": "complete",
+        "environment": {
+          "at": "2026-11-12T07:31:50.857407+00:00",
+          "versions": {
+            "torch": "2.9.0+cu128",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      },
+      "npu-NS01": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/npu/results.json",
+        "status": "complete",
+        "environment": {
+          "at": "2026-11-12T07:17:27.128433+00:00",
+          "versions": {
+            "torch": "2.9.0+cpu",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      },
+      "npu-NS02": {
+        "record": "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/npu/results.json",
+        "status": "complete",
+        "environment": {
+          "at": "2026-11-12T07:33:32.999071+00:00",
+          "versions": {
+            "torch": "2.9.0+cpu",
+            "diffusers": "0.36.0",
+            "transformers": "4.57.6",
+            "huggingface-hub": "0.36.2",
+            "numpy": "2.2.6"
+          },
+          "threads": 4,
+          "model_lock": {
+            "base": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "controlnet": {
+              "id": "lllyasviel/control_v11p_sd15_canny",
+              "revision": "115a470d547982438f70198e353a921996e2e819"
+            }
+          },
+          "adapter": {
+            "repo": "h94/IP-Adapter",
+            "subfolder": "models",
+            "weight": "ip-adapter_sd15.safetensors",
+            "scale": 0.65,
+            "revision": "018e402774aeeddd60609b4ecdb7e298259dc729"
+          }
+        }
+      }
+    },
+    "comparison01_settings": {
+      "width": 512,
+      "height": 512,
+      "steps": 30,
+      "guidance_scale": 7.0,
+      "adapter": {
+        "repo": "h94/IP-Adapter",
+        "subfolder": "models",
+        "weight": "ip-adapter_sd15.safetensors",
+        "scale": 0.65
+      },
+      "constraints": {
+        "body_sheet_count": 1,
+        "max_straight_bends": 2,
+        "welds": 0,
+        "clock_mechanism_and_hands": "separate standard parts",
+        "manufacturing_validated": false
+      },
+      "items": [
+        {
+          "id": "NS01",
+          "kind": "shelf",
+          "reference_ids": [
+            "W07",
+            "AC11"
+          ],
+          "weights": [
+            0.45,
+            0.55
+          ],
+          "weights_source": "Assistant experiment setting, not user scores",
+          "seed": 20261126,
+          "control": "inputs/shelf-control.png",
+          "control_scale": 1.1,
+          "roles": {
+            "W07": "File-tab rhythm and satin finish",
+            "AC11": "Thin horizontal ledge"
+          },
+          "prompt": "Studio photo of a single thin folded stainless steel shelf. Stepped back panel with a taller left tab, crisp flat cut top edges, broad ledge with clipped right corner, low front lip. Open ends. Uniform satin brushed metal, clean smooth surfaces, precise minimalist industrial design, empty shelf, white wall.",
+          "negative_prompt": "rim, rolled edge, top return, side wall, end panel, triangular panel, frame, rails, extra fold, weld, box, cabinet, brackets, thick block, wrinkles, texture pattern, text, logo, wood, objects",
+          "geometry": {
+            "body_sheet_count": 1,
+            "straight_bends": 2,
+            "welds": 0,
+            "width_mm": 300,
+            "depth_mm": 110,
+            "back_height_mm": [
+              145,
+              95
+            ],
+            "front_lip_width_mm": 260,
+            "front_lip_height_mm": 18,
+            "bend_sequence": "Front lip then back; open ends. Tool access to be checked.",
+            "stock_thickness_mm": 1.5
+          },
+          "control_sha256": "c305034b227a711ef83e7d7a848d7f5cee7ad65bf090b7ad3551366a76a9200d"
+        },
+        {
+          "id": "NS02",
+          "kind": "clock",
+          "reference_ids": [
+            "AB01",
+            "AC05"
+          ],
+          "weights": [
+            0.4,
+            0.6
+          ],
+          "weights_source": "Assistant experiment setting, not user scores",
+          "seed": 20261123,
+          "control": "inputs/clock-control.png",
+          "control_scale": 1.5,
+          "roles": {
+            "AB01": "Quiet face and metal finish, outer circle excluded from input",
+            "AC05": "Two slender hands"
+          },
+          "prompt": "Product photograph of a minimalist wall clock, one thin rectangular satin silver metal plate, diagonally clipped upper right corner. Only two slim metal hands and a small hub. A narrow mirror polished stripe across the flat bottom. Blank smooth face, seamless metal, understated Bauhaus proportions, warm white wall, front view.",
+          "negative_prompt": "round clock, circular dial, thick rim, frame, border, engraving, patterned edge, box, extra layer, dividing line, crosshair, second hand, extra hands, text, logo, watermark, numbers, red hands, spokes, radial pattern, wood, plastic",
+          "geometry": {
+            "body_sheet_count": 1,
+            "straight_bends": 0,
+            "welds": 0,
+            "face_width_mm": 200,
+            "face_height_mm": 260,
+            "top_right_clip_mm": 50,
+            "bottom_strip_mm": 0,
+            "bottom_bend_degrees_from_flat": 0,
+            "stock_thickness_mm": 1.5,
+            "separate_stock_parts": [
+              "movement",
+              "two hands",
+              "mounting spacer"
+            ],
+            "bottom_finish_band_mm": 20
+          },
+          "control_sha256": "87d9f6c0c621f81ab9d0c7793dcb71b004d490b88f5652f049f75fbaeed6ef14"
+        }
+      ]
+    },
+    "comparison01_unet_check": {
+      "cosine": 0.9999822974205017,
+      "normalized_rmse": 0.005777636542916298,
+      "pass": true
+    },
+    "comparison-clock01_settings": {
+      "width": 512,
+      "height": 512,
+      "steps": 30,
+      "guidance_scale": 7.0,
+      "adapter": {
+        "repo": "h94/IP-Adapter",
+        "subfolder": "models",
+        "weight": "ip-adapter_sd15.safetensors",
+        "scale": 0.65
+      },
+      "constraints": {
+        "body_sheet_count": 1,
+        "max_straight_bends": 2,
+        "welds": 0,
+        "clock_mechanism_and_hands": "separate standard parts",
+        "manufacturing_validated": false
+      },
+      "items": [
+        {
+          "id": "NS02",
+          "kind": "clock",
+          "reference_ids": [
+            "AB01",
+            "AC05"
+          ],
+          "weights": [
+            0.4,
+            0.6
+          ],
+          "weights_source": "Assistant experiment setting, not user scores",
+          "seed": 20261123,
+          "control": "inputs/clock-control.png",
+          "control_scale": 1.5,
+          "roles": {
+            "AB01": "Quiet face and metal finish, outer circle excluded from input",
+            "AC05": "Two slender hands"
+          },
+          "prompt": "Product photograph of a minimalist wall clock, one thin rectangular satin silver metal plate, diagonally clipped upper right corner. Only two slim dark metal hands and a small hub. A narrow polished strip folds forward along the bottom. Blank seamless face, understated Bauhaus proportions, warm white wall, nearly front view.",
+          "negative_prompt": "round clock, circular dial, thick rim, frame, box, side wall, extra layer, vertical line, dividing line, seam, crosshair, second hand, extra hands, text, logo, watermark, numbers, red hands, spokes, radial pattern, wood, plastic",
+          "geometry": {
+            "body_sheet_count": 1,
+            "straight_bends": 1,
+            "welds": 0,
+            "face_width_mm": 200,
+            "face_height_mm": 260,
+            "top_right_clip_mm": 50,
+            "bottom_strip_mm": 20,
+            "bottom_bend_degrees_from_flat": 35,
+            "stock_thickness_mm": 1.5,
+            "separate_stock_parts": [
+              "movement",
+              "two hands",
+              "mounting spacer"
+            ]
+          },
+          "control_sha256": "e40081a5d8ac7a550b2726596dd45333fff181e0bbe2f40d68b57209d8b70763"
+        }
+      ]
+    },
+    "comparison-clock01_unet_check": {
+      "cosine": 0.9999822974205017,
+      "normalized_rmse": 0.005777636542916298,
+      "pass": true
+    },
+    "scope": "Complete warm pipeline call with cached reference embeddings; excludes model download/compile/load, reference encoding, file save and transfer. CPU shelf: one timed sample after warmup; CPU clock: one first call. GPU/NPU: three calls after one warmup per concept. Different CPU hosts; GPU FP32 with TF32 disabled; NPU internal precision not matched. No power measurement.",
+    "abc_runs": {
+      "abc-shelf-v1": {
+        "settings": {
+          "conditions": {
+            "A": {
+              "label_ko": "문장만",
+              "photo": false,
+              "structure": false,
+              "implementation": "Original base UNet artifact, no image input; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "B": {
+              "label_ko": "문장 + 사진",
+              "photo": true,
+              "structure": false,
+              "implementation": "IP-Adapter UNet with weighted photo features; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "C": {
+              "label_ko": "문장 + 사진 + 구조선",
+              "photo": true,
+              "structure": true,
+              "implementation": "Same IP-Adapter UNet and photo features as B; actual NPU ControlNet residuals at fixed scale 1.1"
+            }
+          },
+          "width": 512,
+          "height": 512,
+          "steps": 30,
+          "paired_seeds": [
+            2026112201,
+            2026112202,
+            2026112203
+          ],
+          "reference_weights": [
+            0.45,
+            0.55
+          ]
+        },
+        "run": {
+          "status": "complete",
+          "at": "2026-11-22T04:58:17.610175+00:00",
+          "own_pid_observed_on_npu": true,
+          "external_generation_api_used": false,
+          "fallback_used": false,
+          "fabrication_validated": false,
+          "items": [
+            {
+              "id": "A01",
+              "condition": "A",
+              "seed": 2026112201,
+              "steps": 30,
+              "pipeline_seconds": 4.4668236860015895,
+              "output": "generate/A01.png",
+              "sha256": "ff486d6f24f4f1c70b8a823d9c9e03cc516b98146ae43cee92d594bc7f05c1eb",
+              "calls": {
+                "base_calls": 30,
+                "ip_calls": 0,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": false,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "d89544cb4e2d497daf4aa182de4585acf43cb02390908d39cad0a5a46c4d5a09"
+            },
+            {
+              "id": "A02",
+              "condition": "A",
+              "seed": 2026112202,
+              "steps": 30,
+              "pipeline_seconds": 4.782990392995998,
+              "output": "generate/A02.png",
+              "sha256": "43fde6bd771af94569be294703d278733900bd966e491826e391204f1bafaed3",
+              "calls": {
+                "base_calls": 30,
+                "ip_calls": 0,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": false,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "e183622f53726aebe9f89faa7786d966e048d57bf2bb655c8d8580af88f7f0c3"
+            },
+            {
+              "id": "A03",
+              "condition": "A",
+              "seed": 2026112203,
+              "steps": 30,
+              "pipeline_seconds": 4.7781745069951285,
+              "output": "generate/A03.png",
+              "sha256": "09bef6d3392bbcbb4b92c9d41ec485a05a240d89ab2f123515b761b1a3c939be",
+              "calls": {
+                "base_calls": 30,
+                "ip_calls": 0,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": false,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "542be0f48c930db35dc66ebcd724328fd4cab8f2e0abb64f9405b855e4576776"
+            },
+            {
+              "id": "B01",
+              "condition": "B",
+              "seed": 2026112201,
+              "steps": 30,
+              "pipeline_seconds": 4.85910457400314,
+              "output": "generate/B01.png",
+              "sha256": "a61ffd4e3bff6904e5d47bab119479ea8527ee35b38f1e70e6176a0e79106dc2",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "d89544cb4e2d497daf4aa182de4585acf43cb02390908d39cad0a5a46c4d5a09"
+            },
+            {
+              "id": "B02",
+              "condition": "B",
+              "seed": 2026112202,
+              "steps": 30,
+              "pipeline_seconds": 4.823439212006633,
+              "output": "generate/B02.png",
+              "sha256": "0dd3241fa7be058ab2ece1cc8ca252ccd9620a6987a1da71343384384e14785a",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "e183622f53726aebe9f89faa7786d966e048d57bf2bb655c8d8580af88f7f0c3"
+            },
+            {
+              "id": "B03",
+              "condition": "B",
+              "seed": 2026112203,
+              "steps": 30,
+              "pipeline_seconds": 4.841800823996891,
+              "output": "generate/B03.png",
+              "sha256": "6bc6c5aad5e479856e52ba935aef4e606efc88a9b21c2ad53136cea7870bb201",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "542be0f48c930db35dc66ebcd724328fd4cab8f2e0abb64f9405b855e4576776"
+            },
+            {
+              "id": "C01",
+              "condition": "C",
+              "seed": 2026112201,
+              "steps": 30,
+              "pipeline_seconds": 6.182662371997139,
+              "output": "generate/C01.png",
+              "sha256": "7d5d1ba6fa41428cda97d27917f487dde90466134beed45f0e85256520ec1c3e",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 30,
+                "bypasses": 0
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": true,
+              "fabrication_validated": false,
+              "latent_sha256": "d89544cb4e2d497daf4aa182de4585acf43cb02390908d39cad0a5a46c4d5a09"
+            },
+            {
+              "id": "C02",
+              "condition": "C",
+              "seed": 2026112202,
+              "steps": 30,
+              "pipeline_seconds": 5.761949581996305,
+              "output": "generate/C02.png",
+              "sha256": "b8b13046f08a4a3f51498d2673612cc780bb300e3400431a9dd9cf0c9a894619",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 30,
+                "bypasses": 0
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": true,
+              "fabrication_validated": false,
+              "latent_sha256": "e183622f53726aebe9f89faa7786d966e048d57bf2bb655c8d8580af88f7f0c3"
+            },
+            {
+              "id": "C03",
+              "condition": "C",
+              "seed": 2026112203,
+              "steps": 30,
+              "pipeline_seconds": 5.755369830993004,
+              "output": "generate/C03.png",
+              "sha256": "c8a2cba55df8439952b05d045f049d5b803b80512538c4b6c04fd7b42a879aa2",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 30,
+                "bypasses": 0
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": true,
+              "fabrication_validated": false,
+              "latent_sha256": "542be0f48c930db35dc66ebcd724328fd4cab8f2e0abb64f9405b855e4576776"
+            }
+          ],
+          "timing_scope": "Operational pipeline duration; probes include diagnostics; not a hardware benchmark"
+        }
+      },
+      "abc-shelf-fullphotos-v1": {
+        "settings": {
+          "conditions": {
+            "A": {
+              "label_ko": "문장만",
+              "photo": false,
+              "structure": false,
+              "implementation": "Original base UNet artifact, no image input; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "B": {
+              "label_ko": "문장 + 사진",
+              "photo": true,
+              "structure": false,
+              "implementation": "IP-Adapter UNet with weighted photo features; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "C": {
+              "label_ko": "문장 + 사진 + 구조선",
+              "photo": true,
+              "structure": true,
+              "implementation": "Same IP-Adapter UNet and photo features as B; actual NPU ControlNet residuals at fixed scale 1.1"
+            }
+          },
+          "width": 512,
+          "height": 512,
+          "steps": 30,
+          "paired_seeds": [
+            2026112201,
+            2026112202,
+            2026112203
+          ],
+          "reference_weights": [
+            0.45,
+            0.55
+          ]
+        },
+        "run": {
+          "status": "complete",
+          "at": "2026-11-22T05:06:41.120440+00:00",
+          "own_pid_observed_on_npu": true,
+          "external_generation_api_used": false,
+          "fallback_used": false,
+          "fabrication_validated": false,
+          "items": [
+            {
+              "id": "BF01",
+              "condition": "B",
+              "seed": 2026112201,
+              "steps": 30,
+              "pipeline_seconds": 4.849727726992569,
+              "output": "generate/BF01.png",
+              "sha256": "7b8f1967845c08cd38a6fa923247139bb7fdf554346f3fd6ae20fe439de24589",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "d89544cb4e2d497daf4aa182de4585acf43cb02390908d39cad0a5a46c4d5a09"
+            },
+            {
+              "id": "BF02",
+              "condition": "B",
+              "seed": 2026112202,
+              "steps": 30,
+              "pipeline_seconds": 4.828555235013482,
+              "output": "generate/BF02.png",
+              "sha256": "dd071c481adb274f639670f6a2bd5ed77da57360da903770bf78ae8dc7b10ecb",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "e183622f53726aebe9f89faa7786d966e048d57bf2bb655c8d8580af88f7f0c3"
+            },
+            {
+              "id": "BF03",
+              "condition": "B",
+              "seed": 2026112203,
+              "steps": 30,
+              "pipeline_seconds": 4.8245570119906915,
+              "output": "generate/BF03.png",
+              "sha256": "a330ed15ee8d6a1e166730c1eed03ae04843419931edd959f07c17026a400846",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "542be0f48c930db35dc66ebcd724328fd4cab8f2e0abb64f9405b855e4576776"
+            }
+          ],
+          "timing_scope": "Operational pipeline duration; probes include diagnostics; not a hardware benchmark"
+        }
+      },
+      "abc-shelf-entryway-v1": {
+        "settings": {
+          "conditions": {
+            "A": {
+              "label_ko": "문장만",
+              "photo": false,
+              "structure": false,
+              "implementation": "Original base UNet artifact, no image input; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "B": {
+              "label_ko": "문장 + 사진",
+              "photo": true,
+              "structure": false,
+              "implementation": "IP-Adapter UNet with weighted photo features; exact zero structural residuals; ControlNet neural calls bypassed"
+            },
+            "C": {
+              "label_ko": "문장 + 사진 + 구조선",
+              "photo": true,
+              "structure": true,
+              "implementation": "Same IP-Adapter UNet and photo features as B; actual NPU ControlNet residuals at fixed scale 1.1"
+            }
+          },
+          "width": 512,
+          "height": 512,
+          "steps": 30,
+          "paired_seeds": [
+            2026112201,
+            2026112202,
+            2026112203
+          ],
+          "reference_weights": [
+            0.45,
+            0.55
+          ]
+        },
+        "run": {
+          "status": "complete",
+          "at": "2026-11-22T07:31:22.511170+00:00",
+          "own_pid_observed_on_npu": true,
+          "external_generation_api_used": false,
+          "fallback_used": false,
+          "fabrication_validated": false,
+          "items": [
+            {
+              "id": "BE01",
+              "condition": "B",
+              "seed": 2026112201,
+              "steps": 30,
+              "pipeline_seconds": 4.892927250999492,
+              "output": "generate/BE01.png",
+              "sha256": "daa2ffc430f3c02df20bf049bec36d2cd3eeb56c4826d5bac72cf230504ee636",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "d89544cb4e2d497daf4aa182de4585acf43cb02390908d39cad0a5a46c4d5a09"
+            },
+            {
+              "id": "BE02",
+              "condition": "B",
+              "seed": 2026112202,
+              "steps": 30,
+              "pipeline_seconds": 4.503657998997369,
+              "output": "generate/BE02.png",
+              "sha256": "91580291644f277e7bb6b150b8298ac6f4af5aff398fd986f550ed11add27987",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "e183622f53726aebe9f89faa7786d966e048d57bf2bb655c8d8580af88f7f0c3"
+            },
+            {
+              "id": "BE03",
+              "condition": "B",
+              "seed": 2026112203,
+              "steps": 30,
+              "pipeline_seconds": 4.852743837996968,
+              "output": "generate/BE03.png",
+              "sha256": "9a27ab0ba238a8551b4e2fc20b26f06687bd3c6189b0ec5aaa031d4829379cad",
+              "calls": {
+                "base_calls": 0,
+                "ip_calls": 30,
+                "control_calls": 0,
+                "bypasses": 30
+              },
+              "diagnostics": {},
+              "photo_input": true,
+              "structure_input": false,
+              "fabrication_validated": false,
+              "latent_sha256": "542be0f48c930db35dc66ebcd724328fd4cab8f2e0abb64f9405b855e4576776"
+            }
+          ],
+          "timing_scope": "Operational pipeline duration; probes include diagnostics; not a hardware benchmark"
+        }
+      }
+    },
+    "abc_validation": {
+      "status": "complete",
+      "pass": true,
+      "checks": {
+        "A": {
+          "mirrored_structure_image_pixel_rms": 0.0,
+          "expected": "identical",
+          "pass": true,
+          "diagnostics": {
+            "text": {
+              "rms_change_when_text_features_zeroed": 0.020264046266674995
+            }
+          }
+        },
+        "B": {
+          "mirrored_structure_image_pixel_rms": 0.0,
+          "expected": "identical",
+          "pass": true,
+          "diagnostics": {
+            "photo": {
+              "rms_changes_blend_vs_each_single_photo": [
+                0.011243537068367004,
+                0.0060437326319515705
+              ]
+            }
+          }
+        },
+        "C": {
+          "mirrored_structure_image_pixel_rms": 26.040719107109872,
+          "expected": "different",
+          "pass": true,
+          "diagnostics": {
+            "photo": {
+              "rms_changes_blend_vs_each_single_photo": [
+                0.006011929828673601,
+                0.004515678156167269
+              ]
+            },
+            "structure": {
+              "rms_change_when_structural_residuals_zeroed": 0.03967796266078949
+            }
+          }
+        }
+      }
+    }
+  },
+  "spatial": {
+    "geometry_conclusions": {
+      "conclusion": "Both camera geometry and depth contain error. Prioritize camera pose/calibration; global depth scale and local depth also matter.",
+      "eight_view_mean_point_error_cm": [
+        {
+          "scene": "H1 Small",
+          "original": 39.7,
+          "GT_pose_only": 27.5,
+          "GT_depth_only": 32.0
+        },
+        {
+          "scene": "H2 Small",
+          "original": 30.9,
+          "GT_pose_only": 21.7,
+          "GT_depth_only": 24.5
+        },
+        {
+          "scene": "H2 Base",
+          "original": 16.9,
+          "GT_pose_only": 11.2,
+          "GT_depth_only": 12.4
+        }
+      ],
+      "H1_four_view_outlier": "Relative orientation between input 01 and inputs 03,06,08 is wrong by 84.5-88.6 degrees. Other three pair errors are 0.9-4.2 degrees.",
+      "base_revision": "Base visibly remains incomplete but quantitatively improves H2 mean point error from 30.9 cm to 16.9 cm.",
+      "cpu_control": "Same H2 Base inputs: CPU 16.55 cm, NPU 16.94 cm. Does not support conversion as the dominant cause in this tested case.",
+      "measurement_definition": "After one scene-wide Sim(3) camera-trajectory alignment; mean Euclidean error to the same-pixel GT 3D point. Not a measurement-accuracy claim, not an official reconstruction F-score.",
+      "scope": "Two synthetic HiRoom scenes only; V1 has no available GT.",
+      "display_caveat": "Even the GT depth+pose+intrinsics cloud has holes. Coverage, masking, occlusion and the point-cloud display cannot be equated with depth-model error.",
+      "next_experiment": "Keep Base and same eight inputs. Compare an improved camera-pose estimation path against current camera head; separate any CPU pose postprocessing from NPU feature/depth computation."
+    },
+    "cpu_control": {
+      "scene": "H2",
+      "model": "DA3-Base",
+      "count": 8,
+      "same_input": true,
+      "same_revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+      "device": "CPU, FP32",
+      "nrmse_vs_npu": {
+        "depth": 0.00557202473282814,
+        "depth_conf": 0.006131598260253668,
+        "extrinsics": 0.004577219486236572,
+        "intrinsics": 0.004721581935882568
+      },
+      "CPU": {
+        "mean_corresponding_point_error_m": 0.16547902724725666,
+        "depth": {
+          "abs_rel": 0.031935070604902714,
+          "mae_m": 0.07819705613306713,
+          "rmse_m": 0.09699968606488872,
+          "delta1": 0.9992988967697446
+        },
+        "camera_position_rmse_m": 0.09564973712468593
+      },
+      "NPU": {
+        "mean_corresponding_point_error_m": 0.16944029820967738,
+        "depth": {
+          "abs_rel": 0.034828506997415395,
+          "mae_m": 0.08425310397233506,
+          "rmse_m": 0.10161613786260836,
+          "delta1": 0.9992988967697446
+        },
+        "camera_position_rmse_m": 0.09626061821102155
+      }
+    },
+    "base_timings": [
+      {
+        "scene": "H2",
+        "Small_ms": 93.55605050222948,
+        "Base_ms": 199.33013347326778,
+        "Base_depth_NRMSE_vs_CPU": 0.00557202473282814,
+        "timing_scope": "warm hybrid model forward; not upload/compile/point-cloud/viewer"
+      },
+      {
+        "scene": "V1",
+        "Small_ms": 67.92272499296814,
+        "Base_ms": 151.99947598739527,
+        "Base_depth_NRMSE_vs_CPU": 0.004279710818082094,
+        "timing_scope": "warm hybrid model forward; not upload/compile/point-cloud/viewer"
+      }
+    ],
+    "four_eight_view": {
+      "H1-4": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "H1",
+        "count": 4,
+        "input_shape": [
+          1,
+          4,
+          3,
+          336,
+          336
+        ],
+        "status": "complete",
+        "compile_seconds": 31.596612529014237,
+        "warm_seconds": [
+          0.04562777001410723,
+          0.045631601999048144,
+          0.04567907104501501,
+          0.04546221002237871,
+          0.045764052018057555,
+          0.04559909098315984,
+          0.04543779796222225,
+          0.04549491900252178,
+          0.045519759005401284,
+          0.045497249986510724
+        ],
+        "median_ms": 45.55942499428056,
+        "cpu_nrmse": {
+          "depth": 0.006634433753788471,
+          "depth_conf": 0.01188841462135315,
+          "extrinsics": 0.0024443429429084063,
+          "intrinsics": 0.006558631081134081
+        },
+        "confidence_range": [
+          1.0,
+          2.6171875
+        ]
+      },
+      "H1-8": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "H1",
+        "count": 8,
+        "input_shape": [
+          1,
+          8,
+          3,
+          336,
+          336
+        ],
+        "status": "complete",
+        "compile_seconds": 34.25686202000361,
+        "warm_seconds": [
+          0.11692792095709592,
+          0.09197902597952634,
+          0.1017219529603608,
+          0.09455085400259122,
+          0.0966375139541924,
+          0.09116073697805405,
+          0.0920136870117858,
+          0.09446014504646882,
+          0.09655445400858298,
+          0.0911185119766742
+        ],
+        "median_ms": 94.50549952453002,
+        "cpu_nrmse": {
+          "depth": 0.006228851620107889,
+          "depth_conf": 0.009892252273857594,
+          "extrinsics": 0.003397013759240508,
+          "intrinsics": 0.006852359976619482
+        },
+        "confidence_range": [
+          1.0,
+          10.5625
+        ]
+      },
+      "H2-4": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "H2",
+        "count": 4,
+        "input_shape": [
+          1,
+          4,
+          3,
+          336,
+          336
+        ],
+        "status": "complete",
+        "warm_seconds": [
+          0.0421311900136061,
+          0.04207140096696094,
+          0.04215137998107821,
+          0.042038337036501616,
+          0.0420624099788256,
+          0.04207213001791388,
+          0.042187850980553776,
+          0.04231794300721958,
+          0.042204063036479056,
+          0.04236699402099475
+        ],
+        "median_ms": 42.141284997342154,
+        "cpu_nrmse": {
+          "depth": 0.004233474377542734,
+          "depth_conf": 0.00833218451589346,
+          "extrinsics": 0.005439748056232929,
+          "intrinsics": 0.003605823963880539
+        },
+        "confidence_range": [
+          1.001953125,
+          3.76953125
+        ]
+      },
+      "H2-8": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "H2",
+        "count": 8,
+        "input_shape": [
+          1,
+          8,
+          3,
+          336,
+          336
+        ],
+        "status": "complete",
+        "warm_seconds": [
+          0.09671427996363491,
+          0.09102417196845636,
+          0.0922479999717325,
+          0.09491816104855388,
+          0.09672818798571825,
+          0.09099588199751452,
+          0.0921589809586294,
+          0.09486410103272647,
+          0.09685641899704933,
+          0.09106072498252615
+        ],
+        "median_ms": 93.55605050222948,
+        "cpu_nrmse": {
+          "depth": 0.0061333077028393745,
+          "depth_conf": 0.007914277724921703,
+          "extrinsics": 0.0057004475966095924,
+          "intrinsics": 0.004863331094384193
+        },
+        "confidence_range": [
+          1.0,
+          3.90625
+        ]
+      },
+      "V1-4": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "V1",
+        "count": 4,
+        "input_shape": [
+          1,
+          4,
+          3,
+          252,
+          336
+        ],
+        "status": "complete",
+        "compile_seconds": 29.281754027993884,
+        "warm_seconds": [
+          0.029442562023177743,
+          0.02930457901675254,
+          0.02926575898891315,
+          0.029385321016889066,
+          0.029167906963266432,
+          0.029199987999163568,
+          0.02934521099086851,
+          0.029273128020577133,
+          0.029169087996706367,
+          0.02928908000467345
+        ],
+        "median_ms": 29.281104012625292,
+        "cpu_nrmse": {
+          "depth": 0.003998357802629471,
+          "depth_conf": 0.008738535456359386,
+          "extrinsics": 0.0075247217901051044,
+          "intrinsics": 0.003999984823167324
+        },
+        "confidence_range": [
+          1.0,
+          2.984375
+        ]
+      },
+      "V1-8": {
+        "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "head_source_sha256": "5e06a3d7253c7ff0810e412b477ffaac25dc2e17f750a586dc2418e853b1361f",
+        "versions": {
+          "torch": "2.9.0+cpu",
+          "rebel-compiler": "0.10.1",
+          "optimum-rbln": "0.10.1"
+        },
+        "scene": "V1",
+        "count": 8,
+        "input_shape": [
+          1,
+          8,
+          3,
+          252,
+          336
+        ],
+        "status": "complete",
+        "compile_seconds": 34.659268860006705,
+        "warm_seconds": [
+          0.06792012101504952,
+          0.06800364196533337,
+          0.0677578590111807,
+          0.06792532897088677,
+          0.06784770003287122,
+          0.06819243397330865,
+          0.06779653002740815,
+          0.06789787096204236,
+          0.06794145103776827,
+          0.06796346098417416
+        ],
+        "median_ms": 67.92272499296814,
+        "cpu_nrmse": {
+          "depth": 0.004347598645836115,
+          "depth_conf": 0.007812926545739174,
+          "extrinsics": 0.009512290358543396,
+          "intrinsics": 0.004101582337170839
+        },
+        "confidence_range": [
+          1.0,
+          4.3984375
+        ]
+      }
+    },
+    "confidence_slice_diagnosis": {
+      "eager_head_conf": {
+        "min": 1.0,
+        "max": 4.06474494934082,
+        "mean": 1.5212475061416626
+      },
+      "traced_head_conf": {
+        "min": 1.0,
+        "max": 4.064743995666504,
+        "mean": 1.5212476253509521
+      },
+      "npu_head_conf": {
+        "min": 2.0,
+        "max": 2.0,
+        "mean": 2.0
+      },
+      "head_depth_mae": 0.014108799397945404,
+      "eager_trace_conf_mae": 8.071462076486569e-08
+    },
+    "confidence_slice_patch": "conf-slice.patch",
+    "display_metrics": [
+      {
+        "scene": "H1",
+        "name": "밝은 거실",
+        "confidence_min": 1.2,
+        "scale_4_to_8": 1.1732804775238037,
+        "alignment": "each to first camera, then a single depth scale from median ratios on shared high-confidence pixels; no rotation/translation fitting across 4/8",
+        "shared_depth_relative_difference_median": 0.05801140144467354,
+        "voxel_size_relative": 0.009066000724259839,
+        "display_bounds_union_percentiles": [
+          0.5,
+          99.5
+        ],
+        "results": {
+          "4": {
+            "median_ms": 45.55942499428056,
+            "input_shape": [
+              1,
+              4,
+              3,
+              336,
+              336
+            ],
+            "points_after_confidence": 122327,
+            "voxels": 24228,
+            "cpu_depth_nrmse": 0.006634433753788471,
+            "retained_fraction": 0.2708842651643991
+          },
+          "8": {
+            "median_ms": 94.50549952453002,
+            "input_shape": [
+              1,
+              8,
+              3,
+              336,
+              336
+            ],
+            "points_after_confidence": 868040,
+            "voxels": 237633,
+            "cpu_depth_nrmse": 0.006228851620107889,
+            "retained_fraction": 0.9611057964852607
+          }
+        }
+      },
+      {
+        "scene": "H2",
+        "name": "커튼이 있는 침실",
+        "confidence_min": 1.2,
+        "scale_4_to_8": 1.1191710233688354,
+        "alignment": "each to first camera, then a single depth scale from median ratios on shared high-confidence pixels; no rotation/translation fitting across 4/8",
+        "shared_depth_relative_difference_median": 0.01594841107726097,
+        "voxel_size_relative": 0.008402736969152082,
+        "display_bounds_union_percentiles": [
+          0.5,
+          99.5
+        ],
+        "results": {
+          "4": {
+            "median_ms": 42.141284997342154,
+            "input_shape": [
+              1,
+              4,
+              3,
+              336,
+              336
+            ],
+            "points_after_confidence": 376899,
+            "voxels": 182910,
+            "cpu_depth_nrmse": 0.004233474377542734,
+            "retained_fraction": 0.8346154868197279
+          },
+          "8": {
+            "median_ms": 93.55605050222948,
+            "input_shape": [
+              1,
+              8,
+              3,
+              336,
+              336
+            ],
+            "points_after_confidence": 768865,
+            "voxels": 388382,
+            "cpu_depth_nrmse": 0.0061333077028393745,
+            "retained_fraction": 0.8512978759212018
+          }
+        }
+      },
+      {
+        "scene": "V1",
+        "name": "물건이 많은 침실",
+        "confidence_min": 1.2,
+        "scale_4_to_8": 1.0137615203857422,
+        "alignment": "each to first camera, then a single depth scale from median ratios on shared high-confidence pixels; no rotation/translation fitting across 4/8",
+        "shared_depth_relative_difference_median": 0.013690410181879997,
+        "voxel_size_relative": 0.006734700742416213,
+        "display_bounds_union_percentiles": [
+          0.5,
+          99.5
+        ],
+        "results": {
+          "4": {
+            "median_ms": 29.281104012625292,
+            "input_shape": [
+              1,
+              4,
+              3,
+              252,
+              336
+            ],
+            "points_after_confidence": 250491,
+            "voxels": 116201,
+            "cpu_depth_nrmse": 0.003998357802629471,
+            "retained_fraction": 0.7395921910430839
+          },
+          "8": {
+            "median_ms": 67.92272499296814,
+            "input_shape": [
+              1,
+              8,
+              3,
+              252,
+              336
+            ],
+            "points_after_confidence": 469018,
+            "voxels": 195138,
+            "cpu_depth_nrmse": 0.004347598645836115,
+            "retained_fraction": 0.6924042186318972
+          }
+        }
+      }
+    ],
+    "confidence_before": {
+      "status": "executed",
+      "model_id": "depth-anything/DA3-SMALL",
+      "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+      "upstream_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "versions": {
+        "torch": "2.9.0+cpu",
+        "optimum-rbln": "0.10.1",
+        "rebel-compiler": "0.10.1",
+        "transformers": "4.57.6"
+      },
+      "input_shape": [
+        1,
+        2,
+        3,
+        140,
+        252
+      ],
+      "comparison_to_original_fp32": {
+        "depth": {
+          "shape": [
+            1,
+            2,
+            140,
+            252
+          ],
+          "finite": true,
+          "mae": 0.014237930998206139,
+          "nrmse": 0.009454154409468174,
+          "max_abs": 0.13619112968444824
+        },
+        "depth_conf": {
+          "shape": [
+            1,
+            2,
+            140,
+            252
+          ],
+          "finite": true,
+          "mae": 0.8751958012580872,
+          "nrmse": 0.5426943898200989,
+          "max_abs": 2.087942123413086
+        },
+        "extrinsics": {
+          "shape": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "finite": true,
+          "mae": 0.00024534857948310673,
+          "nrmse": 0.0006669785943813622,
+          "max_abs": 0.0006878071581013501
+        },
+        "intrinsics": {
+          "shape": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "finite": true,
+          "mae": 0.3754984438419342,
+          "nrmse": 0.005884955171495676,
+          "max_abs": 2.41326904296875
+        }
+      }
+    },
+    "confidence_after": {
+      "status": "executed",
+      "model_id": "depth-anything/DA3-SMALL",
+      "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+      "upstream_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "versions": {
+        "torch": "2.9.0+cpu",
+        "optimum-rbln": "0.10.1",
+        "rebel-compiler": "0.10.1",
+        "transformers": "4.57.6"
+      },
+      "input_shape": [
+        1,
+        2,
+        3,
+        140,
+        252
+      ],
+      "comparison_to_original_fp32": {
+        "depth": {
+          "shape": [
+            1,
+            2,
+            140,
+            252
+          ],
+          "finite": true,
+          "mae": 0.014237930998206139,
+          "nrmse": 0.009454154409468174,
+          "max_abs": 0.13619112968444824
+        },
+        "depth_conf": {
+          "shape": [
+            1,
+            2,
+            140,
+            252
+          ],
+          "finite": true,
+          "mae": 0.008544900454580784,
+          "nrmse": 0.010538822039961815,
+          "max_abs": 0.3189809322357178
+        },
+        "extrinsics": {
+          "shape": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "finite": true,
+          "mae": 0.00024534857948310673,
+          "nrmse": 0.0006669785943813622,
+          "max_abs": 0.0006878071581013501
+        },
+        "intrinsics": {
+          "shape": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "finite": true,
+          "mae": 0.3754984438419342,
+          "nrmse": 0.005884955171495676,
+          "max_abs": 2.41326904296875
+        }
+      }
+    }
+  },
+  "published_images": {
+    "generated-shelf-npu.png": {
+      "source": "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/npu/NS01-rep1.png",
+      "sha256": "136988d1f34fa323693e5c8562718eb7abc4b0ba70ba345ab6e8ebca910cb041",
+      "alteration": "none; original generated pixels"
+    },
+    "generated-clock-npu.png": {
+      "source": "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/npu/NS02-rep1.png",
+      "sha256": "b25baad93f65b7dbf310a34107b0c62fcd043999ba0b7cd472edae30d4e0f34e",
+      "alteration": "none; original generated pixels"
+    }
+  },
+  "source_sha256": {
+    "results/experiment-v6-run01.json": "afa7414b0ff92061a43b6d1ad93c5035c6c26113fd24c934b5512bc2862e89cf",
+    "results/experiment-v6-summary.json": "884228fe6d311feeb75cda24e1b9ac5292fb49d3d83baeb8a6e5e5381432dcd6",
+    "results/gpu-comparison-v1.json": "d9214504b97b37945653206129e7ebabceeb0d0148dd7dd579bf1bffa2a1a449",
+    "results/hardware-comparison-v1.json": "e59a4e22f65f0cfb35743888198e76407cfd60f6c6d45c63a45697b4f97fe9be",
+    "reference-study/experiment-plan-v6-executed.json": "295c13b51b847bea78bc9ff6c1205b799820e4d34e39b7b5a48b4f6b87c190d9",
+    "reference-study/gpu-comparison-plan-v1.json": "b61f6a4a659a0ade3f51a5730f0fc63f8e95d8d9a25824b13231abbb6704e226",
+    "metal-study/v5/results/execution-summary.json": "34ee7defbfa580ce64630b13d88e029e868ddd69a493f56a17110c5b65c72b9c",
+    "metal-study/v6/execution-summary.json": "b6c0b3315ca3670a5183c5b5559f267020be5498913e95b8c69288c5e6cbe5ca",
+    "metal-study/v7/execution-summary.json": "b56cf07f0be3eb8aa6d1a75d2bdeb467463a482d1594e813d7255d8f52bcd25e",
+    "metal-study/v8/execution-summary.json": "180f37b0039e6e0772080cbfa49550460d5e95c0b6851b2f19e85b5b74eb1ea7",
+    "metal-study/v9/execution-summary.json": "f26cfdbceedc66c31d0318678a06a4e879bca22403de43a96a18184c0992fb3b",
+    "metal-study/v5/form-profile.json": "eb110004ba28325eaae108c10c840d922cb6a66be85aac57bc4c85b95b83e65f",
+    "metal-study/npu-generation/reference-compose-v1/reports/novel-hardware-v1/comparison-summary.json": "c7eb7de7daae2447c6f662a892eb0458c75911516f9081c174776c056ce4b317",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/cpu/single-sample-results.json": "bd9040f4403f903783afbccecc6b1e1ca3fc85a5420555e535754713e2c10d25",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/cpu/environment.json": "e2849021be708a45fdba91220aa8b8a15e3825b1d49289f23196f8a5ed8728d9",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/cpu/results.json": "6e8d8d4266d049cdde7aae0d267758bfe941e2f71040137ac9244e330db51d86",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/cpu/environment.json": "037b5027d6a154701f5a522de2e97953b75b0dc3f1fbd37ff1b83747a06dbafd",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/gpu/results.json": "0adb18fcd69a240cd9bccb22fc614dce2228c21dba4ab33d1c26d444005dcf2c",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/gpu/environment.json": "0e6c8f9b06ba770c6e848db19fb74eb7df26af63442da09f3ddf29b6f4237a0d",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/gpu/results.json": "88e7c23298b6c3e48fcab113636974827bfb79b601df19439d22fae65c8380f5",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/gpu/environment.json": "9c8a51d9c44da485a707e99d076bf65a0e01a4fe024f0cb2c27b0e923f1c8016",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/npu/results.json": "90616b9aeaa45a718f79577df9e74b7cfc191792482cc35cf75b25e861538ed2",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/npu/environment.json": "ac1930553b6531207aec4e0fe561a9dd01f8504f7fd5123b39a145f7663270a5",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/npu/results.json": "4b17b210f5e6a4326083520e8f40ec170cb6da1ed73805b1e94f1f9aa2bf723f",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/npu/environment.json": "699891107bafed4c2ea22f76d8b1a3194074b3160626f7e2ac4e690c79b5fc6d",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/request.json": "31f75d36d959312d06d881df554c2e4b3116358da4a58ce812facbc085709729",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison01/benchmark/npu/numerical-check.json": "2aece6591f55db043b4764c6f7a811f1950e0cc32870216be844606a53591cfe",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/request.json": "fdc5146fc965ed74b51f51e13d17f587948bf2c58c2b20e1595d4d5df0938f0a",
+    "metal-study/npu-generation/reference-compose-v1/attempts/comparison-clock01/benchmark/npu/numerical-check.json": "2aece6591f55db043b4764c6f7a811f1950e0cc32870216be844606a53591cfe",
+    "metal-study/npu-generation/abc-shelf-v1/request.json": "983117dccffb83356c0763c9c1f1bcf08b60a1429cd8e9b770e2ab5eeb3755a1",
+    "metal-study/npu-generation/abc-shelf-v1/generate/results.json": "9b72ced3b56962cf7ed83c229747d6380c508576ec027b66cdb2c2fc8ba782ce",
+    "metal-study/npu-generation/abc-shelf-fullphotos-v1/request.json": "c49d74c4968f26eac48fddf0ae5c2537838064caed4e07a0b6ee5ccb009fb238",
+    "metal-study/npu-generation/abc-shelf-fullphotos-v1/generate/results.json": "13ee1a73a064b04c50150dbccbf285d70a93947358c894b11ca98421c879b4b2",
+    "metal-study/npu-generation/abc-shelf-entryway-v1/request.json": "f198b5442f7f8ef66abf07eb7444b77cba9ffa4a19060f0a0d7c88b35772c38d",
+    "metal-study/npu-generation/abc-shelf-entryway-v1/generate/results.json": "5c2ebeb82ba371d87cc6bcdf2fa6b015c2240c20b93d9c47ffa55cf9b456e8b8",
+    "metal-study/npu-generation/abc-shelf-v1/validate/results.json": "2764bacebd46e743811a5f51d964691764ede9664cbca372d5647d40f4f1560b",
+    "spatial-study/geometry-diagnosis-20261124/conclusions.json": "094920d83101661d3f862aafef0778e73967b3d795cc37063e11a1585187fcc6",
+    "spatial-study/geometry-diagnosis-20261124/results/cpu-control.json": "5a314ed3f732c2db05d28b5330b8005a3d087affa3136219d1ddd406a0ad4a48",
+    "spatial-study/base-check-20261124/RESULTS.json": "e225cc5349665c4371d8f26fd5cb29eeaea2d7597cff263389cb25530ede227f",
+    "spatial-study/quality-4v8-20261124/runs/H1/4/report.json": "aed519361f29e17c8b62a32d0b9f0566ef46b7297e11210ae5fa49fec893383c",
+    "spatial-study/quality-4v8-20261124/runs/H1/8/report.json": "19ea08dbfa97b04a104a97a4a70450a14df48f2116c0cd06e33caf31afcdfd0b",
+    "spatial-study/quality-4v8-20261124/runs/H2/4/report.json": "288495bdeb7b716c2d499f39e93ef938e3cd980739d81648e685f5b21c0ee688",
+    "spatial-study/quality-4v8-20261124/runs/H2/8/report.json": "ee71192460dfbb1e013e471ef0841f3e9cd770725078c4af79423a516903edea",
+    "spatial-study/quality-4v8-20261124/runs/V1/4/report.json": "643a8e129bc110a186cffa3807a0e9b53dad4676fcf0d216ab4914bf411c64e6",
+    "spatial-study/quality-4v8-20261124/runs/V1/8/report.json": "867ba342371a0ebeff807ad310a4e672872135c958172960ca44efdaa21defcb",
+    "spatial-study/feasibility-20261124/reports/conf-diagnosis.json": "2c3c699c0893487d25a36b67dff5b92571e32af51ca35fb6393d0ad56d6d46f4",
+    "spatial-study/quality-4v8-20261124/comparison/metrics.json": "212febb6d2fac608614814a5f192729588c487802b23a179f46bacd73b7cb343",
+    "spatial-study/feasibility-20261124/reports/probe.json": "88f136a04470a47f39a060cd190574681224565e63f6ef9c7283eb16523e0c0f",
+    "spatial-study/feasibility-20261124/runs/soh-2view-slice-check/reports/probe.json": "d260de1ed8cc8054f24615f1b1423dee4616e7a9e69d73f4c37b4ad6345db5c0",
+    "spatial-study/feasibility-20261124/reports/conf-slice.patch": "84ac37bfc61059e2613c173e2636e6bef7a12598c86903132a9b60ebac6579ad"
+  },
+  "limitations": [
+    "One evaluator and small curated candidate pools.",
+    "No energy-efficiency claim.",
+    "Remote experiment environments were removed after measurements; local records preserved.",
+    "Reference photos and licensed model weights are not redistributed in this evidence bundle."
+  ]
+}
