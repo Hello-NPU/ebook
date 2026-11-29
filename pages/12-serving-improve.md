@@ -58,7 +58,7 @@ LLM에 질문을 보내면 답변이 바로 시작될 때도 있지만, 요청�
 
 ## 3. KV 캐시와 메모리 예산
 
-KV 캐시는 앞서 계산한 키와 값을 저장해 다음 토큰을 만들 때 재사용합니다. 이번 컴파일 설정에서는 배치의 각 슬롯과 최대 길이에 필요한 공간을 고려해야 했습니다. 배치를 키우면 동시에 처리할 자리가 늘어나지만, 같은 최대 길이를 유지하는 데 필요한 메모리도 증가합니다.
+KV 캐시는 앞서 계산한 키와 값을 저장해 다음 토큰을 만들 때 재사용합니다. KV 캐시의 원리와 크기 계산은 [07. AI 추론과 LLM 추론: Prefill, Decode, KV 캐시](https://wikidocs.net/504061)에서 다룹니다. 이번 컴파일 설정에서는 배치의 각 슬롯과 최대 길이에 필요한 공간을 고려해야 했습니다. 배치를 키우면 동시에 처리할 자리가 늘어나지만, 같은 최대 길이를 유지하는 데 필요한 메모리도 증가합니다.
 
 ![배치 및 최대 길이에 따른 KV 메모리 예측과 실측](../assets/12-serving-improve/kv-memory.png)
 
@@ -80,7 +80,7 @@ Qwen3-4B의 토큰당 KV 크기는 키·값 2개 × 36개 층 × KV 헤드 8개 
 
 측정 범위에서 입력이 길어질수록 첫 응답은 늦어졌지만 같은 배치 설정에서 토큰당 출력 시간은 거의 변하지 않았습니다. 여러 요청을 처리할 때는 상황이 달라집니다. 이 실험의 vLLM-rbln 스케줄러는 새 프리필을 실행하는 스텝에 진행 중인 디코드를 배정하지 않습니다 [3]. 긴 공통 입력의 프리필 계산을 캐시로 줄이면 이미 응답을 받고 있는 다른 요청의 토큰 간격도 줄일 수 있습니다.
 
-긴 공통 지시문을 반복해서 보내는 서비스에서는 이전 요청의 공통 접두부 계산 결과를 재사용할 수 있습니다. 이를 prefix caching이라고 합니다. 실제 이득은 공통 부분의 길이와 캐시 적중 여부에 따라 달라집니다.
+긴 공통 지시문을 반복해서 보내는 서비스에서는 이전 요청의 공통 접두부 계산 결과를 재사용할 수 있습니다. 이를 prefix caching이라고 합니다. vLLM에서 prefix caching이 블록 단위로 동작하는 원리는 [10. LLM과 vLLM 이해하기](https://wikidocs.net/504064)에서 다룹니다. 실제 이득은 공통 부분의 길이와 캐시 적중 여부에 따라 달라집니다.
 
 ### 4.1 합성 agent 부하 비교
 
@@ -88,18 +88,18 @@ Qwen3-4B의 토큰당 KV 크기는 키·값 2개 × 36개 층 × KV 헤드 8개 
 
 ![합성 agent 부하에서 prefix caching 사용 여부에 따른 지연](../assets/12-serving-improve/agent-prefix-caching.png)
 
-*그림 12-4. 합성 agent 부하에서 prefix caching 사용 여부에 따른 p99 지연. 출처: 직접 제작*
+*그림 12-4. 합성 agent 부하에서 prefix caching 사용 여부에 따른 p99 지연. 그림 12-1과 달리 채운 점은 해당 지표 하나가 모든 반복에서 목표를 충족했다는 뜻입니다. 오른쪽 패널 제목의 "말 끊김"은 TPOT(요청별 평균 토큰 간격)을 가리킵니다. 출처: 직접 제작*
 
 오른쪽 패널의 TPOT은 요청별 평균 생성 간격의 p99입니다. 개별 토큰 사이의 순간적인 정지를 보려면 토큰 간 지연(Inter-token Latency, ITL)을 따로 확인합니다.
 
 | 설정 | 요청 도착률 | p99 TTFT | p99 TPOT | SLO |
 |---|---:|---:|---:|---|
-| caching 끔 | 0.15 req/s | 2.284초 | 약 100ms | 실패 |
+| caching 끔 | 0.15 req/s | 2.284초 | 100ms 안팎 | 실패(TTFT 초과) |
 | caching 켬 | 0.15 req/s | 1.031초 | 74.9ms | 통과 |
 | caching 끔 | 0.25 req/s | 3.214초 | 115.1ms | 실패 |
 | caching 켬 | 0.25 req/s | 0.820초 | 61.3ms | 통과 |
 
-표의 각 조건은 한 번씩 측정했습니다. caching을 끈 상태는 시험한 가장 낮은 0.15 req/s에서도 실패했으므로 정확한 경계는 그보다 낮은 부하를 더 측정해야 합니다. caching을 켠 상태는 0.25 req/s에서 통과했습니다. 요청의 공통 부분이 길 때 배치만 늘리는 것 외에도 입력 재사용을 검토할 수 있습니다.
+표의 각 조건은 한 번씩 측정했습니다. caching을 끈 상태는 시험한 가장 낮은 0.15 req/s에서도 실패했으므로 정확한 경계는 그보다 낮은 부하를 더 측정해야 합니다. caching을 켠 상태는 0.25 req/s까지 통과했습니다. 그림 12-4처럼 0.35 req/s와 0.50 req/s에서 세 번씩 반복 측정하자, TPOT은 모두 목표를 충족했지만 p99 TTFT가 각각 세 번 중 두 번, 한 번만 2초 이하였습니다. 따라서 caching을 켠 상태의 경계는 0.25와 0.35 req/s 사이에 있습니다. 요청의 공통 부분이 길 때 배치만 늘리는 것 외에도 입력 재사용을 검토할 수 있습니다.
 
 같은 합성 부하의 0.15 req/s에서는 배치 4에 캐시를 켰을 때 통과했고 배치 8에서 캐시를 껐을 때 실패했습니다. 각 조건은 한 번씩 측정했습니다. 공통 프롬프트가 긴 요청에서는 배치 크기에 앞서 캐시 적중률을 살펴볼 이유가 있습니다.
 
@@ -131,6 +131,6 @@ Qwen3-4B의 토큰당 KV 크기는 키·값 2개 × 36개 층 × KV 헤드 8개 
 
 ## 참고
 
-1. MLCommons, [MLPerf Inference 5.1: Benchmarking Small LLMs with Llama3.1-8B](https://mlcommons.org/2025/09/small-llm-inference-5-1/), 2025.
-2. Qwen, [Qwen3-4B 모델 설정](https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json).
-3. Rebellions, [vLLM-rbln Optimum Scheduler](https://github.com/rbln-sw/vllm-rbln/blob/v0.10.1.post2/vllm_rbln/v1/core/optimum_scheduler.py), v0.10.1.post2.
+1. MLCommons, [MLPerf Inference 5.1: Benchmarking Small LLMs with Llama3.1-8B](https://mlcommons.org/2025/09/small-llm-inference-5-1/), 2025, 2026-11-29 확인.
+2. Qwen, [Qwen3-4B 모델 설정](https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json), Hugging Face, 2026-11-29 확인.
+3. Rebellions, [vLLM-rbln Optimum Scheduler](https://github.com/rbln-sw/vllm-rbln/blob/v0.10.1.post2/vllm_rbln/v1/core/optimum_scheduler.py), v0.10.1.post2, 2026-11-29 확인.
