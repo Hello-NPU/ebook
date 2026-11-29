@@ -92,7 +92,7 @@ NPU의 설계 원칙은 범용성을 줄이는 대신 반복되는 AI 추론 연
 
 ### 3.1 Precision 제한
 
-NPU는 FP64, FP32 같은 고정밀 부동소수점 연산 지원을 줄입니다. 대신 INT8·INT4처럼 AI 추론에 적합한 저정밀 연산에 연산 자원을 집중합니다.
+NPU는 FP64, FP32 같은 고정밀 부동소수점 연산 지원을 줄입니다. 대신 FP16/BF16·INT8처럼 AI 추론에 충분한 저정밀 연산에 연산 자원을 집중합니다. 모바일·엣지 NPU는 INT8·INT4까지 내려가기도 하지만, ATOM 같은 데이터센터 NPU는 FP16 연산을 주 경로로 두고 INT8도 함께 지원합니다 [7].
 
 | 관점 | 내용 |
 |---|---|
@@ -118,16 +118,16 @@ NPU는 FP64, FP32 같은 고정밀 부동소수점 연산 지원을 줄입니다
 
 ### 3.3 General-Purpose Programmability 제한
 
-NPU는 임의의 연산이나 복잡한 제어 흐름에 대한 지원을 제한합니다. 지원하는 연산자(Operator)·데이터 타입·실행 패턴은 AI 워크로드 중심으로 좁힙니다. 실제로 NPU 벤더는 지원 연산자 목록을 별도로 공개합니다 [7].
+NPU는 임의의 연산이나 복잡한 제어 흐름에 대한 지원을 제한합니다. 지원하는 연산자(Operator)·데이터 타입·실행 패턴은 AI 워크로드 중심으로 좁힙니다. 실제로 NPU 벤더는 지원 연산자 목록을 별도로 공개합니다 [8].
 
 | 구분 | 내용 |
 |---|---|
 | 다루기 어려운 경우 | 다음에 읽을 메모리 주소가 이전 계산 결과에 따라 달라지는 동적 인덱스 접근 |
 | 다루기 어려운 경우 | GPU라면 조건 분기로 쉽게 처리할 복잡한 제어 흐름 |
 | 얻는 것 | 명령 해석·스케줄링·분기 처리에 쓰이던 자원을 연산 유닛과 로컬 메모리로 돌릴 수 있습니다. |
-| 대가 | 지원되지 않는 연산은 컴파일 단계에서 막히거나, 실행 경로에 따라 CPU가 대신 처리합니다(fallback) [8], [9]. |
+| 대가 | 실행 경로에 따라 지원되지 않는 연산은 컴파일 실패로 드러나거나(AOT 경로), CPU가 대신 처리합니다(fallback) [9], [10]. |
 
-미지원 연산을 만났을 때의 동작은 실행 경로마다 다릅니다. AOT(Ahead-of-Time) 컴파일은 실행 전에 모델 그래프 전체를 NPU 실행물로 바꿉니다. 그래서 처리할 수 없는 연산이나 입력 조건이 있으면 컴파일 단계에서 문제가 드러납니다. 반면 RBLN의 PyTorch eager 경로처럼 일부 연산을 CPU에서 실행하도록 허용하는 경로도 있습니다 [9]. fallback이 일어나면 NPU와 CPU 사이에 다음 과정이 추가됩니다.
+미지원 연산을 만났을 때의 동작은 실행 경로마다 다릅니다. AOT(Ahead-of-Time) 컴파일은 실행 전에 모델 그래프 전체를 NPU 실행물로 바꿉니다. 그래서 처리할 수 없는 연산이나 입력 조건이 있으면 실행 전에 컴파일 실패로 드러납니다. RBLN에서 optimum-rbln으로 모델을 컴파일해 서빙하는 일반 경로가 이 AOT 경로입니다. 반면 RBLN의 PyTorch eager 경로처럼 일부 연산을 CPU에서 실행하도록 허용하는 경로도 있습니다 [10]. fallback이 일어나면 NPU와 CPU 사이에 다음 과정이 추가됩니다.
 
 1. NPU 연산이 끝나기를 기다립니다.
 2. 결과를 CPU가 이해할 수 있는 형태로 바꿔 전달합니다.
@@ -152,7 +152,7 @@ GPU는 실행 중에 워프 스케줄러와 캐시가 많은 결정을 내립니
 | 드라이버 | 운영체제와 NPU 사이에서 명령을 전달합니다. |
 | NPU 하드웨어 | 실제 신경망 연산과 데이터 이동을 수행합니다. |
 
-RBLN SDK를 예로 들면, 컴파일 결과물인 `.rbln` 파일에는 컴파일된 그래프, NPU 프로그램, 명령 흐름, 미리 계산한 텐서 메모리 배치와 가중치가 들어갑니다 [10]. 런타임이 이 실행물을 불러와 명령 버퍼를 제출하면, 칩 안의 제어 장치가 의존성이 풀린 작업과 데이터 이동을 조정합니다 [10].
+RBLN SDK를 예로 들면, 컴파일 결과물인 `.rbln` 파일에는 컴파일된 그래프, NPU 프로그램, 명령 흐름, 미리 계산한 텐서 메모리 배치와 가중치가 들어갑니다 [11]. 런타임이 이 실행물을 불러와 명령 버퍼를 제출하면, 칩 안의 제어 장치가 의존성이 풀린 작업과 데이터 이동을 조정합니다 [11].
 
 따라서 NPU는 반도체 칩 하나라기보다 **모델·컴파일러·런타임·하드웨어가 결합된 실행 시스템**으로 이해하는 편이 정확합니다. 프로그램 가능성을 버린 대가는 사라지지 않고 컴파일러로 옮겨 갑니다. 컴파일러가 모델을 잘 담아낼수록 NPU가 얻은 효율이 실제 성능이 됩니다. 소프트웨어 스택의 구성은 [06. NPU SW Architecture](https://wikidocs.net/504060)에서, 실제 컴파일과 실행은 [05. RBLN SDK 시작하기: Hello, NPU!](https://wikidocs.net/504046)에서 다룹니다.
 
@@ -194,10 +194,11 @@ TPU(Tensor Processing Unit)는 일반적인 프로세서 분류가 아니라 Goo
 
 | 항목 | 내용 |
 |---|---|
-| 발표 | Google, 2017년 [11] |
-| 구조 | 256×256 크기의 8비트 MAC 시스톨릭 배열에 입력과 부분합을 규칙적으로 흘려 큰 행렬곱을 처리 [11] |
+| 발표 | Google, 2017년 [12] |
+| 구조 | 256×256 크기의 8비트 MAC 시스톨릭 배열에 입력과 부분합을 규칙적으로 흘려 큰 행렬곱을 처리 [12] |
 | 비교 대상 | 같은 시기의 K80 GPU, Haswell CPU |
-| 보고 결과 | 성능은 수십 배, 성능당 전력 효율은 그보다 더 큰 폭으로 앞섬 [11] |
+| 보고 결과 | 성능은 수십 배, 성능당 전력 효율은 그보다 더 큰 폭으로 앞섬 [12] |
+| 이후 세대 | TPU v1은 추론 전용이었고, TPU v2부터 학습을 지원합니다 [13]. |
 | 해석 시 주의 | Tensor Core가 없던 2015년 하드웨어 기준이므로, 지금의 GPU와 비교한 절대 격차로 받아들이면 안 됩니다. |
 | 시사점 | 명령·제어 오버헤드를 줄이고 데이터를 가까이서 재사용하도록 특화한 구조가 실제로 큰 효율 차이를 만들 수 있습니다. |
 
@@ -209,7 +210,7 @@ TPU(Tensor Processing Unit)는 일반적인 프로세서 분류가 아니라 Goo
 |---|---|---|
 | 출발 문제 | 실시간 그래픽 렌더링 | AI 추론 연산을 낮은 전력으로 처리 |
 | 설계 목적 | 범용 병렬 연산(그래픽·HPC·AI 학습/추론) | AI 추론 특화 |
-| 정밀도 | FP64~INT8까지 폭넓게 지원 | INT8·INT4 등 저정밀 중심 |
+| 정밀도 | FP64~INT8까지 폭넓게 지원 | 저정밀(FP16/BF16·INT8 등) 중심 |
 | 학습 지원 | 순전파·역전파·옵티마이저 모두 지원 | 대개 추론 경로만 지원 |
 | 제어 흐름 | 분기·동적 인덱스 등 유연하게 처리 | 지원 연산·형태가 제한적, 미지원 시 컴파일 실패 또는 CPU fallback |
 | 실행 결정 시점 | 실행 중 런타임·워프 스케줄러가 넓게 선택 | 실행 전 컴파일러가 넓게 계획 |
@@ -230,7 +231,7 @@ TPU(Tensor Processing Unit)는 일반적인 프로세서 분류가 아니라 Goo
 
 ![NVIDIA GPU와 NPU(Rebellions ATOM 계열 사례)를 실행 전 준비, 계산 위치, 데이터 저장 위치, 실행 중 조정의 네 질문으로 비교한 표](../assets/01-npu-intro/gpu-npu-execution-comparison.png)
 
-*그림 1-5. GPU와 NPU는 실행을 준비하고 조정하는 단위가 다릅니다. NPU 사례로 Rebellions ATOM 계열을 사용했습니다. 출처: 직접 제작([6], [10], [12] 참고)*
+*그림 1-5. GPU와 NPU는 실행을 준비하고 조정하는 단위가 다릅니다. NPU 사례로 Rebellions ATOM 계열을 사용했습니다. 출처: 직접 제작([6], [11], [14] 참고)*
 
 반복되는 모델과 입력 조건을 넓게 미리 계획하면 같은 실행·메모리 배치를 여러 번 재사용하기 좋습니다. 이것이 3.2절에서 말한 "예측 가능성"이 얻는 것입니다. 반면 지원 범위 밖의 연산이나 입력 모양을 만나면 다시 컴파일하거나 다른 경로가 필요합니다. 이것이 3.3절의 대가입니다. 타일링과 DMA 파이프라인으로 데이터 대기를 숨기는 구체적인 방법은 [03. Model Optimization: NPU 100% 활용하기](https://wikidocs.net/504044)에서 다룹니다.
 
@@ -336,10 +337,10 @@ Prefill·Decode의 병목 차이와 KV 캐시의 크기는 [07. AI 추론과 LLM
 | 항목 | 내용 |
 |---|---|
 | 회사 | 리벨리온(Rebellions), NPU를 만드는 회사 |
-| 제품군 | 서버용 추론 NPU 제품군(ATOM 등) [13] |
-| 구조 | CGRA(Coarse-Grained Reconfigurable Array) 기반 구조로, 연산 블록의 연결과 역할을 굵은 단위로 재구성해 신경망의 계산 흐름에 맞춤 [12] |
-| 실행 흐름 | PyTorch/HuggingFace 모델을 전용 SDK(RBLN SDK)로 컴파일한 뒤 NPU에서 구동 [10] |
-| 지원 연산 | 개발자 문서의 지원 연산자 목록에서 확인 [7] |
+| 제품군 | 서버용 추론 NPU 제품군(ATOM 등) [7] |
+| 구조 | CGRA(Coarse-Grained Reconfigurable Array) 기반 구조로, 연산 블록의 연결과 역할을 굵은 단위로 재구성해 신경망의 계산 흐름에 맞춤 [14] |
+| 실행 흐름 | PyTorch/HuggingFace 모델을 전용 SDK(RBLN SDK)로 컴파일한 뒤 NPU에서 구동 [11] |
+| 지원 연산 | 개발자 문서의 지원 연산자 목록에서 확인 [8] |
 
 이 책은 ATOM을 NPU의 대표 사례로 씁니다. 공개된 구조 문서와 소프트웨어 문서가 하드웨어부터 서빙·운영까지 한 경로로 이어져 있어, 이 장에서 본 원리를 실제 사례에 대입하기 좋기 때문입니다. 자세한 환경 구성은 [05. RBLN SDK 시작하기: Hello, NPU!](https://wikidocs.net/504046)에서 다룹니다.
 
@@ -359,10 +360,11 @@ Prefill·Decode의 병목 차이와 KV 캐시의 크기는 [07. AI 추론과 LLM
 4. Jouppi et al., [TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings](https://arxiv.org/abs/2304.01433), arXiv:2304.01433, 2023.
 5. Wikimedia Commons, [File:TPU v4.png](https://commons.wikimedia.org/wiki/File:TPU_v4.png), CC BY 4.0, 2026-11-16 확인.
 6. NVIDIA, [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/), Programming Model §1.2.2.2, CUDA Graphs §4.2, 2026-08-11 확인.
-7. Rebellions, [지원 연산자(Operator) 목록 — PyTorch](https://docs.rbln.ai/latest/ko/misc/supported_ops_pytorch.html), RBLN SDK 개발자 문서, 2026-11-16 확인.
-8. Liliya Wu (Arm), [Vela Compiler: The first step to deploy your NN model on the Arm Ethos-U microNPU](https://developer.arm.com/community/arm-community-blogs/b/ai-blog/posts/vela-compiler-deploy-your-nn-model-on-the-arm-ethos-u-micronpu), Arm Community AI Blog, 2022, 2026-11-16 확인.
-9. Rebellions, [Supported Operations — RBLN PyTorch](https://docs.rbln.ai/latest/software/rbln_pytorch/supported_ops.html), RBLN SDK 개발자 문서, 2026-08-11 확인.
-10. Rebellions, [Deep Dive](https://docs.rbln.ai/latest/software/api/deep_dive.html), RBLN SDK 개발자 문서, 2026-08-11 확인.
-11. Jouppi et al., [In-Datacenter Performance Analysis of a Tensor Processing Unit](https://arxiv.org/abs/1704.04760), ISCA, 2017.
-12. Rebellions, [ATOM Architecture Whitepaper v.01](https://rebellions.ai/wp-content/uploads/2026/03/Rebellions_Whitepaper_EN_v.01.pdf), 백서, 2026, pp.5–9.
-13. Rebellions, [ATOM Generative AI White Paper](https://rebellions.ai/wp-content/uploads/2024/07/ATOMgenAI_white-paper.pdf), 백서, 2024.
+7. Rebellions, [ATOM Generative AI White Paper](https://rebellions.ai/wp-content/uploads/2024/07/ATOMgenAI_white-paper.pdf), 백서, 2024.
+8. Rebellions, [지원 연산자(Operator) 목록 — PyTorch](https://docs.rbln.ai/latest/ko/misc/supported_ops_pytorch.html), RBLN SDK 개발자 문서, 2026-11-16 확인.
+9. Liliya Wu (Arm), [Vela Compiler: The first step to deploy your NN model on the Arm Ethos-U microNPU](https://developer.arm.com/community/arm-community-blogs/b/ai-blog/posts/vela-compiler-deploy-your-nn-model-on-the-arm-ethos-u-micronpu), Arm Community AI Blog, 2022, 2026-11-16 확인.
+10. Rebellions, [Supported Operations — RBLN PyTorch](https://docs.rbln.ai/latest/software/rbln_pytorch/supported_ops.html), RBLN SDK 개발자 문서, 2026-08-11 확인.
+11. Rebellions, [Deep Dive](https://docs.rbln.ai/latest/software/api/deep_dive.html), RBLN SDK 개발자 문서, 2026-08-11 확인.
+12. Jouppi et al., [In-Datacenter Performance Analysis of a Tensor Processing Unit](https://arxiv.org/abs/1704.04760), ISCA, 2017.
+13. Norrie et al., [The Design Process for Google's Training Chips: TPUv2 and TPUv3](https://doi.org/10.1109/MM.2021.3058217), IEEE Micro, 2021.
+14. Rebellions, [ATOM Architecture Whitepaper v.01](https://rebellions.ai/wp-content/uploads/2026/03/Rebellions_Whitepaper_EN_v.01.pdf), 백서, 2026, pp.5–9.
