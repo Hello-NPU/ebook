@@ -6,7 +6,7 @@ AI 추론 전용 프로세서(NPU, Neural Processing Unit)의 코어는 크게 �
 
 리벨리온(Rebellions) ATOM Neural Engine을 기준으로 각 블록의 역할을 설명합니다.
 
-![ATOM Neural Engine](../assets/npu-hw-architecture-basic/atom-neural-engine.png)
+![ATOM Neural Engine](../assets/02-npu-hw-architecture-basic/atom-neural-engine.png)
 
 *그림 2-1. ATOM Neural Engine 블록 다이어그램. 출처: [1] Figure 2*
 
@@ -65,7 +65,7 @@ Off-chip 메모리(DRAM 또는 HBM)와 코어 내부 SRAM 사이의 데이터 �
 
 각 타일의 연산은 해당 타일의 전송이 완료된 뒤 시작해야 합니다. 또한 연산 중인 데이터를 덮어쓰지 않도록 버퍼 공간을 구분해야 합니다. 예를 들어 더블 버퍼링(double buffering)은 두 버퍼를 번갈아 사용하여, 한 버퍼의 데이터를 연산하는 동안 다른 버퍼에 다음 타일을 적재하는 방법입니다.
 
-![타일별 DMA 전송과 Tensor Processor 연산의 파이프라인 적용 전후 비교](../assets/npu-hw-architecture-basic/dma-compute-pipeline.png)
+![타일별 DMA 전송과 Tensor Processor 연산의 파이프라인 적용 전후 비교](../assets/02-npu-hw-architecture-basic/dma-compute-pipeline.png)
 
 *그림 2-2. 타일별 DMA 전송과 연산의 파이프라인 적용 전후 비교. 출처: 직접 제작*
 
@@ -83,7 +83,7 @@ Off-chip 메모리(DRAM 또는 HBM)와 코어 내부 SRAM 사이의 데이터 �
 
 벤더 명칭을 걷어내고 데이터 흐름만 그리면 아래와 같은 형태가 됩니다. MAC Array가 Tensor Processor, Shared On-Chip Buffer가 Scratch Pad Memory, NPU Controller/Scheduler가 Task Manager에 해당하고, Off-Chip DRAM과 버퍼 사이를 DMA Engine이 오갑니다.
 
-![NPU 코어의 일반적인 데이터 흐름](../assets/npu-hw-architecture-basic/generic-npu-core-dataflow.jpeg)
+![NPU 코어의 일반적인 데이터 흐름](../assets/02-npu-hw-architecture-basic/generic-npu-core-dataflow.jpeg)
 
 *그림 2-3. NPU 코어의 일반적인 데이터 흐름. 출처: [2]*
 
@@ -108,7 +108,7 @@ Off-chip 메모리(DRAM 또는 HBM)와 코어 내부 SRAM 사이의 데이터 �
   - 16GB GDDR6 Off-chip DRAM (256 GB/s bandwidth)
 - **호스트 인터페이스**: PCIe Gen5 x16
 
-![ATOM SoC 아키텍처](../assets/npu-hw-architecture-basic/atom-soc-architecture.png)
+![ATOM SoC 아키텍처](../assets/02-npu-hw-architecture-basic/atom-soc-architecture.png)
 
 *그림 2-4. ATOM 다계층 SoC 아키텍처. 출처: [1] Figure 1*
 
@@ -126,11 +126,11 @@ H100은 NPU가 아닌 GPU지만, "코어(SM) N개를 인터커넥트로 연결�
 | DMA Engine | TMA (Tensor Memory Accelerator) |
 | Task Manager | Warp Scheduler |
 
-![GH100 SM 아키텍처](../assets/npu-hw-architecture-basic/gh100-sm-architecture.png)
+![GH100 SM 아키텍처](../assets/02-npu-hw-architecture-basic/gh100-sm-architecture.png)
 
 *그림 2-5. GH100 Streaming Multiprocessor(SM) 아키텍처. 출처: [3] Figure 7*
 
-![GH100 Full GPU](../assets/npu-hw-architecture-basic/gh100-full-gpu.png)
+![GH100 Full GPU](../assets/02-npu-hw-architecture-basic/gh100-full-gpu.png)
 
 *그림 2-6. 144개 SM으로 구성된 GH100 전체 GPU 구조. 출처: [3] Figure 6*
 
@@ -146,11 +146,11 @@ H100은 NPU가 아닌 GPU지만, "코어(SM) N개를 인터커넥트로 연결�
 | DMA Engine | DMA Engine |
 | Task Manager | Scalar Processor |
 
-![Qualcomm AI Core](../assets/npu-hw-architecture-basic/qualcomm-ai-core.png)
+![Qualcomm AI Core](../assets/02-npu-hw-architecture-basic/qualcomm-ai-core.png)
 
 *그림 2-7. Qualcomm AI Core 아키텍처. 출처: [4]*
 
-![Qualcomm Cloud AI 100 SoC](../assets/npu-hw-architecture-basic/qualcomm-cloud-ai100-soc.png)
+![Qualcomm Cloud AI 100 SoC](../assets/02-npu-hw-architecture-basic/qualcomm-cloud-ai100-soc.png)
 
 *그림 2-8. Qualcomm Cloud AI 100 SoC 구성. 출처: [4]*
 
@@ -166,7 +166,7 @@ H100은 NPU가 아닌 GPU지만, "코어(SM) N개를 인터커넥트로 연결�
 | DMA Engine | Tensor DMA |
 | Task Manager | CPU Core |
 
-![FuriosaAI RNGD 아키텍처](../assets/npu-hw-architecture-basic/furiosaai-rngd-architecture.png)
+![FuriosaAI RNGD 아키텍처](../assets/02-npu-hw-architecture-basic/furiosaai-rngd-architecture.png)
 
 *그림 2-9. RNGD 전체 아키텍처 및 PE 내부 구성. 출처: [5] Figure 5*
 

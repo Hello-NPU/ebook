@@ -42,7 +42,7 @@ vLLM은 대규모 언어 모델(LLM)을 높은 처리량(throughput)과 낮은 �
 
 ### 1.4 vLLM 발전사 및 로드맵
 
-![vLLM 발전 타임라인](../assets/vllm-basics/vllm-history-roadmap.png)
+![vLLM 발전 타임라인](../assets/10-vllm-basics/vllm-history-roadmap.png)
 
 *그림 10-1. vLLM 발전 타임라인. 출처: 직접 제작*
 
@@ -57,7 +57,7 @@ vLLM은 대규모 언어 모델(LLM)을 높은 처리량(throughput)과 낮은 �
 
 기존 연속 메모리 할당 기반의 서빙 시스템이 겪었던 60~80% 메모리 손실은 다음 세 가지 원인에서 비롯됩니다 [1] [5].
 
-![기존 연속 메모리 할당의 KV 캐시 메모리 낭비 원인](../assets/vllm-basics/kv-cache-waste-ppt-slide.png)
+![기존 연속 메모리 할당의 KV 캐시 메모리 낭비 원인](../assets/10-vllm-basics/kv-cache-waste-ppt-slide.png)
 
 *그림 10-2. 기존 연속 메모리 할당의 KV 캐시 메모리 낭비 원인. 출처: 직접 제작*
 
@@ -65,7 +65,7 @@ vLLM은 대규모 언어 모델(LLM)을 높은 처리량(throughput)과 낮은 �
 2. **예약 낭비 (Reservation Waste)**: 언젠가 쓰일 수는 있지만 아직 생성되지 않은 미래 토큰 자리를 미리 점유하고 있어서, 토큰이 생성되는 동안 다른 요청이 해당 VRAM 공간을 전혀 사용할 수 없습니다.
 3. **외부 단편화 (External Fragmentation)**: 길이가 서로 다른 요청들의 할당과 해제가 반복되면서 메모리 풀 곳곳에 불규칙한 자투리 빈 공간이 생깁니다. 전체 빈 공간을 합치면 충분하더라도 연속된 큰 공간이 없으면 새 요청을 받지 못하고 메모리 부족(OOM) 오류가 발생합니다.
 
-![시스템별 평균 KV 캐시 메모리 사용 비율 비교](../assets/vllm-basics/pagedattention-paper-figure-02-kv-usage.png)
+![시스템별 평균 KV 캐시 메모리 사용 비율 비교](../assets/10-vllm-basics/pagedattention-paper-figure-02-kv-usage.png)
 
 *그림 10-3. 시스템별 평균 KV 캐시 메모리 사용 비율 비교(초록색 영역이 실제 토큰이 저장된 유효 사용률). 출처: [1] Figure 2*
 
@@ -102,7 +102,7 @@ Step 2: 토큰 2 계산 -> [K2], [V2] 캐시 추가 -> K1, V1은 VRAM에서 로�
 Step 3: 토큰 3 계산 -> [K3], [V3] 캐시 추가 -> K1~2, V1~2는 VRAM에서 로드
 ```
 
-![새 위치의 Q와 과거·현재 K/V로 attention을 계산하는 과정](../assets/vllm-basics/kv-cache-attention.png)
+![새 위치의 Q와 과거·현재 K/V로 attention을 계산하는 과정](../assets/10-vllm-basics/kv-cache-attention.png)
 
 *그림 10-4. 새로 입력된 토큰 위치에 대해서만 Q, K, V를 계산하고 과거 토큰들의 K와 V는 KV 캐시에서 읽어 오는 과정. 출처: 직접 제작*
 
@@ -120,7 +120,7 @@ $$\text{KV Cache Size (Bytes)} = 2 \times \text{num\_layers} \times \text{num\_k
 
 80GB A100 GPU에서 LLaMA-13B(가중치 약 26GB)를 서빙할 때 남는 가용 VRAM은 약 54GB입니다. 과거 방식처럼 요청당 2,048 토큰 기준 약 1.6GB를 연속 공간으로 고정 예약하면 동시에 처리할 수 있는 요청은 약 30개에 불과합니다 [1] [2].
 
-![가상 GQA 모델의 유효 KV 용량 스케일링](../assets/vllm-basics/kv-capacity-scaling.png)
+![가상 GQA 모델의 유효 KV 용량 스케일링](../assets/10-vllm-basics/kv-capacity-scaling.png)
 
 *그림 10-5. Attention 구조(MHA, GQA, MQA)별 유효 KV 용량 스케일링. 출처: 직접 제작*
 
@@ -145,15 +145,15 @@ vLLM은 운영체제의 가상 메모리 페이징 기법을 KV 캐시 관리에
 | **페이지 테이블 (Page Table)** | **블록 테이블 (Block Table)**: 논리 블록 번호를 실제 물리 블록 ID로 연결하는 매핑 장부입니다. |
 | **요구 페이징 (Demand Paging)** | **동적 블록 할당**: 토큰이 실제로 생성되어 이전 블록이 꽉 찰 때마다 새 물리 블록을 1개씩 배정합니다. |
 
-![내부 단편화 개념도](../assets/vllm-basics/kv-internal-fragmentation.png)
+![내부 단편화 개념도](../assets/10-vllm-basics/kv-internal-fragmentation.png)
 
 *그림 10-6. 내부 단편화 개념도. PagedAttention에서도 각 시퀀스의 마지막 블록에 한해 미사용 슬롯(최대 15토큰, 전체 메모리의 4% 미만)이 남을 수 있습니다. 출처: 직접 제작*
 
-![외부 단편화와 페이징 해결 개념도](../assets/vllm-basics/kv-external-fragmentation-paging.png)
+![외부 단편화와 페이징 해결 개념도](../assets/10-vllm-basics/kv-external-fragmentation-paging.png)
 
 *그림 10-7. 외부 단편화와 페이징 해결 개념도. 물리 메모리에 빈 조각이 흩어져 있어도 모든 블록 크기가 16토큰으로 동일하므로 물리 블록 7, 1, 3을 비연속적으로 매핑하여 외부 단편화를 0%로 제거합니다. 출처: 직접 제작*
 
-![논문 Figure 6: 블록 테이블 매핑 구조](../assets/vllm-basics/pagedattention-original-figure-06-block-table.png)
+![논문 Figure 6: 블록 테이블 매핑 구조](../assets/10-vllm-basics/pagedattention-original-figure-06-block-table.png)
 
 *그림 10-8. 논리 블록 0, 1, 2가 블록 테이블을 통해 비연속적인 물리 블록 7, 1, 3으로 매핑되는 과정. 출처: [1] Figure 6*
 
@@ -170,11 +170,11 @@ PagedAttention에서는 동일한 프롬프트를 가진 여러 시퀀스나 요
 3. **Prefix Caching의 지연 무효화 (Lazy Eviction) 구현**:
    - 모든 요청이 종료되어 `ref_count`가 `0`이 된 블록이라도 데이터와 해시값을 즉시 삭제하지 않고 가용 풀에 그대로 유지합니다. 다른 요청이 새 블록을 할당받아 덮어쓰기 전에 동일한 시스템 프롬프트 요청이 다시 들어오면, `ref_count`만 `0 -> 1`로 올리고 연산 없이 캐시를 즉시 재사용합니다 [3] [4].
 
-![공유 prefix 블록과 Copy-on-Write 개념](../assets/vllm-basics/prefix-sharing-copy-on-write.png)
+![공유 prefix 블록과 Copy-on-Write 개념](../assets/10-vllm-basics/prefix-sharing-copy-on-write.png)
 
 *그림 10-9. 공통 프롬프트 구간인 블록 0과 1은 물리 블록을 공유하고 토큰이 갈라지는 블록 2에서만 Copy-on-Write가 발동하여 별도 물리 블록으로 분기하는 구조. 출처: 직접 제작*
 
-![물리 KV 블록의 참조 카운트(ref_count) 생명주기와 Copy-on-Write 구조도](../assets/vllm-basics/ref-count-lifecycle-cow.png)
+![물리 KV 블록의 참조 카운트(ref_count) 생명주기와 Copy-on-Write 구조도](../assets/10-vllm-basics/ref-count-lifecycle-cow.png)
 
 *그림 10-10. 물리 KV 블록의 참조 카운트(`ref_count`) 5단계 생명주기(① `0->1` 단독 할당, ② `1->2` 공유, ③ CoW 복제 분기, ④ `2->1` 시퀀스 A 선종료 시 시퀀스 B 보호, ⑤ `1->0` 시퀀스 B 종료 후 가용 풀 반환) 구조도. 출처: 직접 제작*
 
@@ -233,7 +233,7 @@ $$\text{블록 1개당 메모리 (Bytes)} = 2 \times \text{num\_layers} \times \
 
 #### 정적 배칭 vs 연속 배칭 (Iteration-Level Scheduling)
 
-![정적 배칭과 연속 배칭 시간축 비교](../assets/vllm-basics/continuous-batching-timeline.png)
+![정적 배칭과 연속 배칭 시간축 비교](../assets/10-vllm-basics/continuous-batching-timeline.png)
 
 *그림 10-11. 정적 배칭과 연속 배칭의 시간축 비교. 연속 배칭은 매 스텝(Iteration)마다 종료된 요청(A, B)의 블록을 즉시 회수하고 대기 중인 새 요청(D, E)을 투입합니다. 출처: 직접 제작*
 
@@ -248,7 +248,7 @@ $$\text{블록 1개당 메모리 (Bytes)} = 2 \times \text{num\_layers} \times \
 
 단일 GPU 환경에서도 배치 추론을 통한 속도 향상 효과가 크게 나타나는 이유는 다음과 같습니다 [3] [2].
 
-![단일 GPU 배치 추론 내부 동작 원리](../assets/vllm-basics/single-gpu-batch-inference-ppt.png)
+![단일 GPU 배치 추론 내부 동작 원리](../assets/10-vllm-basics/single-gpu-batch-inference-ppt.png)
 
 *그림 10-12. 단일 GPU 배치 추론의 내부 동작 원리. 출처: 직접 제작*
 
@@ -304,7 +304,7 @@ llm = LLM(
 
 #### V1 엔진 구조도와 컴포넌트 책임 분리
 
-![vLLM V1 전체 아키텍처 다이어그램](../assets/vllm-basics/vllm-v1-full-architecture.png)
+![vLLM V1 전체 아키텍처 다이어그램](../assets/10-vllm-basics/vllm-v1-full-architecture.png)
 
 *그림 10-13. vLLM V1의 컴포넌트 간 책임 분리 구조. CPU는 스케줄링과 논리·물리 블록 매핑 장부를 관리하고, GPU Worker는 실제 텐서 연산과 물리 KV 캐시 읽고 쓰기를 전담합니다. 출처: 직접 제작*
 
@@ -319,13 +319,13 @@ llm = LLM(
 
 #### 다중 GPU 환경에서 중앙 블록 매니저가 1개만 존재하는 이유
 
-![SOSP 2023 논문 Figure 4. vLLM system overview](../assets/vllm-basics/vllm-system-overview-fig4.png)
+![SOSP 2023 논문 Figure 4. vLLM system overview](../assets/10-vllm-basics/vllm-system-overview-fig4.png)
 
 *그림 10-14. vLLM 시스템 전체 구조도. 출처: [1] Figure 4*
 
 vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주소 계산: CPU)와 근육(대규모 행렬 연산 및 물리 VRAM 저장: GPU Workers)을 명확히 분리한 **중앙 집중형 제어 평면(Centralized Control Plane) + 분산 데이터 평면(Distributed Data Plane)** 구조에 있습니다 [1] [5].
 
-![Centralized Control Plane + Distributed Data Plane 구조도](../assets/vllm-basics/control-data-plane.png)
+![Centralized Control Plane + Distributed Data Plane 구조도](../assets/10-vllm-basics/control-data-plane.png)
 
 *그림 10-15. CPU 중앙 제어부(Scheduler, KV Cache Manager, Block Allocator)가 Input IDs와 Block Table을 브로드캐스트하면 각 GPU Worker의 Cache Engine이 동일한 물리 블록 번호에 자기 Shard 몫의 KV를 저장하는 구조. 출처: 직접 제작*
 
@@ -333,7 +333,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 >
 > SPMD는 모든 GPU 워커가 100% 동일한 프로그램(같은 실행 코드, 같은 입력 토큰 시퀀스, 같은 블록 번호표 `[7, 1, 3]`)을 동시에 실행하되, 각자 맡은 데이터 조각(모델 가중치 및 Attention Head 샤드)만 나누어 처리하는 병렬 실행 모델입니다 [3].
 
-![TP 환경에서 모든 GPU가 같은 블록 테이블을 공유하는 구조](../assets/vllm-basics/spmd-same-block-table.png)
+![TP 환경에서 모든 GPU가 같은 블록 테이블을 공유하는 구조](../assets/10-vllm-basics/spmd-same-block-table.png)
 
 *그림 10-16. CPU가 블록 테이블 `[7, 1, 3]` 1장을 모든 GPU에 똑같이 전달하면 GPU 0은 Head 0~7의 KV를, GPU 1은 Head 8~15의 KV를 각자 VRAM의 동일한 번호 칸(`#7, #1, #3`)에 저장하는 구조. 출처: 직접 제작*
 
@@ -346,7 +346,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 #### V1 엔진 초기화 3단계와 메모리 예산 프로파일링 (Workspace의 의미)
 
-![초기화 시 메모리 예산 측정 및 KV 풀 할당 순서](../assets/vllm-basics/vllm-kv-initialization-budget.png)
+![초기화 시 메모리 예산 측정 및 KV 풀 할당 순서](../assets/10-vllm-basics/vllm-kv-initialization-budget.png)
 
 *그림 10-17. 워커 초기화 시 더미 Forward 실행으로 가중치·Activation·Workspace 피크 메모리를 먼저 실측하여 차감한 뒤 남은 가용 VRAM 전체를 고정 크기 물리 KV 블록 풀로 일괄 할당하는 과정. 출처: 직접 제작*
 
@@ -362,7 +362,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 #### 토큰 예산(FLOPs) vs KV 캐시 용량(Memory)의 독립적 2단계 검사
 
-![스케줄러의 토큰 예산과 KV 용량 검사](../assets/vllm-basics/scheduler-token-kv-budget.png)
+![스케줄러의 토큰 예산과 KV 용량 검사](../assets/10-vllm-basics/scheduler-token-kv-budget.png)
 
 *그림 10-18. 스케줄러가 매 스텝 `running` 큐의 요청부터 시작하여 ① 계산 예산(토큰 수) 관문과 ② 저장 공간(빈 KV 블록) 관문을 순서대로 통과시키는 과정. 출처: 직접 제작*
 
@@ -377,11 +377,11 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 디코딩 도중 빈 물리 블록이 바닥났을 때, 스케줄러는 다음 세 가지 원칙에 따라 자원을 확보합니다 [3] [4].
 
-![VRAM 고갈 시 스케줄러의 3단계 자원 확보 및 선점 흐름도](../assets/vllm-basics/preemption-decision-flow.png)
+![VRAM 고갈 시 스케줄러의 3단계 자원 확보 및 선점 흐름도](../assets/10-vllm-basics/preemption-decision-flow.png)
 
 *그림 10-19. VRAM 고갈 시 스케줄러의 3단계 자원 확보 및 선점 흐름도. 출처: 직접 제작*
 
-![선점 및 재계산 흐름도](../assets/vllm-basics/kv-preemption-recompute.png)
+![선점 및 재계산 흐름도](../assets/10-vllm-basics/kv-preemption-recompute.png)
 
 *그림 10-20. 선점된 희생양 요청이 보유 블록을 모두 반환하고 `waiting` 큐로 돌아간 뒤 이후 블록 여유가 생겼을 때 병렬 Prefill(`Recompute`)로 일괄 복구되는 흐름도. 출처: 직접 제작*
 
@@ -398,7 +398,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 #### 슈퍼 시퀀스 평탄화 시 문장 간 격리 원리와 `slot_mapping` 시작 오프셋
 
-![Aleksa Gordić 원본 다이어그램: fwd_pass.png](../assets/vllm-basics/fwd-pass-original.png)
+![Aleksa Gordić 원본 다이어그램: fwd_pass.png](../assets/10-vllm-basics/fwd-pass-original.png)
 
 *그림 10-21. V1 Forward 패스 다이어그램. 길이가 5, 7, 3인 세 문장을 빈칸 패딩(`PAD`) 없이 길이 15짜리 1차원 슈퍼 시퀀스로 평탄화하여 처리합니다. 출처: [3]*
 
@@ -420,7 +420,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 #### 프로세스 간 통신 (ZMQ IPC, RPC, Shared Memory Queue)
 
-![온라인 서빙 프로세스 IPC 다이어그램](../assets/vllm-basics/vllm-online-process-ipc.png)
+![온라인 서빙 프로세스 IPC 다이어그램](../assets/10-vllm-basics/vllm-online-process-ipc.png)
 
 *그림 10-22. 파이썬 GIL 병목을 제거하기 위해 분리된 3대 프로세스(Frontend, EngineCoreProc, GPU Workers)와 ZMQ IPC 및 공유 메모리 큐 통신 구조. 출처: 직접 제작*
 
@@ -435,7 +435,7 @@ vLLM 아키텍처의 핵심 설계 원칙은 두뇌(스케줄링 및 블록 주�
 
 #### 병렬화 4대 축: TP, PP, DP, EP 비교
 
-![병렬화 기법 TP, PP, DP, EP 비교](../assets/vllm-basics/parallelism-tp-pp-dp-ep.png)
+![병렬화 기법 TP, PP, DP, EP 비교](../assets/10-vllm-basics/parallelism-tp-pp-dp-ep.png)
 
 *그림 10-23. 모델 가중치, 레이어, 요청 데이터, MoE 전문가를 분할하는 4가지 병렬화 방식. 출처: 직접 제작*
 
@@ -549,7 +549,7 @@ vllm serve meta-llama/Llama-3.1-405B-Instruct --tensor-parallel-size 8 --pipelin
 
 ### 4.3 추측적 디코딩(Speculative) 및 구조화 출력(Guided FSM)
 
-![추측적 디코딩과 구조화 출력 동작 원리](../assets/vllm-basics/speculative-and-guided-fsm.png)
+![추측적 디코딩과 구조화 출력 동작 원리](../assets/10-vllm-basics/speculative-and-guided-fsm.png)
 
 *그림 10-24. 추측적 디코딩(가벼운 Draft가 $k$개 토큰을 추측하고 무거운 Target이 1회 Forward로 일괄 검증)과 구조화 출력(XGrammar FSM 비트마스크로 문법 위반 토큰을 원천 차단)의 동작 원리. 출처: 직접 제작*
 
@@ -562,7 +562,7 @@ vllm serve meta-llama/Llama-3.1-405B-Instruct --tensor-parallel-size 8 --pipelin
 
 ### 4.4 Prefill/Decode 분리(Disaggregated P/D) 및 내부 코드 이원화
 
-![Prefill과 Decode 인스턴스 분리 아키텍처](../assets/vllm-basics/prefill-decode-disaggregation.png)
+![Prefill과 Decode 인스턴스 분리 아키텍처](../assets/10-vllm-basics/prefill-decode-disaggregation.png)
 
 *그림 10-25. Prefill 전용 vLLM 인스턴스에서 생성된 초기 KV 캐시 블록을 고속 인터커넥트(NVLink / RDMA / NIXL)를 통해 Decode 전용 vLLM 인스턴스로 전송하는 Disaggregated P/D 구조. 출처: 직접 제작*
 

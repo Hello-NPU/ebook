@@ -83,7 +83,7 @@ Query와 각 Key의 관련도를 계산하고, 그 관련도를 가중치로 삼
 - **Prefill**: 프롬프트의 토큰을 함께 처리합니다. 각 레이어에서 만든 Key와 Value를 KV 캐시에 저장하고, 마지막 위치의 출력으로 첫 출력 토큰을 선택합니다.
 - **Decode**: 직전에 선택한 토큰을 입력으로 넣고 KV 캐시를 참조합니다. 새 토큰의 Key와 Value를 캐시에 추가하고 다음 토큰을 선택합니다. 종료 토큰이 나오거나 출력 길이 한도에 닿을 때까지 반복합니다.
 
-![Prefill이 프롬프트를 처리해 KV 캐시와 첫 토큰을 만들고, Decode가 KV 캐시를 읽고 추가하며 토큰을 하나씩 생성하는 흐름](../assets/ai-llm-inference/prefill-decode-kv-cache-flow.png)
+![Prefill이 프롬프트를 처리해 KV 캐시와 첫 토큰을 만들고, Decode가 KV 캐시를 읽고 추가하며 토큰을 하나씩 생성하는 흐름](../assets/07-ai-llm-inference/prefill-decode-kv-cache-flow.png)
 
 *그림 7-1. Prefill과 Decode의 역할. Prefill은 프롬프트의 K, V를 KV 캐시에 저장하고 첫 토큰을 선택합니다. Decode는 과거 K, V를 읽고 새 K, V를 추가하면서 종료 조건까지 반복합니다. 출처: 직접 제작*
 
@@ -120,7 +120,7 @@ Decode는 매번 질문을 처음부터 다시 처리하지 않습니다. Prefil
 - **Decode, 배치 B**: 요청 B개의 새 토큰이 한 번 읽은 가중치를 함께 쓰므로 연산 강도는 약 B FLOP/B입니다.
 - **Prefill, 입력 n 토큰**: 프롬프트의 토큰 n개가 가중치를 함께 쓰므로 연산 강도는 약 n FLOP/B입니다.
 
-![H100 SXM의 Roofline 위에 Decode 배치 1, Decode 배치 32, Prefill 2,048 토큰을 표시한 로그 스케일 그래프](../assets/ai-llm-inference/roofline-h100-prefill-decode.png)
+![H100 SXM의 Roofline 위에 Decode 배치 1, Decode 배치 32, Prefill 2,048 토큰을 표시한 로그 스케일 그래프](../assets/07-ai-llm-inference/roofline-h100-prefill-decode.png)
 
 *그림 7-2. H100 SXM의 Roofline 위에 놓은 Prefill과 Decode. 가중치 읽기만 센 근사에서 Decode 배치 1은 약 1 FLOP/B, 배치 32는 약 32 FLOP/B, 2,048 토큰 Prefill은 약 2,048 FLOP/B입니다. 능선점 약 295 FLOP/B를 넘는 것은 Prefill뿐입니다. 출처: 직접 제작, 사양은 [3]*
 
@@ -206,7 +206,7 @@ KV 캐시 (Byte) = 2 × L × H_kv × d_head × n × B × s
 
 같은 길이의 요청이 2개면 4 GiB, 10개면 20 GiB입니다. 길이와 동시 요청 수가 모두 메모리를 직접 늘립니다. 이 장에서 GiB는 2³⁰ Byte, KiB는 2¹⁰ Byte이고, 제품 사양의 GB는 10⁹ Byte입니다. 가중치 13.5 GB는 약 12.6 GiB입니다.
 
-![컨텍스트 길이 1K에서 128K까지 KV 캐시 크기를 막대로, 길이와 무관한 가중치 크기를 가로선으로 나타낸 그래프](../assets/ai-llm-inference/kv-cache-vs-weights-by-context.png)
+![컨텍스트 길이 1K에서 128K까지 KV 캐시 크기를 막대로, 길이와 무관한 가중치 크기를 가로선으로 나타낸 그래프](../assets/07-ai-llm-inference/kv-cache-vs-weights-by-context.png)
 
 *그림 7-3. 컨텍스트 길이에 따른 KV 캐시와 가중치 크기. Llama 2 7B 구조, FP16, 요청 1개 기준입니다. 4K를 넘는 값은 같은 구조를 길이에 대해 외삽한 용량 계산입니다. 출처: 직접 제작*
 

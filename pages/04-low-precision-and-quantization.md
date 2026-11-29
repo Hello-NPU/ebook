@@ -40,7 +40,7 @@ q = round(0.00361238 / 0.00392157) + 128 = round(0.9212) + 128 = 129
 
 가중치(weight)는 모델에 고정되어 있으므로 `S`를 오프라인에서 한 번 계산하면 됩니다. 문제는 입력마다 분포가 바뀌는 활성값(activation)입니다. 대표 입력 수백 개를 모델에 흘려보내 활성값 분포를 관측하고, 그 최소·최대(또는 percentile)에서 `S`를 확정해 저장하는 과정을 calibration이라고 합니다.
 
-![PTQ calibration으로 scale이 정해지는 3단계 과정](../assets/low-precision-and-quantization/calibration.png)
+![PTQ calibration으로 scale이 정해지는 3단계 과정](../assets/04-low-precision-and-quantization/calibration.png)
 
 *그림 4-1. PTQ calibration으로 scale이 정해지는 3단계 과정. 출처: 직접 제작*
 
@@ -63,7 +63,7 @@ calibration으로 정한 `S`를 계속 쓰는 방식이 static 양자화, 추론
 
 레이어 하나의 실행 흐름을 따라가면 변환 지점은 세 곳입니다.
 
-![양자화 파라미터의 위치와 quant·requant·dequant가 일어나는 지점](../assets/low-precision-and-quantization/quant-dataflow.png)
+![양자화 파라미터의 위치와 quant·requant·dequant가 일어나는 지점](../assets/04-low-precision-and-quantization/quant-dataflow.png)
 
 *그림 4-2. 양자화 파라미터의 위치와 quant·requant·dequant가 일어나는 지점. 출처: 직접 제작*
 
@@ -87,7 +87,7 @@ zero-point가 살아 있는 채로 곱셈을 전개해 보면 이유가 드러�
 
 ### 3.1 정밀도별 모델 크기
 
-![FP32부터 INT4까지 수 표현 포맷의 비트 구성](../assets/low-precision-and-quantization/number-formats.png)
+![FP32부터 INT4까지 수 표현 포맷의 비트 구성](../assets/04-low-precision-and-quantization/number-formats.png)
 
 *그림 4-3. FP32부터 INT4까지 수 표현 포맷의 비트 구성. 출처: 직접 제작*
 
@@ -131,7 +131,7 @@ zero-point가 살아 있는 채로 곱셈을 전개해 보면 이유가 드러�
 
 8비트가 잘 버티는 직관적인 이유는 내적의 통계에 있습니다. 행렬 곱에서 신호는 수천 개 항의 합으로 커지는데, 각 항의 반올림 오차는 부호가 제각각이라 서로 상쇄되며 훨씬 느리게 자랍니다. 레이어가 클수록 오차 비율이 작아지는 셈입니다. 반대로 4비트부터는 표현 칸이 16개뿐이라 오차가 무시하기 어려워지고, 소수의 큰 이상값(outlier)이 scale을 키워 나머지 값을 뭉개는 문제가 커집니다.
 
-![scale 하나가 덮는 범위에 따른 granularity 4단계](../assets/low-precision-and-quantization/granularity.png)
+![scale 하나가 덮는 범위에 따른 granularity 4단계](../assets/04-low-precision-and-quantization/granularity.png)
 
 *그림 4-4. scale 하나가 덮는 범위에 따른 granularity 4단계. 출처: 직접 제작*
 
@@ -159,7 +159,7 @@ zero-point가 살아 있는 채로 곱셈을 전개해 보면 이유가 드러�
 
 가상의 수치로 확인해 봅시다. 대역폭 100 GB/s, FP16 100 TFLOPS, INT8 400 TOPS인 가속기에 FP16 기준 2 GB(파라미터 10억 개) 모델이 올라가 있다고 하겠습니다.
 
-![디코드와 프리필에서 양자화 이득이 2배와 4배로 갈리는 과정](../assets/low-precision-and-quantization/memory-vs-compute-bound.png)
+![디코드와 프리필에서 양자화 이득이 2배와 4배로 갈리는 과정](../assets/04-low-precision-and-quantization/memory-vs-compute-bound.png)
 
 *그림 4-5. 가상 가속기에서 디코드(memory-bound)와 프리필(compute-bound)의 양자화 이득이 2배와 4배로 갈리는 과정. 출처: 직접 제작*
 
