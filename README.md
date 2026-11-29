@@ -20,7 +20,7 @@
 
 **2부 AI 모델**에서는 실제 모델을 NPU에 올려 정확도·속도·전력을 재고, LLM 서빙의 기반이 되는 vLLM을 살펴봅니다.
 
-- 06. AI 추론과 LLM 추론: Prefill, Decode, KV 캐시
+- [06. AI 추론과 LLM 추론: Prefill, Decode, KV 캐시](https://wikidocs.net/504048)
 - 07. NLP 모델 구동기 및 벤치마크 성능 비교
 - 08. LLM과 vLLM 이해하기
 
