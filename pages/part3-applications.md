@@ -1,4 +1,4 @@
 3부에서는 NPU 위에서 vLLM 서빙 성능을 개선한 사례와, LLM·생명과학 모델을 NPU 기반 서비스로 구축한 사례를 다룹니다. 3부는 현재 작성 중이며, 아래 장은 실습과 프로젝트 결과로 채워 나갑니다.
 
-- [12. vLLM 서빙 개선](https://wikidocs.net/504053)
-- [13. AI 모델 서비스 구축](https://wikidocs.net/504052)
+- [12. vLLM 서빙 개선](https://wikidocs.net/504066)
+- [13. AI 모델 서비스 구축](https://wikidocs.net/504067)
