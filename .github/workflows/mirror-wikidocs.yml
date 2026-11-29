@@ -1,7 +1,6 @@
-# main에 push되면 위키독스 연동용 저장소(ugiugi0823/side-team)의 hello-npu/ebook 폴더를 갱신한다.
-# 위키독스는 조직 저장소를 직접 연결할 수 없어서 개인 계정 저장소에 연결되어 있다.
-# 미러는 한 방향이므로 원고는 항상 이 저장소에서 고친다. side-team의 hello-npu/ebook 폴더를 직접 고치지 않는다.
-# side-team에는 다른 프로젝트도 있으므로 force push 없이 git subtree로 이 폴더만 갱신한다.
+# main에 push되면 위키독스 연동용 미러 저장소로 그대로 밀어 넣는다.
+# 위키독스는 조직 저장소를 직접 연결할 수 없어서 개인 계정 미러에 연결되어 있다.
+# 미러는 한 방향이므로 원고는 항상 이 저장소에서 고친다.
 name: Mirror to WikiDocs repo
 
 on:
@@ -21,26 +20,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Update hello-npu/ebook in side-team
+      - name: Push main to mirror
         env:
           TOKEN: ${{ secrets.WIKIDOCS_MIRROR_TOKEN }}
         run: |
-          set -euo pipefail
           if [ -z "$TOKEN" ]; then
             echo "::error::WIKIDOCS_MIRROR_TOKEN 시크릿이 없습니다."
             exit 1
           fi
-          REMOTE="https://x-access-token:${TOKEN}@github.com/ugiugi0823/side-team.git"
-          git clone --quiet --filter=blob:none "$REMOTE" side-team
-          cd side-team
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch --quiet "$GITHUB_WORKSPACE" HEAD
-          git subtree pull --prefix=hello-npu/ebook "$GITHUB_WORKSPACE" HEAD \
-            -m "Update hello-npu/ebook to ${GITHUB_SHA::7}"
-          # 다른 폴더가 바뀌지 않았는지 확인
-          if git diff --name-only ORIG_HEAD HEAD | grep -qv '^hello-npu/ebook/'; then
-            echo "::error::hello-npu/ebook 밖의 파일이 바뀌었습니다. push하지 않습니다."
-            exit 1
-          fi
-          git push --quiet origin HEAD:main
+          git push --force "https://x-access-token:${TOKEN}@github.com/ugiugi0823/hello-npu-ebook.git" HEAD:refs/heads/main
