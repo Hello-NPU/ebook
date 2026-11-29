@@ -294,7 +294,7 @@ CLIP은 이번 설정에서 GPU가 가장 빨랐으며, 이미지 생성은 제�
 
 ## 참고
 
-1. 최미연, [Vision 실험 측정 기록 및 원본 해시](https://github.com/hello-npu/ebook/blob/main/assets/08-vision-models/measurements.json), 직접 측정·정리, 2026-11-04~2026-11-24 실행, 2026-11-29 정리. [신뢰도 채널 선택 수정](https://github.com/hello-npu/ebook/blob/main/assets/08-vision-models/conf-slice.patch) 포함.
+1. 최미연, [Vision 실험 측정 기록 및 원본 해시](https://github.com/arshnim-sketch/ebook/blob/fa4b984f434e74757d389d004585048feca2f26c/assets/08-vision-models/measurements.json), 직접 측정·정리, 2026-11-04~2026-11-24 실행, 2026-11-29 정리. [신뢰도 채널 선택 수정](https://github.com/arshnim-sketch/ebook/blob/fa4b984f434e74757d389d004585048feca2f26c/assets/08-vision-models/conf-slice.patch) 포함.
 2. Alec Radford 외, [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020), ICML, 2021.
 3. Rebellions, [Optimum RBLN ControlNet (SD)](https://docs.rbln.ai/latest/software/optimum/model_api/diffusers/pipelines/controlnet.html), 공식 문서, 2026-11-29 확인. 실제 실행 버전은 0.10.1입니다.
 4. Hugging Face, [IP-Adapter](https://huggingface.co/docs/diffusers/using-diffusers/ip_adapter), Diffusers 공식 문서, 2026-11-29 확인.
