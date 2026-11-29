@@ -83,9 +83,9 @@ Query와 각 Key의 관련도를 계산하고, 그 관련도를 가중치로 삼
 - **Prefill**: 프롬프트의 토큰을 함께 처리합니다. 각 레이어에서 만든 Key와 Value를 KV 캐시에 저장하고, 마지막 위치의 출력으로 첫 출력 토큰을 선택합니다.
 - **Decode**: 직전에 선택한 토큰을 입력으로 넣고 KV 캐시를 참조합니다. 새 토큰의 Key와 Value를 캐시에 추가하고 다음 토큰을 선택합니다. 종료 토큰이 나오거나 출력 길이 한도에 닿을 때까지 반복합니다.
 
-![Prefill이 프롬프트를 처리해 KV 캐시와 첫 토큰을 만들고, Decode가 KV 캐시를 읽고 추가하며 토큰을 하나씩 생성하는 흐름](../assets/06-ai-llm-inference/prefill-decode-kv-cache-flow.png)
+![Prefill이 프롬프트를 처리해 KV 캐시와 첫 토큰을 만들고, Decode가 KV 캐시를 읽고 추가하며 토큰을 하나씩 생성하는 흐름](../assets/ai-llm-inference/prefill-decode-kv-cache-flow.png)
 
-*그림 6-1. Prefill과 Decode의 역할. Prefill은 프롬프트의 K, V를 KV 캐시에 저장하고 첫 토큰을 선택합니다. Decode는 과거 K, V를 읽고 새 K, V를 추가하면서 종료 조건까지 반복합니다. 출처: 직접 제작*
+*그림 7-1. Prefill과 Decode의 역할. Prefill은 프롬프트의 K, V를 KV 캐시에 저장하고 첫 토큰을 선택합니다. Decode는 과거 K, V를 읽고 새 K, V를 추가하면서 종료 조건까지 반복합니다. 출처: 직접 제작*
 
 Decode는 매번 질문을 처음부터 다시 처리하지 않습니다. Prefill이 저장해 둔 상태를 이어받아 답변을 확장합니다. 첫 토큰 이전의 입력 처리와 이후의 순차 생성을 구분하면, 1.2절의 TTFT는 주로 Prefill에, TPOT는 주로 Decode에 연결됩니다.
 
@@ -120,9 +120,9 @@ Decode는 매번 질문을 처음부터 다시 처리하지 않습니다. Prefil
 - **Decode, 배치 B**: 요청 B개의 새 토큰이 한 번 읽은 가중치를 함께 쓰므로 연산 강도는 약 B FLOP/B입니다.
 - **Prefill, 입력 n 토큰**: 프롬프트의 토큰 n개가 가중치를 함께 쓰므로 연산 강도는 약 n FLOP/B입니다.
 
-![H100 SXM의 Roofline 위에 Decode 배치 1, Decode 배치 32, Prefill 2,048 토큰을 표시한 로그 스케일 그래프](../assets/06-ai-llm-inference/roofline-h100-prefill-decode.png)
+![H100 SXM의 Roofline 위에 Decode 배치 1, Decode 배치 32, Prefill 2,048 토큰을 표시한 로그 스케일 그래프](../assets/ai-llm-inference/roofline-h100-prefill-decode.png)
 
-*그림 6-2. H100 SXM의 Roofline 위에 놓은 Prefill과 Decode. 가중치 읽기만 센 근사에서 Decode 배치 1은 약 1 FLOP/B, 배치 32는 약 32 FLOP/B, 2,048 토큰 Prefill은 약 2,048 FLOP/B입니다. 능선점 약 295 FLOP/B를 넘는 것은 Prefill뿐입니다. 출처: 직접 제작, 사양은 [3]*
+*그림 7-2. H100 SXM의 Roofline 위에 놓은 Prefill과 Decode. 가중치 읽기만 센 근사에서 Decode 배치 1은 약 1 FLOP/B, 배치 32는 약 32 FLOP/B, 2,048 토큰 Prefill은 약 2,048 FLOP/B입니다. 능선점 약 295 FLOP/B를 넘는 것은 Prefill뿐입니다. 출처: 직접 제작, 사양은 [3]*
 
 이 근사는 활성값과 KV 캐시의 이동량을 세지 않았습니다. 실제 연산 강도는 연산자마다 다르고 이보다 낮습니다. 그래도 한 번 읽은 데이터를 더 많은 토큰에 쓰는 쪽이 유리하다는 방향은 분명합니다. 두 단계의 차이를 정리하면 다음과 같습니다.
 
@@ -206,9 +206,9 @@ KV 캐시 (Byte) = 2 × L × H_kv × d_head × n × B × s
 
 같은 길이의 요청이 2개면 4 GiB, 10개면 20 GiB입니다. 길이와 동시 요청 수가 모두 메모리를 직접 늘립니다. 이 장에서 GiB는 2³⁰ Byte, KiB는 2¹⁰ Byte이고, 제품 사양의 GB는 10⁹ Byte입니다. 가중치 13.5 GB는 약 12.6 GiB입니다.
 
-![컨텍스트 길이 1K에서 128K까지 KV 캐시 크기를 막대로, 길이와 무관한 가중치 크기를 가로선으로 나타낸 그래프](../assets/06-ai-llm-inference/kv-cache-vs-weights-by-context.png)
+![컨텍스트 길이 1K에서 128K까지 KV 캐시 크기를 막대로, 길이와 무관한 가중치 크기를 가로선으로 나타낸 그래프](../assets/ai-llm-inference/kv-cache-vs-weights-by-context.png)
 
-*그림 6-3. 컨텍스트 길이에 따른 KV 캐시와 가중치 크기. Llama 2 7B 구조, FP16, 요청 1개 기준입니다. 4K를 넘는 값은 같은 구조를 길이에 대해 외삽한 용량 계산입니다. 출처: 직접 제작*
+*그림 7-3. 컨텍스트 길이에 따른 KV 캐시와 가중치 크기. Llama 2 7B 구조, FP16, 요청 1개 기준입니다. 4K를 넘는 값은 같은 구조를 길이에 대해 외삽한 용량 계산입니다. 출처: 직접 제작*
 
 가중치 크기는 길이와 무관하지만 KV 캐시는 1,024 토큰마다 0.5 GiB씩 늘어납니다. 약 2만 5천 토큰 부근에서 KV 캐시가 가중치와 같아지고, 32K에서는 요청 하나의 KV 캐시가 가중치보다 큽니다. Llama 2의 컨텍스트 길이는 4K이므로 [6], 그보다 긴 구간은 모델이 그 길이를 지원한다는 뜻이 아니라 메모리 비용이 늘어나는 방향을 보기 위한 계산입니다.
 
@@ -245,7 +245,7 @@ KV 캐시를 줄인다는 기법들은 줄이는 대상이 서로 다릅니다.
 - **PagedAttention**: 토큰 하나의 KV 크기를 줄이지 않습니다. KV를 고정 크기 블록으로 나누어 필요할 때 할당하므로, 최대 길이만큼 미리 예약하던 공간의 낭비가 줄어듭니다. 같은 메모리에 더 많은 요청을 넣을 여지가 생깁니다.
 - **Prefix caching**: 공통 prefix의 Prefill과 저장을 공유합니다. 새 토큰이 그 prefix를 Attention에서 참조하는 비용은 남습니다.
 
-PagedAttention의 블록 관리와 Prefix caching의 동작은 [08. LLM과 vLLM 이해하기](https://wikidocs.net/504050)에서 자세히 다룹니다.
+PagedAttention의 블록 관리와 Prefix caching의 동작은 [10. LLM과 vLLM 이해하기](https://wikidocs.net/504050)에서 자세히 다룹니다.
 
 ### 4.5 이미지와 영상 입력
 
@@ -287,7 +287,7 @@ W4A16은 가중치를 4비트로 저장하고 활성값은 16비트로 다룬다
 
 Prefill과 Decode가 다른 자원을 필요로 한다면 단계별로 자원을 따로 배정할 수 있습니다 [17]. Prefill 그룹은 TTFT 목표에 맞추고, Decode 그룹은 TPOT와 동시 처리량에 맞춥니다. 서로 다른 종류의 칩이 반드시 필요한 것은 아니며, 같은 가속기를 두 그룹으로 나누어 다른 배치 정책을 적용할 수도 있습니다.
 
-분리에는 비용이 따릅니다. Prefill이 만든 KV 캐시를 Decode 그룹으로 옮겨야 하기 때문입니다. 캐시가 크거나 네트워크가 충분하지 않으면 이 전송이 부담이 됩니다. 분리의 효과는 네트워크, 요청 길이의 분포, 동시성, 스케줄링에 따라 달라지므로, 서비스 목표에서 얻는 이득과 전송 비용을 함께 비교해야 합니다. vLLM에서의 구성은 08장에서 다룹니다.
+분리에는 비용이 따릅니다. Prefill이 만든 KV 캐시를 Decode 그룹으로 옮겨야 하기 때문입니다. 캐시가 크거나 네트워크가 충분하지 않으면 이 전송이 부담이 됩니다. 분리의 효과는 네트워크, 요청 길이의 분포, 동시성, 스케줄링에 따라 달라지므로, 서비스 목표에서 얻는 이득과 전송 비용을 함께 비교해야 합니다. vLLM에서의 구성은 10장에서 다룹니다.
 
 ## 6. NPU 관점의 평가
 

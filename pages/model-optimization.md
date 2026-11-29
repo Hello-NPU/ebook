@@ -65,7 +65,7 @@ Ridge Point            = Peak 연산 성능 ÷ 메모리 대역폭
   - **특징**: 메모리 대역폭을 높여도 성능이 향상되지 않습니다
   - **해법**: 연산기 Utilization을 올립니다
 
-![Roofline Model: Arithmetic Intensity가 낮은 영역은 Memory Bound, 높은 영역은 Compute Bound](../assets/03-model-optimization/npu-roofline-memory-compute-bound.png)
+![Roofline Model: Arithmetic Intensity가 낮은 영역은 Memory Bound, 높은 영역은 Compute Bound](../assets/model-optimization/npu-roofline-memory-compute-bound.png)
 
 *그림 3-1. Roofline Model. Peak 연산 성능 1,000 GOP/s, 메모리 대역폭 100 GB/s인 가상 하드웨어이며 Ridge Point는 10 OP/B입니다. 아래 LLM 예시에 쓰는 하드웨어(100 TFLOP/s, 1 TB/s)와는 다른 가정입니다. Arithmetic Intensity 2 OP/B인 작업은 200 GOP/s로, 20 OP/B인 작업은 1,000 GOP/s로 제한됩니다. 출처: 직접 제작*
 
@@ -151,7 +151,7 @@ Arithmetic Intensity ≈ 1 FLOP/B
 
 **방식 3: T×T 출력 Tiling.** C를 T×T 타일로 나누고, 타일 하나를 계산하는 동안 필요한 A 타일(T×Tk)과 B 타일(Tk×T)을 SRAM에 적재해 K 방향으로 Tk씩 부분합을 누적합니다 [5]. SRAM에 적재된 A 원소는 T번, B 원소도 T번 재사용된 뒤 해제됩니다. A 전체는 N/T번, B 전체는 M/T번만 읽힙니다.
 
-![DRAM의 전체 행렬에서 필요한 타일만 On-chip SRAM으로 가져와 여러 MAC에서 재사용하고 C 타일에 부분합을 누적하는 과정](../assets/03-model-optimization/npu-gemm-tiling-data-reuse.png)
+![DRAM의 전체 행렬에서 필요한 타일만 On-chip SRAM으로 가져와 여러 MAC에서 재사용하고 C 타일에 부분합을 누적하는 과정](../assets/model-optimization/npu-gemm-tiling-data-reuse.png)
 
 *그림 3-2. GEMM Tiling. A 타일과 B 타일을 SRAM에 적재한 뒤 여러 MAC 연산에서 재사용하고, K 방향의 다음 타일 쌍으로 이동하며 같은 C 타일에 부분합을 누적합니다. 출처: 직접 제작*
 
@@ -196,7 +196,7 @@ Arithmetic Intensity = 128 FLOP/B
 
 타일 4개를 처리하는 데 타일당 DMA 로드 1단위, MP 연산 1단위가 걸리는 경우를 가정합니다.
 
-![DMA Prefetch의 Sequential 연산과 Double Buffering Pipeline 타임라인 비교](../assets/03-model-optimization/npu-pipeline-dma-prefetch-timeline.png)
+![DMA Prefetch의 Sequential 연산과 Double Buffering Pipeline 타임라인 비교](../assets/model-optimization/npu-pipeline-dma-prefetch-timeline.png)
 
 *그림 3-3. DMA Prefetch 타임라인. (a) Sequential 연산은 로드가 끝나야 연산을 시작하고, 연산이 끝나야 다음 로드를 시작합니다. (b) Double Buffering은 MP가 타일 T0을 계산하는 동안 DMA Engine이 T1을 두 번째 버퍼에 로드합니다. 출처: 직접 제작*
 
@@ -217,7 +217,7 @@ Double Buffering을 적용할 때 함께 검토할 사항은 두 가지입니다
 
 Transformer 한 층에서는 행렬 곱(MP)과 비선형 연산(VP)이 번갈아 실행됩니다. Attention에서는 `QKᵀ`(MP) → Softmax(VP) → `×V`(MP), FFN에서는 Linear(MP) → GELU(VP) → Linear(MP) 순서입니다. 타일 4개에 대해 타일당 행렬 곱 2단위, Softmax 1단위가 걸리는 경우를 가정합니다. 여기서 T0~T3은 Query 행 블록이며, 각 타일이 `QKᵀ` 한 행 전체를 담고 있다고 가정합니다.
 
-![Matrix Processor와 Vector Processor의 Sequential 연산과 Pipeline 실행 타임라인 비교](../assets/03-model-optimization/npu-pipeline-matrix-vector-overlap-timeline.png)
+![Matrix Processor와 Vector Processor의 Sequential 연산과 Pipeline 실행 타임라인 비교](../assets/model-optimization/npu-pipeline-matrix-vector-overlap-timeline.png)
 
 *그림 3-4. MP와 VP의 중첩 실행 타임라인. (a) Sequential 연산은 한 타일의 행렬 곱이 끝난 뒤 Softmax를 실행하고, 그동안 MP는 Stall 상태입니다. (b) Pipeline은 VP가 T0의 Softmax를 계산하는 동안 MP가 T1의 행렬 곱을 시작합니다. 출처: 직접 제작*
 
@@ -238,7 +238,7 @@ Transformer 한 층에서는 행렬 곱(MP)과 비선형 연산(VP)이 번갈아
 
 DMA Engine, MP, VP를 모두 중첩하면 각 타일이 세 단계를 거치는 3단 Pipeline이 됩니다. 단계마다 1단위씩 걸린다고 가정한 타임라인은 다음과 같습니다.
 
-![DMA Engine, Matrix Processor, Vector Processor를 모두 중첩한 3단 Pipeline의 Sequential 연산과 Pipeline 타임라인 비교](../assets/03-model-optimization/npu-pipeline-three-stage-timeline.png)
+![DMA Engine, Matrix Processor, Vector Processor를 모두 중첩한 3단 Pipeline의 Sequential 연산과 Pipeline 타임라인 비교](../assets/model-optimization/npu-pipeline-three-stage-timeline.png)
 
 *그림 3-5. 3단 Pipeline 타임라인. (a) Sequential 연산은 한 타일의 로드, 행렬 곱, Vector 연산이 모두 끝나야 다음 타일을 시작합니다. (b) Pipeline은 DMA Engine이 T1을 로드하는 동안 MP가 T0을 계산하고, 그다음 시간 단위부터는 세 유닛이 서로 다른 타일을 동시에 처리합니다. 출처: 직접 제작*
 

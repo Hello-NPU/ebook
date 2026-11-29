@@ -27,7 +27,7 @@ AI 산업의 무게중심은 학습(training)에서 추론과 서비스로 옮�
 
 따라서 NPU의 핵심은 계산량을 늘리는 데 있지 않습니다. NPU는 데이터를 연산기 가까이 두고 재사용해 이동 자체를 줄이는 데 초점을 맞춘 가속기입니다 [3].
 
-![Google TPU v4 패키지: 가운데 ASIC과 이를 둘러싼 4개의 HBM 스택, 액체 냉각 장치가 부착된 실물 사진](../assets/01-npu-intro/google-tpu-v4-package.jpg)
+![Google TPU v4 패키지: 가운데 ASIC과 이를 둘러싼 4개의 HBM 스택, 액체 냉각 장치가 부착된 실물 사진](../assets/npu-intro/google-tpu-v4-package.jpg)
 
 *그림 1-1. 전용 AI 가속기의 실물 예시인 Google TPU v4 패키지(가운데 ASIC과 HBM 4스택, 액체 냉각). 4절에서 다루는 2017년 TPU v1과는 다른 세대입니다. 출처: [4], [5] (CC BY 4.0)*
 
@@ -125,7 +125,7 @@ fallback이 일어나면 NPU와 CPU 사이에 다음 과정이 추가됩니다.
 
 세 가지 제한은 서로 독립적이지 않습니다. 정밀도를 낮추고, 학습 경로를 걷어내고, 지원 연산을 좁히는 선택은 하나의 설계 방향으로 수렴합니다. 그 방향은 "복잡한 제어와 범용 기능을 줄인 면적에 MAC과 SRAM을 더 채운다"는 것이며, 결과는 AI 추론에 특화된 효율입니다.
 
-![Precision, Training, Programmability 세 축에서 무엇을 버리고 무엇을 얻는지 보여주는 다이어그램](../assets/01-npu-intro/npu-tradeoff-precision-training-programmability.svg)
+![Precision, Training, Programmability 세 축에서 무엇을 버리고 무엇을 얻는지 보여주는 다이어그램](../assets/npu-intro/npu-tradeoff-precision-training-programmability.svg)
 
 *그림 1-2. NPU의 세 가지 트레이드오프. 각 축의 "버리는 것"과 "얻는 것"이 짝을 이루고, 세 선택이 AI 추론 특화 효율로 수렴합니다. 출처: 직접 제작*
 
@@ -135,7 +135,7 @@ fallback이 일어나면 NPU와 CPU 사이에 다음 과정이 추가됩니다.
 
 GPU와 NPU는 완전히 분리된 두 종류의 기계가 아닙니다. 둘은 범용 제어에서 도메인 특화로 이어지는 하나의 스펙트럼 위에 있습니다.
 
-![CPU에서 GPU, GPU+Tensor Core, NPU/TPU, 고정 기능 ASIC으로 이어지는 범용성-효율 스펙트럼](../assets/01-npu-intro/generality-efficiency-spectrum.svg)
+![CPU에서 GPU, GPU+Tensor Core, NPU/TPU, 고정 기능 ASIC으로 이어지는 범용성-효율 스펙트럼](../assets/npu-intro/generality-efficiency-spectrum.svg)
 
 *그림 1-3. 범용성-효율 스펙트럼. 왼쪽일수록 범용성·유연성이 높고, 오른쪽일수록 워크로드가 맞을 때의 특화 효율이 높습니다. 출처: 직접 제작*
 
@@ -195,7 +195,7 @@ GPU와 NPU는 완전히 분리된 두 종류의 기계가 아닙니다. 둘은 �
 | Control Unit | 컴파일러가 미리 정한 순서대로 연산기에 명령을 스케줄링 | 3.2 정적으로 예측 가능한 실행 순서 |
 | SRAM/Scratchpad | Off-chip 접근을 최소화하도록 데이터를 온칩에 두고 재사용 | 1.2 데이터 재사용, 3.4 MAC과 SRAM 확충 |
 
-![Off-chip DRAM/HBM에서 DMA Engine을 거쳐 SRAM으로, 다시 Matrix/Vector Processor로 이어지는 NPU 코어의 데이터 흐름과 Control Unit의 스케줄링 신호](../assets/01-npu-intro/npu-core-five-blocks-dataflow.svg)
+![Off-chip DRAM/HBM에서 DMA Engine을 거쳐 SRAM으로, 다시 Matrix/Vector Processor로 이어지는 NPU 코어의 데이터 흐름과 Control Unit의 스케줄링 신호](../assets/npu-intro/npu-core-five-blocks-dataflow.svg)
 
 *그림 1-4. NPU 코어의 다섯 블록과 데이터 흐름. Control Unit이 컴파일 시점에 정한 순서대로 명령을 내리고, 데이터는 Off-chip 메모리에서 SRAM을 거쳐 연산 유닛으로 이동합니다. 출처: 직접 제작*
 

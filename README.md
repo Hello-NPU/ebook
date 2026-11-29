@@ -17,14 +17,22 @@
 - 03. Model Optimization: NPU 100% 활용하기
 - 04. Low Precision & Quantization: 성능과 효율 사이
 - 05. RBLN SDK 시작하기: Hello, NPU!
+- 06. NPU SW Architecture
 
-**2부 AI 모델**에서는 실제 모델을 NPU에 올려 정확도·속도·전력을 재고, LLM 서빙의 기반이 되는 vLLM을 살펴봅니다.
+**2부 AI 모델**에서는 LLM 추론의 구조를 정리하고, 실제 모델을 NPU에 올려 정확도·속도·전력을 재며, LLM 서빙의 기반이 되는 vLLM을 살펴봅니다.
 
-- [06. AI 추론과 LLM 추론: Prefill, Decode, KV 캐시](https://wikidocs.net/504048)
-- 07. NLP 모델 구동기 및 벤치마크 성능 비교
-- 08. LLM과 vLLM 이해하기
+- 07. AI 추론과 LLM 추론: Prefill, Decode, KV 캐시
+- 08. Vision 모델 구동기 및 벤치마크 성능 비교
+- 09. NLP 모델 구동기 및 벤치마크 성능 비교
+- 10. LLM과 vLLM 이해하기
+- 11. 생명과학 모델 구동기 및 벤치마크 성능 비교
 
-NPU에서의 LLM 서빙과 개선 사례(3부), 벤치마크 모음·자주 막히는 것들·용어집(부록)은 계속 채워 나가고 있습니다.
+**3부 응용 사례**에서는 vLLM 서빙 개선과 NPU 기반 서비스 구축을 다룹니다.
+
+- 12. vLLM 서빙 개선
+- 13. AI 모델 서비스 구축
+
+**부록**에는 벤치마크 모음(14장), 자주 막히는 것들(15장), 용어집(16장)을 모읍니다. 장 순서는 Hello, NPU 랩 세미나 목차를 따르며, 원고가 아직 없는 장은 자리만 먼저 만들어 두고 계속 채워 나갑니다.
 
 ## Hello, NPU 랩
 
