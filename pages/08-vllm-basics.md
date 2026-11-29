@@ -1,6 +1,6 @@
 ## 개요
 
-vLLM은 대규모 언어 모델(LLM) 추론과 서빙의 핵심 병목인 KV 캐시(KV cache) 메모리 관리와 배치 스케줄링을 혁신한 오픈소스 서빙 엔진입니다. 이 장에서는 LLM 추론의 구조적 병목 원인과 PagedAttention, 연속 배칭(Continuous Batching), vLLM V1 아키텍처, 그리고 분산 추론·양자화·Prefill/Decode 분리 기법을 하드웨어 동작 원리 수준에서 살펴봅니다. 이를 통해 향후 NPU 환경에서 LLM을 서빙([09. NPU에 LLM 서빙하기](https://wikidocs.net/487815))하고 병목을 진단·개선([10. vLLM 서빙 문제점과 개선기](https://wikidocs.net/487816))하기 위한 기반 지식을 습득할 수 있습니다.
+vLLM은 대규모 언어 모델(LLM) 추론과 서빙의 핵심 병목인 KV 캐시(KV cache) 메모리 관리와 배치 스케줄링을 혁신한 오픈소스 서빙 엔진입니다. 이 장에서는 LLM 추론의 구조적 병목 원인과 PagedAttention, 연속 배칭(Continuous Batching), vLLM V1 아키텍처, 그리고 분산 추론·양자화·Prefill/Decode 분리 기법을 하드웨어 동작 원리 수준에서 살펴봅니다. 이를 통해 향후 NPU 환경에서 LLM을 서빙([09. NPU에 LLM 서빙하기](https://wikidocs.net/504052))하고 병목을 진단·개선([10. vLLM 서빙 문제점과 개선기](https://wikidocs.net/504053))하기 위한 기반 지식을 습득할 수 있습니다.
 
 ## 1. vLLM 개요 및 탄생 배경
 
@@ -598,12 +598,12 @@ vllm serve meta-llama/Llama-3.1-405B-Instruct --tensor-parallel-size 8 --pipelin
 
 #### GPU 내부 `CUDA Core`와 `Tensor Core`의 역할 분담
 
-GPU 칩(SM) 안에는 역할이 다른 두 종류의 연산 유닛이 함께 들어 있으며, 트랜스포머 레이어 안에서 교대로 분업합니다 [7]. ([02. NPU HW Architecture: AI 추론을 위한 전용 하드웨어](https://wikidocs.net/487809)에서 살펴본 NPU의 Vector Processor와 Tensor Processor의 분업 구조와 직접 대응됩니다.)
+GPU 칩(SM) 안에는 역할이 다른 두 종류의 연산 유닛이 함께 들어 있으며, 트랜스포머 레이어 안에서 교대로 분업합니다 [7]. ([02. NPU HW Architecture: AI 추론을 위한 전용 하드웨어](https://wikidocs.net/504043)에서 살펴본 NPU의 Vector Processor와 Tensor Processor의 분업 구조와 직접 대응됩니다.)
 
 | 비교 항목 | **CUDA Core** (범용 스칼라 연산기) | **Tensor Core** (행렬 곱셈 전용 연산기) |
 |---|---|---|
 | **1클럭당 처리 단위** | 숫자 1개 $\times$ 숫자 1개 + 숫자 1개 ($a \times b + c$ 단건 스칼라 연산) | 행렬 타일 $\times$ 행렬 타일 + 행렬 ($D = A \times B + C$, 예: `16×16` 행렬 타일 일괄 계산) |
-| **NPU 대응 유닛 ([02장](https://wikidocs.net/487809))** | Vector Processor (SIMD 원소 단위 연산) | Tensor / Matrix Processor (MAC Array / Systolic Array) |
+| **NPU 대응 유닛 ([02장](https://wikidocs.net/504043))** | Vector Processor (SIMD 원소 단위 연산) | Tensor / Matrix Processor (MAC Array / Systolic Array) |
 | **수행 가능한 연산** | 사칙연산, 나눗셈, $\sqrt{x}$, $\exp(x)$, $\sin/\cos$, 비트 연산(`LOP3`), 조건문 등 모든 수학 연산 | 행렬 곱셈·누적(MMA) 연산 전용 (나눗셈이나 지수 함수 등은 불가능) |
 | **연산 속도 (H100 SXM 기준)** | 약 **67 TFLOPS** (FP32) [7] | 약 **989 TFLOPS** (FP16) / **1,979 TFLOPS** (FP8) [7] |
 | **vLLM / LLM 내 담당 업무** | 행렬 곱셈이 아닌 나머지 연산: `LayerNorm` / `RMSNorm`, `RoPE` ($\sin, \cos$), `SiLU` / `GeLU` 활성화 함수, `Softmax` ($\exp$), `Marlin` 4비트 즉석 압축 해제 및 `kv_scale` 복원 | 전체 연산량(FLOPs)의 90% 이상을 차지하는 행렬 곱셈(GEMM): `Q, K, V, Output` 선형 투영, `FFN` (`Up / Gate / Down`), `FlashAttention` 내부의 $Q \times K^T$ 및 $\text{Score} \times V$ |
