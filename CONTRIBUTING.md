@@ -9,7 +9,7 @@ ebook/
   TOC.md        # 목차. 위키독스 페이지 구조와 페이지 제목을 정합니다
   README.md     # 책 제목(첫 줄 #)과 책 소개. 위키독스 책 소개에 그대로 보입니다
   pages/        # 본문 (각 장 = 한 파일, 본문에 H1 없음)
-  assets/       # 이미지 (장별 폴더: assets/NN-slug/)
+  assets/       # 이미지 (장별 폴더: assets/slug/)
   templates/    # 챕터 작성 템플릿 (발행 안 됨)
   AGENTS.md     # 작성 규약 (사람·AI 공통)
   CLAUDE.md     # Claude Code 자동화 안내
@@ -28,7 +28,7 @@ ebook/
 
 ## 빠른 시작
 
-1. 저장소를 클론하고 브랜치를 만듭니다: `git switch -c docs/09-serving`
+1. 저장소를 클론하고 브랜치를 만듭니다: `git switch -c docs/llm-serving`
 2. `pages/`에서 담당 장을 작성·수정합니다. (형식은 [templates/chapter.md](templates/chapter.md))
 3. 새 페이지를 만들었다면 [TOC.md](TOC.md)에 등록합니다.
 4. 커밋 후 Pull Request를 올립니다. 리뷰를 거쳐 `main`에 머지되면 미러 Action을 거쳐 위키독스에 발행됩니다(아래 [발행 경로](#발행-경로)).
@@ -37,8 +37,8 @@ ebook/
 
 작성 규약은 [AGENTS.md](AGENTS.md)를 따릅니다. 핵심만:
 
-- 한국어 합니다체, 용어는 [용어집](pages/13-glossary.md) 기준
-- 파일명 `NN-slug.md`(두 자리 번호). 본문에 H1(`#`)을 쓰지 않고 `## 개요`로 시작합니다. 장 제목은 `TOC.md`에만 쓰고, 파일 번호와 TOC 제목 번호를 맞춥니다.
+- 한국어 합니다체, 용어는 [용어집](pages/glossary.md) 기준
+- 파일명은 번호 없이 `slug.md`(kebab-case)입니다. 본문에 H1(`#`)을 쓰지 않고 `## 개요`로 시작합니다. 장 제목과 번호는 `TOC.md`에만 씁니다. 파일 이름을 바꾸면 위키독스 주소가 바뀌므로 함부로 바꾸지 않습니다.
 - 추정값·지어낸 수치 금지. 실제 결과만, 없으면 `> 📝 실습 채움`
 
 ## Git이 익숙하지 않다면
