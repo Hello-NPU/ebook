@@ -141,7 +141,7 @@ SST-2 validation 872문장 전체로 쟀습니다. 기준은 CPU PyTorch fp32 �
 - 평균 오차 0.013은 로짓 절대값 평균(3.11)의 약 0.4%입니다. CPU bf16(0.0087)과 같은 자릿수의 편차입니다.
 - NPU 내부 연산 정밀도는 확인하지 못했습니다. 컴파일 설정 파일의 dtype은 float32였지만 실제 내부 정밀도와 같은지는 확인하지 않았습니다.
 
-![CPU fp32 대비 NPU 로짓 마진 산점도](../assets/nlp-models/bert-accuracy-margin.jpg)
+![CPU fp32 대비 NPU 로짓 마진 산점도](../assets/09-nlp-models/bert-accuracy-margin.jpg)
 
 *그림 9-1. CPU fp32 대비 로짓 마진(긍정−부정) 산점도. 왼쪽은 NPU(batch 16, L128), 오른쪽은 CPU bf16. 출처: 직접 제작*
 
@@ -174,7 +174,7 @@ CPU와 코사인 0.99992 이상이었습니다. 다운스트림 검색 정확도
 - NPU의 반복 간 편차는 작았습니다. p5~p95가 중앙값의 ±10% 이내인 조건이 대부분이었습니다.
 - MiniLM 임베딩은 batch 16, L128에서 NPU 3505 samples/s, CPU fp32 87.3 samples/s였습니다.
 
-![RoBERTa 분류의 길이별 latency와 throughput](../assets/nlp-models/bert-speed.jpg)
+![RoBERTa 분류의 길이별 latency와 throughput](../assets/09-nlp-models/bert-speed.jpg)
 
 *그림 9-2. RoBERTa-base SST-2의 L별 latency와 throughput. 출처: 직접 제작*
 
@@ -197,7 +197,7 @@ CPU 측정은 단일 실행이라 불확실성이 있습니다. batch 1, L64를 
 - 같은 batch 16에서 L을 128에서 512로 늘리면 샘플당 에너지가 약 4.6배(70→326mJ)가 되었습니다. 패딩 길이를 크게 잡는 만큼 에너지가 낭비됩니다.
 - CPU 전력은 측정하지 못했습니다. 가상 환경이라 RAPL/hwmon 센서가 없습니다. 따라서 CPU와의 에너지 효율 비교는 하지 않았습니다.
 
-![NPU 카드 전력 시계열](../assets/nlp-models/bert-power-trace.jpg)
+![NPU 카드 전력 시계열](../assets/09-nlp-models/bert-power-trace.jpg)
 
 *그림 9-3. RoBERTa-base 추론 중 NPU 카드 전력 시계열. 출처: 직접 제작*
 
@@ -268,7 +268,7 @@ print(tok.decode(out[0], skip_special_tokens=True))
 - 문항 200개의 표준오차는 약 3%p이므로 0.5%p 차이는 문항 1개 차이이고 의미가 없습니다. 이 점수는 공개 리더보드 수치와 직접 비교하지 않습니다. 공개 GPU 수치와의 비교는 [14. 벤치마크 모음](https://wikidocs.net/504068)의 4절에서 다룹니다.
 - 글자 선택은 보기를 A~D로 나열하고 다음 토큰의 로짓을 비교하는 방식입니다. gemma-2b 베이스가 이 형식에 약해 HellaSwag는 우연 수준(25%)에 가깝습니다. 이 방식은 점수 자체보다 CPU와 같은 답을 내는지 보는 용도로만 썼습니다.
 
-![gemma-2b 정확도 비교](../assets/nlp-models/gemma2b-accuracy.jpg)
+![gemma-2b 정확도 비교](../assets/09-nlp-models/gemma2b-accuracy.jpg)
 
 *그림 9-4. gemma-2b의 CPU fp32 대비 NPU 정확도. 출처: 직접 제작*
 
@@ -281,7 +281,7 @@ print(tok.decode(out[0], skip_special_tokens=True))
 
 NPU가 비트 단위로 같은 결과를 내는 것은 아닙니다. 다만 CPU에서 bf16으로 돌렸을 때보다 fp32와 덜 어긋났으므로 일반적인 저정밀 추론 수준의 편차로 판단합니다. 첫 불일치 위치는 2~62에 분포했고 앞쪽(2~4)에서 갈라진 시퀀스도 있었습니다. 프롬프트 100개, 단일 실행이어서 이 순위의 통계적 유의성은 검정하지 않았습니다.
 
-![첫 불일치 위치 분포](../assets/nlp-models/gemma2b-first-mismatch.jpg)
+![첫 불일치 위치 분포](../assets/09-nlp-models/gemma2b-first-mismatch.jpg)
 
 *그림 9-5. greedy 생성에서 CPU fp32와 처음 갈라진 토큰 위치. 출처: 직접 제작*
 
@@ -316,7 +316,7 @@ CPU 결과(batch 1, 중앙값)입니다.
 
 디코드 속도의 이론 상한은 가중치 읽기만 센 낙관적인 값입니다. 가중치는 5.012GB(HF 체크포인트의 `total_size`), 카드 메모리 대역폭은 256GB/s입니다[1]. 상한은 256 ÷ 5.012 = 51.1 tok/s이고, batch 1의 실측 34.05 tok/s는 상한의 66.7%입니다. batch 4는 62.4%, batch 8은 53.4%로 batch가 커질수록 비율이 떨어졌습니다. 원인(KV 캐시 접근, 연산, 호스트 오버헤드 중 무엇인지)은 분리해 측정하지 않았습니다.
 
-![gemma-2b 속도](../assets/nlp-models/gemma2b-speed.jpg)
+![gemma-2b 속도](../assets/09-nlp-models/gemma2b-speed.jpg)
 
 *그림 9-6. gemma-2b의 NPU와 CPU 속도(TTFT, 디코드 tok/s). 출처: 직접 제작*
 
@@ -338,7 +338,7 @@ CPU 결과(batch 1, 중앙값)입니다.
 - 카드 전력만이며 호스트 CPU 전력은 빠져 있습니다. 샘플은 1Hz여서 정밀한 값은 아닙니다.
 - CPU 전력은 측정하지 못했으므로 CPU와의 에너지 효율 비교는 하지 않았습니다.
 
-![gemma-2b 전력 시계열](../assets/nlp-models/gemma2b-power-trace.jpg)
+![gemma-2b 전력 시계열](../assets/09-nlp-models/gemma2b-power-trace.jpg)
 
 *그림 9-7. gemma-2b 디코드 중 NPU 카드 전력 시계열(2026-11-01 측정, 센서 시각 보정 전). 출처: 직접 제작*
 

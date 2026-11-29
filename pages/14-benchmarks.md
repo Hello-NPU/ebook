@@ -80,7 +80,7 @@ EleutherAI lm-evaluation-harness 0.4.13에 NPU용 모델 래퍼를 붙여, 정�
 
 *표 14-3. gemma-2b의 NPU 점수와 리더보드 v1 공개 점수(두 실행 평균) 비교. 공개 수치 출처: [1]*
 
-![프로토콜 A에서 NPU와 공개 GPU 점수 비교](../assets/benchmarks/gemma2b-npu-vs-gpu-protocol-a.jpg)
+![프로토콜 A에서 NPU와 공개 GPU 점수 비교](../assets/14-benchmarks/gemma2b-npu-vs-gpu-protocol-a.jpg)
 
 *그림 14-1. 프로토콜 A의 NPU와 공개 GPU 점수 비교. 출처: 직접 제작*
 
@@ -112,7 +112,7 @@ EleutherAI lm-evaluation-harness 0.4.13에 NPU용 모델 래퍼를 붙여, 정�
 
 *표 14-4. gemma-2b의 NPU 점수와 Gemma 기술 보고서 점수 비교. 보고서 수치 출처: [3] Table 6*
 
-![프로토콜 B에서 NPU와 보고서 점수 비교](../assets/benchmarks/gemma2b-npu-vs-gpu-protocol-b.jpg)
+![프로토콜 B에서 NPU와 보고서 점수 비교](../assets/14-benchmarks/gemma2b-npu-vs-gpu-protocol-b.jpg)
 
 *그림 14-2. 프로토콜 B의 NPU와 보고서 점수 비교. 지표가 확정되지 않은 항목은 acc_norm이 있으면 acc_norm을, 없으면 acc를 표시했습니다. 출처: 직접 제작*
 
@@ -242,7 +242,7 @@ Hugging Face `generate`가 GPU의 상한이 아닐 수 있어 최적화된 서�
 - `gpu_memory_utilization` 0.90(24GB 기본)과 0.66의 속도 차이는 9개 조건 모두 0.5% 이내였습니다. 반복 편차 범위 안입니다.
 - vLLM의 TTFT는 호출 시간으로 근사한 값이라 HF·NPU의 TTFT와 같은 정의가 아닙니다. 입력 2048, batch 8에서 vLLM 0.884초, HF 0.954초로 비슷했습니다.
 
-![NPU와 GPU의 디코드 처리량(입력 128)과 입력 길이별 TTFT](../assets/benchmarks/gemma2b-npu-vs-gpu-speed.jpg)
+![NPU와 GPU의 디코드 처리량(입력 128)과 입력 길이별 TTFT](../assets/14-benchmarks/gemma2b-npu-vs-gpu-speed.jpg)
 
 *그림 14-3. NPU(optimum-rbln), GPU HF(bf16, fp16), GPU vLLM(16GB 제한)의 디코드 처리량과 입력 길이별 TTFT. 막대 위 검은 선은 24GB 기본(0.90) 값(약 1% 이내)입니다. 출처: 직접 제작*
 
@@ -294,7 +294,7 @@ NPU에서도 vLLM 계열 엔진으로 같은 측정을 했습니다. vllm-rbln 0
 
 *표 14-10. NPU의 두 경로(optimum-rbln, vllm-rbln)와 GPU vLLM의 속도, 새 토큰 64개. 라벨이 없는 값은 모두 디코드 처리량(batch 전체 합)입니다. 출처: 직접 측정*
 
-![NPU(vLLM 경로)와 GPU(vLLM, 16GB 제한)의 디코드 속도와 첫 토큰까지의 시간](../assets/benchmarks/gemma2b-npu-vllm-vs-gpu-vllm.jpg)
+![NPU(vLLM 경로)와 GPU(vLLM, 16GB 제한)의 디코드 속도와 첫 토큰까지의 시간](../assets/14-benchmarks/gemma2b-npu-vllm-vs-gpu-vllm.jpg)
 
 *그림 14-4. NPU(vllm-rbln 경로)와 GPU(vLLM, 16GB 제한)의 디코드 속도(입력 128)와 batch 1의 TTFT 근사. 출처: 직접 제작*
 
@@ -396,7 +396,7 @@ NPU는 batch를 고정하고 입력 길이를 128, 512, 2048로 바꿔 전력과
 
 *표 14-14. NPU 프리필의 입력 길이별 에너지(생성 1토큰을 30초 이상 반복). 출처: 직접 측정*
 
-![입력 길이별 NPU 디코드 에너지와 프리필 에너지](../assets/benchmarks/gemma2b-efficiency-length.jpg)
+![입력 길이별 NPU 디코드 에너지와 프리필 에너지](../assets/14-benchmarks/gemma2b-efficiency-length.jpg)
 
 *그림 14-5. 입력 길이별 NPU 에너지. 왼쪽은 디코드 J/토큰(세로축 로그), 오른쪽은 프리필 mJ/입력토큰(세로축이 20.4~22.6으로 확대되어 있음). 출처: 직접 제작*
 
@@ -436,7 +436,7 @@ GPU는 같은 조건(batch 1, 8 고정, 입력 128/512/2048, 디코드 384토큰
 
 *표 14-16. GPU(HF bf16) 프리필의 입력 길이별 에너지. 출처: 직접 측정*
 
-![GPU의 입력 길이별 보드 전력, 디코드 J/토큰, 프리필 mJ/입력토큰](../assets/benchmarks/gemma2b-gpu-energy-length.jpg)
+![GPU의 입력 길이별 보드 전력, 디코드 J/토큰, 프리필 mJ/입력토큰](../assets/14-benchmarks/gemma2b-gpu-energy-length.jpg)
 
 *그림 14-6. 입력 길이별 GPU 에너지. 왼쪽부터 정상 상태 보드 전력, 디코드 J/토큰(세로축 로그), 프리필 mJ/입력토큰. 출처: 직접 제작*
 
@@ -515,7 +515,7 @@ GPU는 같은 조건(batch 1, 8 고정, 입력 128/512/2048, 디코드 384토큰
 
 *표 14-18. MiniLM-L6 임베딩의 NPU와 GPU 속도. NPU는 이 4개 조건만 컴파일했습니다. 출처: 직접 측정*
 
-![RoBERTa-base SST-2의 NPU와 GPU 처리량과 샘플당 에너지](../assets/benchmarks/bert-npu-vs-gpu.jpg)
+![RoBERTa-base SST-2의 NPU와 GPU 처리량과 샘플당 에너지](../assets/14-benchmarks/bert-npu-vs-gpu.jpg)
 
 *그림 14-7. RoBERTa-base SST-2 분류의 NPU와 GPU(fp32, fp16) 처리량(왼쪽)과 샘플당 에너지(오른쪽, 세로축 로그). 출처: 직접 제작*
 
