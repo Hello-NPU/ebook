@@ -65,11 +65,11 @@ GPU는 PyTorch eager 방식으로, NPU는 SDK로 컴파일한 모델로 실행�
 
 ### 2.1 CPU·GPU·NPU의 역할
 
-CPU·GPU·NPU는 계산을 수행하는 장치입니다. CPU는 데이터 준비와 일반적인 프로그램 실행을 담당하고, GPU와 NPU는 AI 모델에서 반복되는 대규모 계산을 처리하는 데 사용합니다. 이번 실험에서는 데이터를 준비하고 최종 밝기를 계산하는 과정은 CPU에 두고, 계산량이 큰 ESM-2의 특징 추출을 GPU 또는 NPU에 맡겼습니다. 따라서 두 장치를 비교한다는 것은 연구 전체를 서로 다른 기계에서 수행했다는 뜻이 아니라, 같은 예측 과정의 특징 추출 단계를 바꿔 실행했다는 뜻입니다. NPU 내부 구조는 앞 장에서 다룬 내용을 참고합니다.
+CPU·GPU·NPU는 계산을 수행하는 장치입니다. CPU는 데이터 준비와 일반적인 프로그램 실행을 담당하고, GPU와 NPU는 AI 모델에서 반복되는 대규모 계산을 처리하는 데 사용합니다. 이번 실험에서는 데이터를 준비하고 최종 밝기를 계산하는 과정은 CPU에 두고, 계산량이 큰 ESM-2의 특징 추출을 GPU 또는 NPU에 맡겼습니다. 따라서 두 장치를 비교한다는 것은 연구 전체를 서로 다른 기계에서 수행했다는 뜻이 아니라, 같은 예측 과정의 특징 추출 단계를 바꿔 실행했다는 뜻입니다. NPU 내부 구조는 [2장](https://wikidocs.net/504043)과 [6장](https://wikidocs.net/504060)을 참고합니다.
 
 ### 2.2 RBLN SDK의 세 가지 방법
 
-RBLN SDK는 모델을 NPU에 올리는 방법을 세 가지로 안내합니다[4]. 이 실험은 세 번째 방법을 사용했습니다.
+RBLN SDK는 모델을 NPU에 올리는 방법을 세 가지로 안내합니다[4]. SDK 설치와 기본 사용법은 [5장](https://wikidocs.net/504046)에서 다룹니다. 이 실험은 세 번째 방법을 사용했습니다.
 
 ![RBLN SDK 스택과 모델을 올리는 세 가지 경로](../assets/11-bio-models/02-rbln-sdk-paths.png)
 
@@ -194,7 +194,7 @@ HF EsmModel
   → 호스트(CPU)에서 마스크 평균 → Ridge
 ```
 
-ESM-2를 RBLN SDK로 컴파일해 실행했으며, 일부 모델은 컴파일 호환성을 위한 사전 준비가 필요했습니다. 구체적인 방법은 [7.5](#75-컴파일-호환성-조정)에 기록했습니다.
+ESM-2를 RBLN SDK로 컴파일해 실행했으며, 일부 모델은 컴파일 호환성을 위한 사전 준비가 필요했습니다. 구체적인 방법은 7.5절에 기록했습니다.
 
 설치된 Transformers 4.57.6의 `EsmModel.forward`는 `last_hidden_state`를 반환하며, 실험에서는 `return_dict=False`로 호출해 첫 번째 출력을 사용했습니다. 확인한 8M·35M·150M·3B의 위치 임베딩 설정은 모두 `rotary`입니다.
 
@@ -359,7 +359,7 @@ NPU는 이번 조건에서 다섯 크기를 모두 실행했고, GPU FP16과의 
 
 1. Rives et al., [Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences](https://doi.org/10.1073/pnas.2016239118), PNAS, 2021.
 2. Lin et al., [Evolutionary-scale prediction of atomic-level protein structure with a language model](https://doi.org/10.1126/science.ade2574), Science 379(6637):1123–1130, 2023.
-3. 직접 실험, ESM-2 서버 코드 모음(`GPU/scripts`, `NPU/scripts`, `analysis`, `evidence`, `code-index.csv`), 2026-12-01 회수.
+3. 손보미, [ESM-2 GPU·NPU 실험 코드와 검증 인덱스](https://github.com/hello-npu/ebook/tree/main/assets/11-bio-models/src), 직접 실험, 2026-11-16~17 실행, 2026-12-01 회수. 실행 로그와 결과 JSON은 별도 보관.
 4. Rebellions, [RBLN SDK 문서: AI 엔지니어를 위한 시작하기](https://docs.rbln.ai/latest/ko/for_ai_engineers/index.html), 2026-12-01 확인.
 5. Rebellions, [RBLN SDK v0.12.0 Quick Start (ATOM)](https://docs.rbln.ai/latest/ko/getting_started/quick_start.html), 2026-12-01 확인. 설치 버전은 0.10.1.
 6. Tsien, [The green fluorescent protein](https://doi.org/10.1146/annurev.biochem.67.1.509), Annual Review of Biochemistry 67:509–544, 1998.
