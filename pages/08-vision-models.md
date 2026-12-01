@@ -41,7 +41,7 @@ NPU가 인터넷을 돌아다니며 사진을 찾은 것은 아닙니다. 수집
 | Optimum RBLN / rebel-compiler | 0.10.1 / 0.10.1 | 사용하지 않음 |
 | Diffusers: 이미지 생성 | 0.36.0 | 0.36.0 |
 
-사양과 패키지 버전은 측정 기록에 근거합니다.[1] GPU 서버에는 두 장이 있었지만 비교에는 한 장만 사용했습니다. NPU와 GPU는 서로 다른 서버에 있으므로 호스트 CPU와 저장장치의 영향까지 같다고 볼 수 없습니다.
+사양과 패키지 버전은 측정 기록에 근거합니다.[1] RBLN SDK 설치와 컴파일 흐름은 [5장](https://wikidocs.net/504046)에서 다룹니다. GPU 서버에는 두 장이 있었지만 비교에는 한 장만 사용했습니다. NPU와 GPU는 서로 다른 서버에 있으므로 호스트 CPU와 저장장치의 영향까지 같다고 볼 수 없습니다.
 
 ### 2.2 시간을 어디부터 어디까지 쟀는가
 
@@ -120,7 +120,7 @@ CPU와 NPU의 상위 6장 집합은 세 항목·세 방식의 모든 조합에�
 
 ### 4.2 비교에서 남은 조건 차이
 
-CPU와 GPU에는 FP32 가중치와 입력을 사용했습니다. GPU의 TF32는 껐습니다. NPU는 SDK 컴파일 경로를 사용했으며 내부 연산 정밀도가 CPU와 같다고 검증하지 않았습니다. GPU의 FP16이나 별도 컴파일 최적화도 비교하지 않았습니다.[1]
+CPU와 GPU에는 FP32 가중치와 입력을 사용했습니다. GPU의 TF32는 껐습니다. NPU는 SDK 컴파일 경로를 사용했으며 내부 연산 정밀도가 CPU와 같다고 검증하지 않았습니다. GPU의 FP16이나 별도 컴파일 최적화도 비교하지 않았습니다.[1] NPU의 정밀도와 양자화는 [4장](https://wikidocs.net/504045)에서 다룹니다.
 
 모델 식별자뿐 아니라 가중치 revision, 입력 사진 해시, 전처리 텐서 해시를 고정했습니다. GPU 시간 측정 전후에는 동기화를 수행했습니다. 단, 두 서버를 동시에 측정하지 않았고 전력·에너지를 계측하지 않았으므로 전력 효율에 관한 결론은 내리지 않습니다.
 
@@ -278,7 +278,7 @@ HiRoom 두 장면의 정답 카메라·깊이를 이용해 원인을 나눠 봤�
 | 제품 생성 | 이미지 조건과 구조선의 영향 확인 | 유용성·독창성·실제 제작 가능성 |
 | 공간 복원 | 정답 자료를 이용한 오차 원인 분석 | 촬영 환경 변화와 실제 치수 정확도 |
 
-추천 서비스에서는 먼저 후보 수집의 품질을 확보해야 했습니다. 이미지 생성에서는 조건이 신경망에 전달된다는 사실과 쓸 만한 디자인이 나온다는 사실이 달랐습니다. 공간 복원에서는 수십 ms의 모델 실행보다 복원 품질이 먼저 해결해야 할 문제였습니다.
+추천 서비스에서는 먼저 후보 수집의 품질을 확보해야 했습니다. 이미지 생성에서는 조건이 신경망에 전달된다는 사실과 쓸 만한 디자인이 나온다는 사실이 달랐습니다. 공간 복원에서는 수십 ms의 모델 실행보다 복원 품질이 먼저 해결해야 할 문제였습니다. NPU 기반 서비스 구축은 [13장](https://wikidocs.net/504067)에서 다룹니다.
 
 원고의 수치와 입력 조건은 공개용 측정 기록에 묶었습니다.[1] 원본 파일의 SHA-256도 함께 기록했습니다. 서버 접속 정보, 개인 키, 원본 제품 사진과 모델 가중치는 첨부하지 않았습니다. 이 묶음은 결과와 조건을 검토하기 위한 자료이며, 모든 실험을 즉시 재실행하는 완결된 데이터셋은 아닙니다. 서버 실험 환경은 측정 후 정리했으며 로컬 기록을 바탕으로 작성했습니다.
 
@@ -294,7 +294,7 @@ CLIP은 이번 설정에서 GPU가 가장 빨랐으며, 이미지 생성은 제�
 
 ## 참고
 
-1. 최미연, [Vision 실험 측정 기록 및 원본 해시](https://github.com/arshnim-sketch/ebook/blob/fa4b984f434e74757d389d004585048feca2f26c/assets/08-vision-models/measurements.json), 직접 측정·정리, 2026-11-04~2026-11-24 실행, 2026-11-29 정리. [신뢰도 채널 선택 수정](https://github.com/arshnim-sketch/ebook/blob/fa4b984f434e74757d389d004585048feca2f26c/assets/08-vision-models/conf-slice.patch) 포함.
+1. 최미연, [Vision 실험 측정 기록 및 원본 해시](https://github.com/hello-npu/ebook/blob/main/assets/08-vision-models/measurements.json), 직접 측정·정리, 2026-11-04~2026-11-24 실행, 2026-11-29 정리. [신뢰도 채널 선택 수정](https://github.com/hello-npu/ebook/blob/main/assets/08-vision-models/conf-slice.patch) 포함.
 2. Alec Radford 외, [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020), ICML, 2021.
 3. Rebellions, [Optimum RBLN ControlNet (SD)](https://docs.rbln.ai/latest/software/optimum/model_api/diffusers/pipelines/controlnet.html), 공식 문서, 2026-11-29 확인. 실제 실행 버전은 0.10.1입니다.
 4. Hugging Face, [IP-Adapter](https://huggingface.co/docs/diffusers/using-diffusers/ip_adapter), Diffusers 공식 문서, 2026-11-29 확인.
