@@ -1,0 +1,479 @@
+[
+  {
+    "file": "GPU/scripts/extract_embeddings.py",
+    "original_sha256": "da60526fa55cebc9a4451eeec64d2a4b302ecf4905981b7d31bf4d2d10c722f0",
+    "published_sha256": "4e1b1960415ad52a78a04a5b5eb9da799c95d99a306dcd7a5020b128cc2b00fe",
+    "source": "gpu-current/scripts/extract_embeddings.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_fluorescence.py",
+    "original_sha256": "3b5e68bcd38558937aadeffd660ce0941a3cd3942d640830686304089bbb89ab",
+    "published_sha256": "31b19521989f1bd77c307dc197673fd9777ec9230090c367b92b803a33451f6c",
+    "source": "gpu-current/scripts/evaluate_fluorescence.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_gpu_precision_v1.py",
+    "original_sha256": "88b6401bad944aec9f3b7f2af3b14d3237d47e3896f016230f6afd2fe4e8a7da",
+    "published_sha256": "b752ed62095ddc113717b83fbc99ebf6e35c852d83ffade072b278d1b539514f",
+    "source": "gpu-current/scripts/evaluate_gpu_precision_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/full-test/gpu-fp16-b8-metrics.json;gpu-current/results/v1/full-test/gpu-bf16-b8-metrics.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/check_numerics_v1.py",
+    "original_sha256": "e4e6fed4ed5eca9c80d8ae04655d55fbb1e9eaccb3c24c2d46345c81a676cb1f",
+    "published_sha256": "610c7c332ee30afcf813b108df23f75e222fbc74a40b802c5c15e750a109c719",
+    "source": "gpu-current/scripts/check_numerics_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/benchmark_cpu_gpu_batches.py",
+    "original_sha256": "2f2e7c04d0e74e6f3e5988c9e77eb23c631bbdd8d61854b09c42b6fbf6d65c05",
+    "published_sha256": "7e20dee6237a5c7d65cf6bd0bbf930c96e5ad02909d45aef875a34dc5a525529",
+    "source": "gpu-current/scripts/benchmark_cpu_gpu_batches.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_energy.py",
+    "original_sha256": "b30f3c05d89a13763e452766697028db55f135ca494b6ab5f77aafb0f275b567",
+    "published_sha256": "b30f3c05d89a13763e452766697028db55f135ca494b6ab5f77aafb0f275b567",
+    "source": "gpu-current/scripts/measure_energy.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_energy_b8_repeat.py",
+    "original_sha256": "69bc56644bdda623ee98d8689b8ef93082b438c67103dd657bc09cc43cabb26c",
+    "published_sha256": "69bc56644bdda623ee98d8689b8ef93082b438c67103dd657bc09cc43cabb26c",
+    "source": "gpu-current/scripts/measure_energy_b8_repeat.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/energy_inputs_v1.py",
+    "original_sha256": "cc438a208d9409ac9a3e3875047c7d18d302424d646ab1e614450ac95ca5a785",
+    "published_sha256": "cc438a208d9409ac9a3e3875047c7d18d302424d646ab1e614450ac95ca5a785",
+    "source": "gpu-current/scripts/energy_inputs_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_gpu_energy_v1.py",
+    "original_sha256": "563bfa1ca634e1c3fdb41f5a0dd815641bd505bf8497f6b05209a837137b6795",
+    "published_sha256": "563bfa1ca634e1c3fdb41f5a0dd815641bd505bf8497f6b05209a837137b6795",
+    "source": "gpu-current/scripts/measure_gpu_energy_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/gpu-energy-b8-20261116-224110-241849/manifest.json;gpu-current/results/v1/energy-common-256/gpu-manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_esm35m_gpu_v1.py",
+    "original_sha256": "06dabc07bbd2cbcfb0e7bd4ec0e2cd9f4b6781e56f27bcf45f4f0a4a9c1e52bd",
+    "published_sha256": "06dabc07bbd2cbcfb0e7bd4ec0e2cd9f4b6781e56f27bcf45f4f0a4a9c1e52bd",
+    "source": "gpu-current/scripts/evaluate_esm35m_gpu_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/esm2-35m/gpu-full-20261116-232821-406227/plan.json;gpu-current/results/v1/esm2-35m/gpu-full-20261116-232821-406227/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_esm150m_gpu_v1.py",
+    "original_sha256": "fd5099c892c7480885b2c64894376fd5f55a113ed490d4edd7d83214bb243cda",
+    "published_sha256": "fd5099c892c7480885b2c64894376fd5f55a113ed490d4edd7d83214bb243cda",
+    "source": "gpu-current/scripts/evaluate_esm150m_gpu_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/esm2-150m/gpu-full-20261116-235009-288102/plan.json;gpu-current/results/v1/esm2-150m/gpu-full-20261116-235009-288102/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_esm35m_gpu_energy_v1.py",
+    "original_sha256": "3ec5eb03f25e17cf308952413ef117bf854d5a9e08597b40fc2864b8a45c6125",
+    "published_sha256": "3ec5eb03f25e17cf308952413ef117bf854d5a9e08597b40fc2864b8a45c6125",
+    "source": "gpu-current/scripts/measure_esm35m_gpu_energy_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/gpu-energy35m-b8-20261116-234100-652300/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_esm150m_gpu_energy_v1.py",
+    "original_sha256": "62dd57f3db309f3c912d9f1489c8a0d9353fb8cd1a6aaeb66b6195a1b889aafd",
+    "published_sha256": "62dd57f3db309f3c912d9f1489c8a0d9353fb8cd1a6aaeb66b6195a1b889aafd",
+    "source": "gpu-current/scripts/measure_esm150m_gpu_energy_v1.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v1/gpu-energy150m-b8-20261117-001427-036044/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/check_esm650m_gpu_v2.py",
+    "original_sha256": "d7290ddf4f44c4ae1d8def53e608abe78dcf09da8bcb71acf4bdf08063398c73",
+    "published_sha256": "8228efd87a52e6d1212de3b6a0678127078095c78c134cbb1f2afeef4dea8321",
+    "source": "gpu-current/scripts/check_esm650m_gpu_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-650m/gpu-check-20261117-052125-067700/summary.json;gpu-current/results/v2/esm2-650m/transfer/file-manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/gpu-check-20261117-052125-067700/summary.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/transfer/file-manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_esm650m_gpu_v2.py",
+    "original_sha256": "086f099202d92e8a3a9f6442e70e4b34903c0a640c4f61b6eb92fb650bcb2cda",
+    "published_sha256": "1ca7417ef75621cc7c8b66a8e461df5355145bcce76e19e0d78d1fe4cd2e90e2",
+    "source": "gpu-current/scripts/evaluate_esm650m_gpu_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-650m/gpu-full-20261117-054130-817835/plan.json;gpu-current/results/v2/esm2-650m/gpu-full-20261117-054130-817835/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/gpu-full-20261117-054130-817835/plan.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/gpu-full-20261117-054130-817835/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_esm650m_gpu_energy_v2.py",
+    "original_sha256": "70a92a0d896697886338bfe96b17618dec89365caacfab410fb858ff9240ec59",
+    "published_sha256": "70a92a0d896697886338bfe96b17618dec89365caacfab410fb858ff9240ec59",
+    "source": "gpu-current/scripts/measure_esm650m_gpu_energy_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/gpu-energy650m-b8-r2-20261117-155249-568389/manifest.json;gpu-current/results/v2/gpu-energy650m-b8-r1-20261117-155137-398172/manifest.json;gpu-current/results/v2/gpu-energy650m-b8-r3-20261117-155401-639350/manifest.json;gpu-current/results/v2/gpu-energy650m-b16-r3-20261117-165920-882895/manifest.json;gpu-current/results/v2/gpu-energy650m-b16-r2-20261117-165808-868472/manifest.json;gpu-current/results/v2/gpu-energy650m-b16-r1-20261117-165656-660058/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b8-r2-20261117-155249-568389/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b8-r1-20261117-155137-398172/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b8-r3-20261117-155401-639350/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r3-20261117-165920-882895/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r2-20261117-165808-868472/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r1-20261117-165656-660058/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/sweep_esm650m_gpu_batches_v2.py",
+    "original_sha256": "4f1549512152872e8d19a344a11f134a0dc18d93a0ced4f04431806cbc967c60",
+    "published_sha256": "8a839b8e75968fdf99812759ff18646865d48322e226929b8898bff22a7b6e08",
+    "source": "gpu-current/scripts/sweep_esm650m_gpu_batches_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-650m/gpu-batch-pilot-20261117-074136-217800/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/gpu-batch-pilot-20261117-074136-217800/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/validate_esm650m_gpu_b16_v2.py",
+    "original_sha256": "4d142d729bd8184b60dd6c30acdd3a075c9c319ed05aaac365232a373c0cf1d1",
+    "published_sha256": "8af6729afc664ee221339703567ce0404a22a6956e1435e1b485ef52126d3f75",
+    "source": "gpu-current/scripts/validate_esm650m_gpu_b16_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-650m/gpu-b16-validation-20261117-075307-652712/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/esm2-650m/gpu-b16-validation-20261117-075307-652712/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_esm650m_gpu_b16_energy_v2.py",
+    "original_sha256": "e6b92848838e0d44d1df2a091df6f1b2edd37d8fd4192c4f232f391bfa669941",
+    "published_sha256": "e6b92848838e0d44d1df2a091df6f1b2edd37d8fd4192c4f232f391bfa669941",
+    "source": "gpu-current/scripts/measure_esm650m_gpu_b16_energy_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/gpu-energy650m-b16-r3-20261117-165920-882895/manifest.json;gpu-current/results/v2/gpu-energy650m-b16-r2-20261117-165808-868472/manifest.json;gpu-current/results/v2/gpu-energy650m-b16-r1-20261117-165656-660058/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r3-20261117-165920-882895/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r2-20261117-165808-868472/manifest.json;backups/650m-gpu-20261117-174855.tar.gz/results/v2/gpu-energy650m-b16-r1-20261117-165656-660058/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/check_esm3b_gpu_fp16_v2.py",
+    "original_sha256": "51b634093eb570c93f417b4317158b5c9d71235246bfaa42f7c0d50d1ea447c7",
+    "published_sha256": "0b6d7ebbb23fb3f0eea4b69a712af79d4bc1bcb0de47a47d5771115282832acf",
+    "source": "gpu-current/scripts/check_esm3b_gpu_fp16_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-3b/gpu-fp16-check-20261117-105620-316981/manifest.json;backups/3b-gpu-results-20261117-230547.tar.gz/results/v2/esm2-3b/gpu-fp16-check-20261117-105620-316981/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/evaluate_esm3b_gpu_v2.py",
+    "original_sha256": "2fb117baaa11f0acfffabd0a1e950e57f76b5c3ea6045c47054fa531d235ba19",
+    "published_sha256": "e9dc8a350ce787e54ad95df0b14ba740c80de79509263908c8a17b9246a22277",
+    "source": "gpu-current/scripts/evaluate_esm3b_gpu_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/esm2-3b/gpu-full-20261117-110836-340769/manifest.json;backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/gpu-reference/manifest.json;backups/3b-gpu-results-20261117-230547.tar.gz/results/v2/esm2-3b/gpu-full-20261117-110836-340769/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/measure_esm3b_gpu_energy_v2.py",
+    "original_sha256": "3957b7c0f9b614a5090cc2c6bbfd0252a85e38036c205908e17c73d461f695b6",
+    "published_sha256": "3957b7c0f9b614a5090cc2c6bbfd0252a85e38036c205908e17c73d461f695b6",
+    "source": "gpu-current/scripts/measure_esm3b_gpu_energy_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "gpu-current/results/v2/gpu-energy3b-b8-r2-20261117-195912-647915/manifest.json;gpu-current/results/v2/gpu-energy3b-b8-r1-20261117-195755-075218/manifest.json;gpu-current/results/v2/gpu-energy3b-b8-r3-20261117-200029-910611/manifest.json;backups/3b-gpu-results-20261117-230547.tar.gz/results/v2/gpu-energy3b-b8-r2-20261117-195912-647915/manifest.json;backups/3b-gpu-results-20261117-230547.tar.gz/results/v2/gpu-energy3b-b8-r1-20261117-195755-075218/manifest.json;backups/3b-gpu-results-20261117-230547.tar.gz/results/v2/gpu-energy3b-b8-r3-20261117-200029-910611/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "GPU/scripts/download_esm3b_bin_v2.py",
+    "original_sha256": "789e6ba086c57ad3b96b3a3afc3173142ead6f8998fd85e64348d68af56d94ca",
+    "published_sha256": "77b0f96bbc156370afea7e187bf12c2784253af779fad5b726b4accc5e971701",
+    "source": "gpu-current/scripts/download_esm3b_bin_v2.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/test_esm_npu.py",
+    "original_sha256": "841ce0347766c943c2e23f29068680b292230eeea0d626a0a0173bbd4eb204c9",
+    "published_sha256": "6e718897b527700f8841099694db9bdd55fb77f4e52c1bc04661dd50c6c44f6e",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/test_esm_npu.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/test_esm_npu_b4.py",
+    "original_sha256": "bd839c1ed3dae8fca59d2661f95a773faac676623c6e7681d891ddc7555f2061",
+    "published_sha256": "3d62687eb2b70d241145d67be37189445d2f6249274ed996d12cedd174f3daf8",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/test_esm_npu_b4.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/test_esm_npu_b8.py",
+    "original_sha256": "167ef6cccbaf22f1556342fcb693ed3039420aa5dbdb75e126cfe98b0d585bfa",
+    "published_sha256": "66ecfaa129558304088820766b4dd9e3f164dd59f830ac5795a1dfc0dfcafb08",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/test_esm_npu_b8.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/test_esm_npu_b16.py",
+    "original_sha256": "4501476aa0c38012562d2a581e1c4bd5248969e9f2510509bbd3f7318bfb8b3c",
+    "published_sha256": "a82ca777136cae01fb94232a7dfe7ed78f683cb8ebc5ffb1c8ffd053794c5f3d",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/test_esm_npu_b16.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_npu.py",
+    "original_sha256": "a83cc93fec6fe7dd40beae27ae56728dc72a08cfeb400916a14edcee8d9303b4",
+    "published_sha256": "e0ae52e14ee95d2e841b3180ee14b9a388a40cee1f297e9f95a0adbfb245a1a1",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_npu.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_npu_b8.py",
+    "original_sha256": "562f910a67d9633f73e942e6b23db4fd9d651557d1c74ca979901d76b0bccc2e",
+    "published_sha256": "ca872c7e35f3d3888c368c4e6b6998a1514350088863bbc3c183a94d28d3cb4e",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_npu_b8.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_npu_numerics_v1.py",
+    "original_sha256": "1606b28cd0d85fc1eac96fe0f13f07c2b5c590f5cc6f6c38064ea0f508a8ada4",
+    "published_sha256": "72e8c436eef93fbb7bd5136f7166e1a5966ad16ff97ba1356330881c91eeffe3",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_npu_numerics_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/benchmark_npu_batches.py",
+    "original_sha256": "02f7304b818f63259722239d9d28875dd67190fcd1fdb9c27b5e0fa97ee089fd",
+    "published_sha256": "c2235ac0be60452907eff96c5d1816036f708afe6898d4ebb4b8d6fe7abbea3e",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/benchmark_npu_batches.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/measure_npu_energy_v1.py",
+    "original_sha256": "d8022fe2de1a7299e2a9e6c524be3796368b73ae109812794555415c6b31eb7a",
+    "published_sha256": "d8022fe2de1a7299e2a9e6c524be3796368b73ae109812794555415c6b31eb7a",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/measure_npu_energy_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm35m_npu_v1.py",
+    "original_sha256": "cea99f411865dc4bd17c4c3ddea98e42f4ca66b73f78ccd84cccc70f63deb539",
+    "published_sha256": "c1f7a4398b961fe9ae8cfd894fe40e7b46e65dd632d83db3f9b36b4e180931ed",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm35m_npu_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm150m_npu_v1.py",
+    "original_sha256": "26bab6dfc215a87fa0bb62fc39d8c163d81d56d145d3063cbdc2932565c5b265",
+    "published_sha256": "f886d845523b53b86379d3701879f972dbecf903a9327d50a4581c78f09b1e23",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm150m_npu_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_esm35m_npu_v1.py",
+    "original_sha256": "23b485f2bda282104243ce24c8c126f7f49e3f2e8ab150963d7d17f9bc152f19",
+    "published_sha256": "23b485f2bda282104243ce24c8c126f7f49e3f2e8ab150963d7d17f9bc152f19",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_esm35m_npu_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_esm150m_npu_v1.py",
+    "original_sha256": "b157b30a7046cb5456a422aac39baac881b53788d4cef3618580ffd394992980",
+    "published_sha256": "b157b30a7046cb5456a422aac39baac881b53788d4cef3618580ffd394992980",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_esm150m_npu_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/measure_esm35m_npu_energy_v1.py",
+    "original_sha256": "8d373de7ce994e67778de7f3d0f8394cf1ba7120529e76eb83a1aedaac79741b",
+    "published_sha256": "8d373de7ce994e67778de7f3d0f8394cf1ba7120529e76eb83a1aedaac79741b",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/measure_esm35m_npu_energy_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/measure_esm150m_npu_energy_v1.py",
+    "original_sha256": "aa6f2cf215cbe5014f52c3e31b3b46fd8ea7d1212506f8ab9c27a74be7f21c99",
+    "published_sha256": "aa6f2cf215cbe5014f52c3e31b3b46fd8ea7d1212506f8ab9c27a74be7f21c99",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/measure_esm150m_npu_energy_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm8m_device_pool_v1.py",
+    "original_sha256": "6fffa7a0c94b355ded3d943daddc408f302076a86aa8c1c96e099967f1d0e4f9",
+    "published_sha256": "6fffa7a0c94b355ded3d943daddc408f302076a86aa8c1c96e099967f1d0e4f9",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm8m_device_pool_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_esm8m_device_pool_v1.py",
+    "original_sha256": "dab60f2ebe7ffbdb162fb1f2eca8e0a4c296577d2b464b3f94cd70754880131d",
+    "published_sha256": "dab60f2ebe7ffbdb162fb1f2eca8e0a4c296577d2b464b3f94cd70754880131d",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_esm8m_device_pool_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/benchmark_npu_pooling_v1.py",
+    "original_sha256": "88bfd9fb9cd28d87fd42459af432e065131d3620987019fb387971d7500f8e18",
+    "published_sha256": "88bfd9fb9cd28d87fd42459af432e065131d3620987019fb387971d7500f8e18",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/benchmark_npu_pooling_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm650m_npu_cached_v2.py",
+    "original_sha256": "7f294bded5c4d697eb07dbd53a1f768044450ed736e4516a056603723fc84319",
+    "published_sha256": "6951cf8890463dcf6b761f63af9590a3ff16a23e5d0de87e323db357ed92c8bf",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm650m_npu_cached_v2.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_esm650m_npu_v2.py",
+    "original_sha256": "eface945a8c214def4021f38cf7113472cf7012f6f39a94b4dfc26c8e3af3db0",
+    "published_sha256": "3c0d5aa9feebccb110061166309ef7108ca8afec905a95f4f5ff1bccb20e6a17",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_esm650m_npu_v2.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/measure_esm650m_npu_energy_v2.py",
+    "original_sha256": "7f01572a27c374ceacd1ad9278b02606622773225b2df07e7369827740e46b4d",
+    "published_sha256": "715d4766ca57ed732b3bce2d7d4dfa67da9d7cf78e1debb1500da481f7c4e48a",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/measure_esm650m_npu_energy_v2.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/download_esm3b_npu_v2.py",
+    "original_sha256": "4fc3fda0901d6c40a445c7ae4328b682c138eba849f5cb5897874204ea3b4e07",
+    "published_sha256": "8489d70374b97d52336997a6fb578f255a78812665a2601a833411c7a61da018",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/download_esm3b_npu_v2.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm3b_npu_b1_v2.py",
+    "original_sha256": "70f753b9a6f60e59cefb941d09dd1bc179918f21219e2cc840acbd013f72368a",
+    "published_sha256": "140fa548826e5dd4909843a97a62e2d0b033389e69239d3c2e094aa502120788",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm3b_npu_b1_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-b1-check-20261117-092136-585759/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm3b_npu_b4_v2.py",
+    "original_sha256": "d4e0e3d16cb2c24fe269f56cbe9cf9427b311f387e781c5d792579a68508012a",
+    "published_sha256": "d5aed66603858f4b42a68d8afb6249b12fb9adf383477fe58b43d0e4002dd1aa",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm3b_npu_b4_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-b4-check-20261117-092921-065895/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/check_esm3b_npu_b8_v2.py",
+    "original_sha256": "a717d1b4e4fc5508b6629ce34d57f18befacfa9f5510512dd1fcd08f01d79cbe",
+    "published_sha256": "ce7b1df76daaa10360759942c41ebcb1946273ff953be456426f4281e5f38ecf",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/check_esm3b_npu_b8_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-b8-check-20261117-103430-650983/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/evaluate_esm3b_npu_v2.py",
+    "original_sha256": "fdad3ba38e40d7f47fb46a5f0fe6a4320add0dddc78b1a650373d6938ea91d88",
+    "published_sha256": "d058bcedb06305abcd19fb6746eaeb7a04bc2a5dfb32d968ce69bb651e601024",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/evaluate_esm3b_npu_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-full-20261117-132406-780690/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "NPU/scripts/measure_esm3b_npu_energy_v2.py",
+    "original_sha256": "1a8675171821ef7937c262eca4c8afb683e06b89a33dab4428c1308b5c0fa823",
+    "published_sha256": "4fa5c3797c2891c7c9bafd387803d4734f381bf4be0e783f6fd601ef7fe75548",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/measure_esm3b_npu_energy_v2.py",
+    "verification": "execution-record SHA256 match",
+    "hash_evidence": "backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-energy-b8-r1-20261117-104624-874978/manifest.json;backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-energy-b8-r2-20261117-104743-430084/manifest.json;backups/3b-npu-results-20261117-230515.tar.gz/results/v2/esm2-3b/npu-energy-b8-r3-20261117-104902-077562/manifest.json",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "analysis/scripts/analyze_candidates_v1.py",
+    "original_sha256": "9fdc2803c548274b7880acc99d674c5827f5edb03a9def207c9ff495ba031598",
+    "published_sha256": "9fdc2803c548274b7880acc99d674c5827f5edb03a9def207c9ff495ba031598",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/analyze_candidates_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "analysis/scripts/analyze_scaled_candidates_v1.py",
+    "original_sha256": "c0d2a07a6a4384b83a535e464f5fbb6ed7031969087d8f17d804c437f58dcb90",
+    "published_sha256": "c0d2a07a6a4384b83a535e464f5fbb6ed7031969087d8f17d804c437f58dcb90",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/analyze_scaled_candidates_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  },
+  {
+    "file": "analysis/scripts/summarize_numerics_v1.py",
+    "original_sha256": "ec708e8e85f35fb01c15fe5589c9f8554d650bbfd2ada04d5585d844b581b234",
+    "published_sha256": "5c16e34b5a0f61c6087e1140e4a649d1862a149da75b44d105cc59b1b67d9d93",
+    "source": "backups/3b-npu-results-20261117-230515.tar.gz/scripts/summarize_numerics_v1.py",
+    "verification": "server original; successful workflow record, historical byte-match not established",
+    "hash_evidence": "",
+    "normalization": "server user/host/path placeholders only; no algorithm changes"
+  }
+]
