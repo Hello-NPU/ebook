@@ -307,7 +307,7 @@ NPU는 이번 조건에서 다섯 크기를 모두 실행했고, GPU FP16과의 
 
 서버 원본 코드는 별도 묶음(`GPU/scripts`, `NPU/scripts`, `analysis/scripts`, `code-index.csv`, `evidence`)으로 보관했고, 파일별 SHA256과 검증 수준이 `code-index.csv`에 있습니다[3]. 절대 경로와 GPU 식별자가 서버에 고정되어 있으므로 일괄 실행하면 안 됩니다. 품질이 나빠진 NPU 내부 풀링 실험도 실행에 성공했으므로 선별하지 않고 포함했습니다.
 
-교육용 최소 컴파일 예제는 GitHub 저장소의 [examples/11-bio-models](https://github.com/hello-npu/ebook/tree/main/examples/11-bio-models)에 제공합니다. 서버 원본의 전체 재현 코드가 아니라 성공 흐름을 정리한 별도 예제이며, NPU에서 재실행 검증하지 않았습니다.
+실제 GPU·NPU 실험 관련 소스코드 53개와 파일별 검증 인덱스는 GitHub 저장소의 [assets/11-bio-models/src](https://github.com/hello-npu/ebook/tree/main/assets/11-bio-models/src)에 제공합니다. 실행 근거 로그와 결과 요약은 별도 보관합니다. 사용자·호스트·경로만 익명화했으며 원본과 공개본의 해시를 구분했습니다. 과거 실행 기록과 코드 해시가 일치한 파일과, 당시 동일성을 확인하지 못한 파일은 인덱스에서 구분합니다. 재실행에는 모델·데이터·기준 출력과 경로 의존성 준비가 필요합니다.
 
 ### 7.2 모델 revision과 입력 기록
 
