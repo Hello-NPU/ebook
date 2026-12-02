@@ -1,0 +1,2070 @@
+{
+  "status": "completed",
+  "scope": "one-repeat development pilot; not independent validation",
+  "repeats": 1,
+  "independent_human_validation": false,
+  "place_denominator": 9,
+  "pick_denominator": 9,
+  "methods": {
+    "adaptive": {
+      "clips": {
+        "library-lending-book-organization": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 3.3,
+              "emitted_s": 3.7,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:2",
+              "class_id": 73,
+              "bbox": [
+                656.0017700195312,
+                169.5026092529297,
+                847.5969848632812,
+                374.54437255859375
+              ],
+              "source": "verified-surface-flow",
+              "raw_track_id": 2,
+              "video_id": "library-lending-book-organization",
+              "method": "adaptive",
+              "db_committed_monotonic": 19846.752799034,
+              "recorded_elapsed_s": 19.989682621999236,
+              "record_delay_from_estimated_onset_s": 16.689682621999964,
+              "object_id": "yellow_book"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 13.4,
+              "emitted_s": 13.9,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:17",
+              "class_id": 73,
+              "bbox": [
+                668.625,
+                281.625,
+                960.0,
+                535.875
+              ],
+              "source": "yolo",
+              "raw_track_id": 17,
+              "video_id": "library-lending-book-organization",
+              "method": "adaptive",
+              "db_committed_monotonic": 19907.883589523,
+              "recorded_elapsed_s": 81.12047311100105,
+              "record_delay_from_estimated_onset_s": 67.72047311099959,
+              "object_id": "green_book"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 2,
+              "matches": [],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 1,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 2,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "b02",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.8500000000000001,
+                  "record_delay_s": 17.139682621999235
+                },
+                {
+                  "label_id": "b04",
+                  "kind": "place",
+                  "event_index": 1,
+                  "video_delay_s": 1.3499999999999996,
+                  "record_delay_s": 68.57047311100105
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 141,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 71.83480228199915,
+          "energy_j": 3244.66387816921
+        },
+        "wake-203": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 5.8,
+              "emitted_s": 6.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                473.25,
+                281.25,
+                590.25,
+                389.25
+              ],
+              "source": "yolo",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 19953.514050574,
+              "recorded_elapsed_s": 39.91067176299839,
+              "record_delay_from_estimated_onset_s": 34.11067176299912,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 7.4,
+              "emitted_s": 7.6,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                507.75,
+                271.875,
+                582.75,
+                353.625
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 19962.759212202,
+              "recorded_elapsed_s": 49.15583339099976,
+              "record_delay_from_estimated_onset_s": 41.755833390998305,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 10.8,
+              "emitted_s": 11.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                491.625,
+                313.125,
+                606.375,
+                421.875
+              ],
+              "source": "yolo",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 19986.284310609,
+              "recorded_elapsed_s": 72.68093179800053,
+              "record_delay_from_estimated_onset_s": 61.88093179800126,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 13.1,
+              "emitted_s": 13.3,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                501.0,
+                337.5,
+                592.5,
+                456.0
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 20000.252396404,
+              "recorded_elapsed_s": 86.64901759300119,
+              "record_delay_from_estimated_onset_s": 73.54901759300265,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 22.8,
+              "emitted_s": 23.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                477.375,
+                324.0,
+                595.125,
+                433.5
+              ],
+              "source": "yolo",
+              "raw_track_id": 7,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 20066.959769459,
+              "recorded_elapsed_s": 153.35639064800125,
+              "record_delay_from_estimated_onset_s": 130.55639064800198,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 24.7,
+              "emitted_s": 24.9,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                520.5,
+                295.5,
+                640.5,
+                432.0
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 7,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 20078.344100849,
+              "recorded_elapsed_s": 164.74072203800097,
+              "record_delay_from_estimated_onset_s": 140.04072203800024,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 30.5,
+              "emitted_s": 30.9,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                489.75,
+                340.125,
+                614.25,
+                450.375
+              ],
+              "source": "yolo",
+              "raw_track_id": 10,
+              "video_id": "wake-203",
+              "method": "adaptive",
+              "db_committed_monotonic": 20118.254376865,
+              "recorded_elapsed_s": 204.6509980539995,
+              "record_delay_from_estimated_onset_s": 174.1509980539995,
+              "object_id": "patterned-cup"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 2,
+              "pick_hits": 2,
+              "false_count": 3,
+              "matches": [
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 1,
+                  "video_delay_s": 0.0,
+                  "record_delay_s": 41.55583339099976
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 2,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 62.08093179800053
+                },
+                {
+                  "label_id": "203-8",
+                  "kind": "place",
+                  "event_index": 4,
+                  "video_delay_s": 0.49999999999999645,
+                  "record_delay_s": 130.65639064800126
+                },
+                {
+                  "label_id": "203-9",
+                  "kind": "pick",
+                  "event_index": 5,
+                  "video_delay_s": 0.29999999999999716,
+                  "record_delay_s": 140.14072203800097
+                }
+              ],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 3,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 6,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 4,
+              "pick_hits": 3,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "203-2",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.7999999999999998,
+                  "record_delay_s": 34.51067176299839
+                },
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 1,
+                  "video_delay_s": 0.0,
+                  "record_delay_s": 41.55583339099976
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 2,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 62.08093179800053
+                },
+                {
+                  "label_id": "203-5",
+                  "kind": "pick",
+                  "event_index": 3,
+                  "video_delay_s": -0.1999999999999993,
+                  "record_delay_s": 73.14901759300119
+                },
+                {
+                  "label_id": "203-8",
+                  "kind": "place",
+                  "event_index": 4,
+                  "video_delay_s": 0.49999999999999645,
+                  "record_delay_s": 130.65639064800126
+                },
+                {
+                  "label_id": "203-9",
+                  "kind": "pick",
+                  "event_index": 5,
+                  "video_delay_s": 0.29999999999999716,
+                  "record_delay_s": 140.14072203800097
+                },
+                {
+                  "label_id": "203-10",
+                  "kind": "place",
+                  "event_index": 6,
+                  "video_delay_s": 0.6999999999999993,
+                  "record_delay_s": 174.4509980539995
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "id": "negative-1",
+              "video_id": "wake-203",
+              "start_s": 11.1,
+              "end_s": 12.4,
+              "scenario": "hand_only",
+              "note": "Right hand gestures/approaches near supported cup without lifting.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-2",
+              "video_id": "wake-203",
+              "start_s": 18.0,
+              "end_s": 19.0,
+              "scenario": "hand_only",
+              "note": "Hands move near cup; cup remains supported.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-3",
+              "video_id": "wake-203",
+              "start_s": 23.0,
+              "end_s": 24.1,
+              "scenario": "hand_only",
+              "note": "Hands gesture and approach cup before the next lift.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-5",
+              "video_id": "wake-203",
+              "start_s": 31.7,
+              "end_s": 34.5,
+              "scenario": "camera_only",
+              "note": "Camera moves; cup stationary and left hand stays on table, right hand out of view.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 412,
+          "ticks": 458,
+          "input_duration_s": 45.8,
+          "drain_s": 230.3415819969996,
+          "energy_j": 10440.448974965659
+        },
+        "egodex-087": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 2.9,
+              "emitted_s": 3.4,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:3",
+              "class_id": 41,
+              "bbox": [
+                560.625,
+                245.25,
+                627.375,
+                327.75
+              ],
+              "source": "yolo",
+              "raw_track_id": 3,
+              "video_id": "egodex-087",
+              "method": "adaptive",
+              "db_committed_monotonic": 20207.48073939,
+              "recorded_elapsed_s": 17.73231889700037,
+              "record_delay_from_estimated_onset_s": 14.832318896998913,
+              "object_id": "blue-cup-087"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 1,
+              "matches": [],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 1,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "egodex-087-place",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.6999999999999997,
+                  "record_delay_s": 15.03231889700037
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-087",
+              "start_s": 0,
+              "end_s": 1.3,
+              "kind": "camera_motion_without_target_handling",
+              "note": "Head/camera motion; target resting. Delayed valid notifications are not new false onsets.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 37,
+          "ticks": 37,
+          "input_duration_s": 3.7,
+          "drain_s": 15.047211064000294,
+          "energy_j": 704.2807715349728
+        },
+        "egodex-181": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 3,
+          "ticks": 30,
+          "input_duration_s": 3.0,
+          "drain_s": 3.0245962260014494,
+          "energy_j": 227.54067747756505
+        },
+        "egodex-436": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-436",
+              "start_s": 0,
+              "end_s": 6.566667,
+              "kind": "hand_near_stationary_cup",
+              "note": "No target pick/place observed over entire clip.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 48,
+          "ticks": 66,
+          "input_duration_s": 6.566666666666666,
+          "drain_s": 18.92095158333177,
+          "energy_j": 966.9574542945944
+        },
+        "tableware-wiping": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "tableware-wiping",
+              "start_s": 0.0,
+              "end_s": 15.0,
+              "kind": "no_target_pick_or_place",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 132,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 82.74028570700102,
+          "energy_j": 3687.67313748652
+        }
+      },
+      "totals": {
+        "0": {
+          "place_hits": 2,
+          "pick_hits": 2,
+          "false_count": 6
+        },
+        "0.5": {
+          "place_hits": 7,
+          "pick_hits": 3,
+          "false_count": 0
+        }
+      },
+      "selected": 773,
+      "tracking_ticks": 891,
+      "runtime_call_counts": {
+        "yolo": 773,
+        "contact_backbone": 773,
+        "contact_head": 7730
+      },
+      "energy_valid": true,
+      "energy_j": 19271.564893928524,
+      "replay_energy_j": 3291.333502636127,
+      "drain_energy_j": 15980.231391292393,
+      "input_duration_s": 89.06666666666666,
+      "processing_wall_s": 510.97609552599897,
+      "total_drain_s": 421.9094288593323,
+      "place_delay_n": 7,
+      "place_record_delay_median_s": 62.08093179800053,
+      "place_video_delay_median_s": 0.6999999999999997,
+      "negative_false_onsets": 0,
+      "timing_or_duplicate": 0,
+      "other_context_pids": [],
+      "monitor_errors": [],
+      "processing_profile": {
+        "total_logged_compute_ms": 508560.5023680582,
+        "npu_runtime_calls_ms": 56313.806146870775,
+        "perception_host_and_transfer_ms": 192410.20350208055,
+        "tracking_policy_record_ms": 259836.49271910687,
+        "npu_runtime_fraction": 0.1107317730823599,
+        "scope": "logged compute only, excludes image decode/frame-log IO/wait; runtime includes call/transfer overhead, not chip-only time"
+      },
+      "missed_labels": [
+        {
+          "id": "203-1",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 1.2,
+          "end_s": 1.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-6",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 17.2,
+          "end_s": 17.6,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-7",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 19.2,
+          "end_s": 19.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "egodex-087-pick",
+          "video_id": "egodex-087",
+          "kind": "pick",
+          "start_s": 1.8,
+          "end_s": 2.0,
+          "object_id": "blue-cup-087",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-pick",
+          "video_id": "egodex-181",
+          "kind": "pick",
+          "start_s": 1.6,
+          "end_s": 1.8,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-place",
+          "video_id": "egodex-181",
+          "kind": "place",
+          "start_s": 2.5,
+          "end_s": 2.7,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "b01",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 0.5,
+          "end_s": 1.1,
+          "object_id": "yellow_book",
+          "allowed_class_ids": [
+            73
+          ]
+        },
+        {
+          "id": "b03",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 8.8,
+          "end_s": 9.6,
+          "object_id": "green_book",
+          "allowed_class_ids": [
+            73
+          ]
+        }
+      ]
+    },
+    "fixed5": {
+      "clips": {
+        "library-lending-book-organization": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 3.4,
+              "emitted_s": 3.8,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:5",
+              "class_id": 73,
+              "bbox": [
+                678.9666748046875,
+                191.21226501464844,
+                856.0443115234375,
+                373.8482971191406
+              ],
+              "source": "verified-surface-flow",
+              "raw_track_id": 5,
+              "video_id": "library-lending-book-organization",
+              "method": "fixed5",
+              "db_committed_monotonic": 20362.347603061,
+              "recorded_elapsed_s": 17.51314438600093,
+              "record_delay_from_estimated_onset_s": 14.113144385999476,
+              "object_id": "yellow_book"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 1,
+              "matches": [],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 1,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "b02",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.9499999999999997,
+                  "record_delay_s": 14.663144386000932
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 75,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 50.902613861002465,
+          "energy_j": 2474.292995975715
+        },
+        "wake-203": {
+          "events": [
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 7.8,
+              "emitted_s": 8.2,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                464.625,
+                231.375,
+                639.375,
+                361.125
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed5",
+              "db_committed_monotonic": 20450.224515014,
+              "recorded_elapsed_s": 39.48166919700088,
+              "record_delay_from_estimated_onset_s": 31.68166919700161,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 10.8,
+              "emitted_s": 11.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                491.625,
+                313.125,
+                606.375,
+                421.875
+              ],
+              "source": "yolo",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed5",
+              "db_committed_monotonic": 20464.698725911,
+              "recorded_elapsed_s": 53.95588009399944,
+              "record_delay_from_estimated_onset_s": 43.15588009400017,
+              "object_id": "patterned-cup"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 1,
+              "pick_hits": 1,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 0,
+                  "video_delay_s": 0.5999999999999996,
+                  "record_delay_s": 31.881669197000882
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 1,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 43.35588009399944
+                }
+              ],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 1,
+              "pick_hits": 1,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 0,
+                  "video_delay_s": 0.5999999999999996,
+                  "record_delay_s": 31.881669197000882
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 1,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 43.35588009399944
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "id": "negative-1",
+              "video_id": "wake-203",
+              "start_s": 11.1,
+              "end_s": 12.4,
+              "scenario": "hand_only",
+              "note": "Right hand gestures/approaches near supported cup without lifting.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-2",
+              "video_id": "wake-203",
+              "start_s": 18.0,
+              "end_s": 19.0,
+              "scenario": "hand_only",
+              "note": "Hands move near cup; cup remains supported.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-3",
+              "video_id": "wake-203",
+              "start_s": 23.0,
+              "end_s": 24.1,
+              "scenario": "hand_only",
+              "note": "Hands gesture and approach cup before the next lift.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-5",
+              "video_id": "wake-203",
+              "start_s": 31.7,
+              "end_s": 34.5,
+              "scenario": "camera_only",
+              "note": "Camera moves; cup stationary and left hand stays on table, right hand out of view.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 229,
+          "ticks": 458,
+          "input_duration_s": 45.8,
+          "drain_s": 168.23986151099962,
+          "energy_j": 8102.28690989716
+        },
+        "egodex-087": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-087",
+              "start_s": 0,
+              "end_s": 1.3,
+              "kind": "camera_motion_without_target_handling",
+              "note": "Head/camera motion; target resting. Delayed valid notifications are not new false onsets.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 19,
+          "ticks": 37,
+          "input_duration_s": 3.7,
+          "drain_s": 8.977205235998554,
+          "energy_j": 482.0338902789528
+        },
+        "egodex-181": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 15,
+          "ticks": 30,
+          "input_duration_s": 3.0,
+          "drain_s": 7.090848923999147,
+          "energy_j": 384.55581307403605
+        },
+        "egodex-436": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-436",
+              "start_s": 0,
+              "end_s": 6.566667,
+              "kind": "hand_near_stationary_cup",
+              "note": "No target pick/place observed over entire clip.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 33,
+          "ticks": 66,
+          "input_duration_s": 6.566666666666666,
+          "drain_s": 13.862729917334946,
+          "energy_j": 779.2833385091974
+        },
+        "tableware-wiping": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "tableware-wiping",
+              "start_s": 0.0,
+              "end_s": 15.0,
+              "kind": "no_target_pick_or_place",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 75,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 60.69843246399978,
+          "energy_j": 2867.509633227211
+        }
+      },
+      "totals": {
+        "0": {
+          "place_hits": 1,
+          "pick_hits": 1,
+          "false_count": 1
+        },
+        "0.5": {
+          "place_hits": 2,
+          "pick_hits": 1,
+          "false_count": 0
+        }
+      },
+      "selected": 446,
+      "tracking_ticks": 891,
+      "runtime_call_counts": {
+        "yolo": 446,
+        "contact_backbone": 446,
+        "contact_head": 4460
+      },
+      "energy_valid": true,
+      "energy_j": 15089.962580962272,
+      "replay_energy_j": 3354.481901237448,
+      "drain_energy_j": 11735.480679724826,
+      "input_duration_s": 89.06666666666666,
+      "processing_wall_s": 398.8383585800002,
+      "total_drain_s": 309.77169191333354,
+      "place_delay_n": 2,
+      "place_record_delay_median_s": 29.009512240000184,
+      "place_video_delay_median_s": 0.7749999999999988,
+      "negative_false_onsets": 0,
+      "timing_or_duplicate": 0,
+      "other_context_pids": [],
+      "monitor_errors": [],
+      "processing_profile": {
+        "total_logged_compute_ms": 396441.7355680198,
+        "npu_runtime_calls_ms": 32152.559024110815,
+        "perception_host_and_transfer_ms": 109086.79978087093,
+        "tracking_policy_record_ms": 255202.37676303805,
+        "npu_runtime_fraction": 0.08110286112546346,
+        "scope": "logged compute only, excludes image decode/frame-log IO/wait; runtime includes call/transfer overhead, not chip-only time"
+      },
+      "missed_labels": [
+        {
+          "id": "203-1",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 1.2,
+          "end_s": 1.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-2",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 5.2,
+          "end_s": 5.6,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-5",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 13.2,
+          "end_s": 13.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-6",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 17.2,
+          "end_s": 17.6,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-7",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 19.2,
+          "end_s": 19.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-8",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 22.6,
+          "end_s": 22.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-9",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 24.4,
+          "end_s": 24.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-10",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 30.0,
+          "end_s": 30.4,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "egodex-087-pick",
+          "video_id": "egodex-087",
+          "kind": "pick",
+          "start_s": 1.8,
+          "end_s": 2.0,
+          "object_id": "blue-cup-087",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-087-place",
+          "video_id": "egodex-087",
+          "kind": "place",
+          "start_s": 2.6,
+          "end_s": 2.8,
+          "object_id": "blue-cup-087",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-pick",
+          "video_id": "egodex-181",
+          "kind": "pick",
+          "start_s": 1.6,
+          "end_s": 1.8,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-place",
+          "video_id": "egodex-181",
+          "kind": "place",
+          "start_s": 2.5,
+          "end_s": 2.7,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "b01",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 0.5,
+          "end_s": 1.1,
+          "object_id": "yellow_book",
+          "allowed_class_ids": [
+            73
+          ]
+        },
+        {
+          "id": "b03",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 8.8,
+          "end_s": 9.6,
+          "object_id": "green_book",
+          "allowed_class_ids": [
+            73
+          ]
+        },
+        {
+          "id": "b04",
+          "video_id": "library-lending-book-organization",
+          "kind": "place",
+          "start_s": 12.0,
+          "end_s": 13.1,
+          "object_id": "green_book",
+          "allowed_class_ids": [
+            73
+          ]
+        }
+      ]
+    },
+    "fixed10": {
+      "clips": {
+        "library-lending-book-organization": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 3.3,
+              "emitted_s": 3.7,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:5",
+              "class_id": 73,
+              "bbox": [
+                656.0017700195312,
+                169.5026092529297,
+                847.5969848632812,
+                374.54437255859375
+              ],
+              "source": "verified-surface-flow",
+              "raw_track_id": 5,
+              "video_id": "library-lending-book-organization",
+              "method": "fixed10",
+              "db_committed_monotonic": 20773.966110076,
+              "recorded_elapsed_s": 23.17226222499812,
+              "record_delay_from_estimated_onset_s": 19.87226222499885,
+              "object_id": "yellow_book"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 13.4,
+              "emitted_s": 13.9,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:19",
+              "class_id": 73,
+              "bbox": [
+                668.625,
+                281.625,
+                960.0,
+                535.875
+              ],
+              "source": "yolo",
+              "raw_track_id": 19,
+              "video_id": "library-lending-book-organization",
+              "method": "fixed10",
+              "db_committed_monotonic": 20835.783979724,
+              "recorded_elapsed_s": 84.99013187300079,
+              "record_delay_from_estimated_onset_s": 71.59013187299934,
+              "object_id": "green_book"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 2,
+              "matches": [],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 1,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 2,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "b02",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.8500000000000001,
+                  "record_delay_s": 20.32226222499812
+                },
+                {
+                  "label_id": "b04",
+                  "kind": "place",
+                  "event_index": 1,
+                  "video_delay_s": 1.3499999999999996,
+                  "record_delay_s": 72.4401318730008
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 150,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 75.75195693299975,
+          "energy_j": 3448.117198200664
+        },
+        "wake-203": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 5.8,
+              "emitted_s": 6.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                473.25,
+                281.25,
+                590.25,
+                389.25
+              ],
+              "source": "yolo",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 20882.338587381,
+              "recorded_elapsed_s": 40.78667751000103,
+              "record_delay_from_estimated_onset_s": 34.986677510001755,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 7.4,
+              "emitted_s": 7.6,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                507.75,
+                271.875,
+                582.75,
+                353.625
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 20891.900815341,
+              "recorded_elapsed_s": 50.34890547000032,
+              "record_delay_from_estimated_onset_s": 42.94890546999886,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 10.8,
+              "emitted_s": 11.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                491.625,
+                313.125,
+                606.375,
+                421.875
+              ],
+              "source": "yolo",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 20915.839229564,
+              "recorded_elapsed_s": 74.28731969300134,
+              "record_delay_from_estimated_onset_s": 63.487319693002064,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 13.1,
+              "emitted_s": 13.3,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                501.0,
+                337.5,
+                592.5,
+                456.0
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 1,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 20929.821786989,
+              "recorded_elapsed_s": 88.2698771180003,
+              "record_delay_from_estimated_onset_s": 75.16987711800175,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 22.8,
+              "emitted_s": 23.2,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                477.375,
+                324.0,
+                595.125,
+                433.5
+              ],
+              "source": "yolo",
+              "raw_track_id": 7,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 20996.431763674,
+              "recorded_elapsed_s": 154.87985380300233,
+              "record_delay_from_estimated_onset_s": 132.07985380300306,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "pick",
+              "estimated_onset_s": 24.7,
+              "emitted_s": 24.9,
+              "evidence": "three_fresh_joint_observations_with_bounded_gaps",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                520.5,
+                295.5,
+                640.5,
+                432.0
+              ],
+              "source": "yolo+contact",
+              "raw_track_id": 7,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 21007.713356193,
+              "recorded_elapsed_s": 166.1614463219994,
+              "record_delay_from_estimated_onset_s": 141.46144632199866,
+              "object_id": "patterned-cup"
+            },
+            {
+              "event_type": "place",
+              "estimated_onset_s": 30.5,
+              "emitted_s": 30.9,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:1",
+              "class_id": 41,
+              "bbox": [
+                489.75,
+                340.125,
+                614.25,
+                450.375
+              ],
+              "source": "yolo",
+              "raw_track_id": 10,
+              "video_id": "wake-203",
+              "method": "fixed10",
+              "db_committed_monotonic": 21047.959702855,
+              "recorded_elapsed_s": 206.4077929840023,
+              "record_delay_from_estimated_onset_s": 175.9077929840023,
+              "object_id": "patterned-cup"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 2,
+              "pick_hits": 2,
+              "false_count": 3,
+              "matches": [
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 1,
+                  "video_delay_s": 0.0,
+                  "record_delay_s": 42.74890547000032
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 2,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 63.687319693001335
+                },
+                {
+                  "label_id": "203-8",
+                  "kind": "place",
+                  "event_index": 4,
+                  "video_delay_s": 0.49999999999999645,
+                  "record_delay_s": 132.17985380300235
+                },
+                {
+                  "label_id": "203-9",
+                  "kind": "pick",
+                  "event_index": 5,
+                  "video_delay_s": 0.29999999999999716,
+                  "record_delay_s": 141.5614463219994
+                }
+              ],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 3,
+                  "category": "timing_or_duplicate"
+                },
+                {
+                  "event_index": 6,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 4,
+              "pick_hits": 3,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "203-2",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.7999999999999998,
+                  "record_delay_s": 35.38667751000103
+                },
+                {
+                  "label_id": "203-3",
+                  "kind": "pick",
+                  "event_index": 1,
+                  "video_delay_s": 0.0,
+                  "record_delay_s": 42.74890547000032
+                },
+                {
+                  "label_id": "203-4",
+                  "kind": "place",
+                  "event_index": 2,
+                  "video_delay_s": 0.5999999999999979,
+                  "record_delay_s": 63.687319693001335
+                },
+                {
+                  "label_id": "203-5",
+                  "kind": "pick",
+                  "event_index": 3,
+                  "video_delay_s": -0.1999999999999993,
+                  "record_delay_s": 74.7698771180003
+                },
+                {
+                  "label_id": "203-8",
+                  "kind": "place",
+                  "event_index": 4,
+                  "video_delay_s": 0.49999999999999645,
+                  "record_delay_s": 132.17985380300235
+                },
+                {
+                  "label_id": "203-9",
+                  "kind": "pick",
+                  "event_index": 5,
+                  "video_delay_s": 0.29999999999999716,
+                  "record_delay_s": 141.5614463219994
+                },
+                {
+                  "label_id": "203-10",
+                  "kind": "place",
+                  "event_index": 6,
+                  "video_delay_s": 0.6999999999999993,
+                  "record_delay_s": 176.2077929840023
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "id": "negative-1",
+              "video_id": "wake-203",
+              "start_s": 11.1,
+              "end_s": 12.4,
+              "scenario": "hand_only",
+              "note": "Right hand gestures/approaches near supported cup without lifting.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-2",
+              "video_id": "wake-203",
+              "start_s": 18.0,
+              "end_s": 19.0,
+              "scenario": "hand_only",
+              "note": "Hands move near cup; cup remains supported.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-3",
+              "video_id": "wake-203",
+              "start_s": 23.0,
+              "end_s": 24.1,
+              "scenario": "hand_only",
+              "note": "Hands gesture and approach cup before the next lift.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            },
+            {
+              "id": "negative-5",
+              "video_id": "wake-203",
+              "start_s": 31.7,
+              "end_s": 34.5,
+              "scenario": "camera_only",
+              "note": "Camera moves; cup stationary and left hand stays on table, right hand out of view.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 458,
+          "ticks": 458,
+          "input_duration_s": 45.8,
+          "drain_s": 243.74215851100234,
+          "energy_j": 11039.311429836689
+        },
+        "egodex-087": {
+          "events": [
+            {
+              "event_type": "place",
+              "estimated_onset_s": 2.9,
+              "emitted_s": 3.4,
+              "evidence": "previously_held_then_visual_stability_and_fresh_release_samples",
+              "status": "candidate",
+              "track_id": "auto:3",
+              "class_id": 41,
+              "bbox": [
+                560.625,
+                245.25,
+                627.375,
+                327.75
+              ],
+              "source": "yolo",
+              "raw_track_id": 3,
+              "video_id": "egodex-087",
+              "method": "fixed10",
+              "db_committed_monotonic": 21148.788630045,
+              "recorded_elapsed_s": 17.68621781100228,
+              "record_delay_from_estimated_onset_s": 14.786217811000824,
+              "object_id": "blue-cup-087"
+            }
+          ],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 1,
+              "matches": [],
+              "false_events": [
+                {
+                  "event_index": 0,
+                  "category": "timing_or_duplicate"
+                }
+              ]
+            },
+            "0.5": {
+              "place_hits": 1,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [
+                {
+                  "label_id": "egodex-087-place",
+                  "kind": "place",
+                  "event_index": 0,
+                  "video_delay_s": 0.6999999999999997,
+                  "record_delay_s": 14.98621781100228
+                }
+              ],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-087",
+              "start_s": 0,
+              "end_s": 1.3,
+              "kind": "camera_motion_without_target_handling",
+              "note": "Head/camera motion; target resting. Delayed valid notifications are not new false onsets.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 37,
+          "ticks": 37,
+          "input_duration_s": 3.7,
+          "drain_s": 14.997179384001356,
+          "energy_j": 715.7015971152123
+        },
+        "egodex-181": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [],
+          "selected": 30,
+          "ticks": 30,
+          "input_duration_s": 3.0,
+          "drain_s": 11.822548637999716,
+          "energy_j": 568.0741557566862
+        },
+        "egodex-436": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "egodex-436",
+              "start_s": 0,
+              "end_s": 6.566667,
+              "kind": "hand_near_stationary_cup",
+              "note": "No target pick/place observed over entire clip.",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 66,
+          "ticks": 66,
+          "input_duration_s": 6.566666666666666,
+          "drain_s": 24.178554227335553,
+          "energy_j": 1185.3496216916005
+        },
+        "tableware-wiping": {
+          "events": [],
+          "scoring": {
+            "0": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            },
+            "0.5": {
+              "place_hits": 0,
+              "pick_hits": 0,
+              "false_count": 0,
+              "matches": [],
+              "false_events": []
+            }
+          },
+          "negative_windows": [
+            {
+              "video_id": "tableware-wiping",
+              "start_s": 0.0,
+              "end_s": 15.0,
+              "kind": "no_target_pick_or_place",
+              "onset_indices": [],
+              "false_onset_indices": []
+            }
+          ],
+          "selected": 150,
+          "ticks": 150,
+          "input_duration_s": 15.0,
+          "drain_s": 89.8561016929998,
+          "energy_j": 3990.618420271454
+        }
+      },
+      "totals": {
+        "0": {
+          "place_hits": 2,
+          "pick_hits": 2,
+          "false_count": 6
+        },
+        "0.5": {
+          "place_hits": 7,
+          "pick_hits": 3,
+          "false_count": 0
+        }
+      },
+      "selected": 891,
+      "tracking_ticks": 891,
+      "runtime_call_counts": {
+        "yolo": 891,
+        "contact_backbone": 891,
+        "contact_head": 8910
+      },
+      "energy_valid": true,
+      "energy_j": 20947.172422872303,
+      "replay_energy_j": 3383.808799662658,
+      "drain_energy_j": 17563.36362320965,
+      "input_duration_s": 89.06666666666666,
+      "processing_wall_s": 549.4151660530042,
+      "total_drain_s": 460.34849938633755,
+      "place_delay_n": 7,
+      "place_record_delay_median_s": 63.687319693001335,
+      "place_video_delay_median_s": 0.6999999999999997,
+      "negative_false_onsets": 0,
+      "timing_or_duplicate": 0,
+      "other_context_pids": [],
+      "monitor_errors": [],
+      "processing_profile": {
+        "total_logged_compute_ms": 546998.5353619813,
+        "npu_runtime_calls_ms": 64808.872397032246,
+        "perception_host_and_transfer_ms": 221610.14846202306,
+        "tracking_policy_record_ms": 260579.51450292603,
+        "npu_runtime_fraction": 0.11848088835218615,
+        "scope": "logged compute only, excludes image decode/frame-log IO/wait; runtime includes call/transfer overhead, not chip-only time"
+      },
+      "missed_labels": [
+        {
+          "id": "203-1",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 1.2,
+          "end_s": 1.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-6",
+          "video_id": "wake-203",
+          "kind": "place",
+          "start_s": 17.2,
+          "end_s": 17.6,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "203-7",
+          "video_id": "wake-203",
+          "kind": "pick",
+          "start_s": 19.2,
+          "end_s": 19.8,
+          "object_id": "patterned-cup",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional assistant visual interval; not independently verified"
+        },
+        {
+          "id": "egodex-087-pick",
+          "video_id": "egodex-087",
+          "kind": "pick",
+          "start_s": 1.8,
+          "end_s": 2.0,
+          "object_id": "blue-cup-087",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-pick",
+          "video_id": "egodex-181",
+          "kind": "pick",
+          "start_s": 1.6,
+          "end_s": 1.8,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "egodex-181-place",
+          "video_id": "egodex-181",
+          "kind": "place",
+          "start_s": 2.5,
+          "end_s": 2.7,
+          "object_id": "small-cup-181",
+          "allowed_class_ids": [
+            41
+          ],
+          "primary_cup": true,
+          "annotation_confidence": "provisional_single_visual_annotator"
+        },
+        {
+          "id": "b01",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 0.5,
+          "end_s": 1.1,
+          "object_id": "yellow_book",
+          "allowed_class_ids": [
+            73
+          ]
+        },
+        {
+          "id": "b03",
+          "video_id": "library-lending-book-organization",
+          "kind": "pick",
+          "start_s": 8.8,
+          "end_s": 9.6,
+          "object_id": "green_book",
+          "allowed_class_ids": [
+            73
+          ]
+        }
+      ]
+    }
+  },
+  "timing_scope": "PTS arrival to server SQLite commit, excludes network/UI",
+  "energy_scope": "NPU card, startup excluded, input plus drain included",
+  "baseline_raw_trace_reproduced": {
+    "library-lending-book-organization": false,
+    "wake-203": false,
+    "egodex-087": true,
+    "egodex-181": true,
+    "egodex-436": true,
+    "tableware-wiping": true
+  },
+  "baseline_reproduced": {
+    "library-lending-book-organization": true,
+    "wake-203": false,
+    "egodex-087": true,
+    "egodex-181": true,
+    "egodex-436": true,
+    "tableware-wiping": true
+  },
+  "baseline_comparison_definition": "event kind and video timestamps; raw tracker IDs are separately compared and are not physical identity",
+  "adaptive_minus_fixed10": {
+    "selected_fraction": 0.867564534231201,
+    "energy_fraction": 0.9200079373426947,
+    "same_events": {
+      "library-lending-book-organization": true,
+      "wake-203": true,
+      "egodex-087": true,
+      "egodex-181": true,
+      "egodex-436": true,
+      "tableware-wiping": true
+    },
+    "comparison_definition": "visually reviewed physical object, event kind and video timestamps; raw tracker IDs may differ between runs"
+  }
+}
