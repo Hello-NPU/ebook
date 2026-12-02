@@ -1,0 +1,108 @@
+{
+  "as_of": "2026-12-02",
+  "presentation": "WAVE 시각 기억 서비스 실험",
+  "talk_minutes_assumed": 10,
+  "audience": "전공 학생과 개발자, 발표자는 비전공 디자이너",
+  "experiment_A": {
+    "question": "NPU 호출 빈도 비교",
+    "source": "scheduled-evaluation.json",
+    "development_clips": 6,
+    "repeats": 1,
+    "rows": [
+      {
+        "condition": "fixed10",
+        "place_hits": 7,
+        "place_n": 9,
+        "strict_place_hits": 2,
+        "pick_hits": 3,
+        "pick_n": 9,
+        "unmatched_events_tolerance_0_5": 0,
+        "control_false_onsets": 0,
+        "selected_images": 891,
+        "energy_kj": 20.947172422872303,
+        "processing_wall_s": 549.4151660530042,
+        "place_record_latency_median_s": 63.687319693001335,
+        "latency_sample_n": 7,
+        "input_duration_s": 89.06666666666666
+      },
+      {
+        "condition": "fixed5",
+        "place_hits": 2,
+        "place_n": 9,
+        "strict_place_hits": 1,
+        "pick_hits": 1,
+        "pick_n": 9,
+        "unmatched_events_tolerance_0_5": 0,
+        "control_false_onsets": 0,
+        "selected_images": 446,
+        "energy_kj": 15.089962580962272,
+        "processing_wall_s": 398.8383585800002,
+        "place_record_latency_median_s": 29.009512240000184,
+        "latency_sample_n": 2,
+        "input_duration_s": 89.06666666666666
+      },
+      {
+        "condition": "adaptive",
+        "place_hits": 7,
+        "place_n": 9,
+        "strict_place_hits": 2,
+        "pick_hits": 3,
+        "pick_n": 9,
+        "unmatched_events_tolerance_0_5": 0,
+        "control_false_onsets": 0,
+        "selected_images": 773,
+        "energy_kj": 19.271564893928524,
+        "processing_wall_s": 510.97609552599897,
+        "place_record_latency_median_s": 62.08093179800053,
+        "latency_sample_n": 7,
+        "input_duration_s": 89.06666666666666
+      }
+    ]
+  },
+  "experiment_B": {
+    "question": "적응형에서 CPU 중복 계산 개선",
+    "source": "latency-evaluation.json",
+    "development_clips": 6,
+    "repeats": 1,
+    "rows": [
+      {
+        "condition": "baseline",
+        "place_hits": 7,
+        "place_n": 9,
+        "strict_place_hits": 2,
+        "pick_hits": 3,
+        "pick_n": 9,
+        "unmatched_events_tolerance_0_5": 0,
+        "control_false_onsets": 0,
+        "selected_images": 773,
+        "energy_kj": 19.46975294735313,
+        "processing_wall_s": 514.6690579380011,
+        "place_record_latency_median_s": 63.302194024998606,
+        "latency_sample_n": 7,
+        "input_duration_s": 89.06666666666666
+      },
+      {
+        "condition": "optimized",
+        "place_hits": 7,
+        "place_n": 9,
+        "strict_place_hits": 2,
+        "pick_hits": 3,
+        "pick_n": 9,
+        "unmatched_events_tolerance_0_5": 0,
+        "control_false_onsets": 0,
+        "selected_images": 773,
+        "energy_kj": 15.869383168974768,
+        "processing_wall_s": 417.82130030199914,
+        "place_record_latency_median_s": 48.7758228939987,
+        "latency_sample_n": 7,
+        "input_duration_s": 89.06666666666666
+      }
+    ]
+  },
+  "claims": {
+    "adaptive_vs_fixed10_card_energy_reduction_pct": 7.99920626573053,
+    "cpu_improvement_wall_reduction_pct": 18.817482058085677,
+    "cpu_improvement_card_energy_reduction_pct": 18.49211845735219,
+    "cpu_improvement_latency_medians_difference_s": 14.526371130999905
+  }
+}

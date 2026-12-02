@@ -1,0 +1,129 @@
+{
+  "scope": "paired adaptive latency pilot, one repeat per implementation; actual NPU; development data; FIFO replay",
+  "started_utc": "2026-12-02T06:42:03.231569+00:00",
+  "completed_utc": "2026-12-02T06:57:52.242493+00:00",
+  "read_ground_truth": false,
+  "manual_inputs": false,
+  "freeze_sha256": "0c50643a74443f117566d12b9946d6818f072fd42b551d66f027c55a04b3af66",
+  "config": {
+    "input_fps": 30,
+    "tracking_fps": 10,
+    "idle_fps": 1,
+    "active_fps": 10,
+    "difference_threshold": 0.08,
+    "burst_s": 2.0,
+    "difference_shape": [
+      64,
+      36
+    ],
+    "seed": 42,
+    "event_policy": "fresh_samples_v1",
+    "max_fresh_gap_s": 0.25,
+    "min_fresh_positive_samples": 3,
+    "burst_target_classes": [
+      41,
+      73
+    ],
+    "hand_near_diagonals": 0.2
+  },
+  "queue_policy": "all decoded frames read; all 10 Hz ticks processed in order; no drops; virtual arrival is clip_start+PTS",
+  "timing_scope": "video presentation arrival to server SQLite commit; excludes network/UI; startup/warmup excluded",
+  "energy_scope": "NPU card only, measured replay and post-input drain intervals; idle not subtracted",
+  "implementations": {
+    "baseline": "frozen scheduled pipeline",
+    "optimized": "two-frame SIFT cache and batched patch arithmetic; identical thresholds"
+  },
+  "compiled_sha256": {
+    "yolo": "1269a87668b9509aa7e3b66d3f514b0191696f8eef3883756d4344ea90ebaacf",
+    "contact_backbone": "d825daae33e54148156b28fce5d3af6a63491a13231300e089b3e8ce282dc3ac",
+    "contact_head": "44a2642aa7382b09e85889e9805083431fc3f0d071278d1631eb527caba86127"
+  },
+  "warmup_calls": {
+    "yolo": 3,
+    "contact_backbone": 3,
+    "contact_head": 30
+  },
+  "order": [
+    "optimized",
+    "baseline"
+  ],
+  "audit": {
+    "run_complete": true,
+    "candidate_accepted_on_development": true,
+    "previous_freeze_unchanged": {
+      "scripts/replay_background_rescue.py": true,
+      "scripts/background_rescue_motion.py": true,
+      "scripts/automatic_cup_motion.py": true,
+      "scripts/event_rules_v2.py": true,
+      "scripts/event_rules_v3.py": true,
+      "scripts/event_rules_v4.py": true,
+      "scripts/release_contact.py": true,
+      "scripts/hand_exit_contact.py": true,
+      "scripts/local_motion.py": true,
+      "scripts/fusion_rules.py": true,
+      "scripts/contact_model.py": true,
+      "scripts/run_unseen_validation.py": true,
+      "scripts/replay_unseen_v3_policies.py": true,
+      "scripts/replay_frozen_rescue.py": true,
+      "scripts/stationary_contact_guard.py": true,
+      "scripts/replay_stationary_guard.py": true,
+      "scripts/scheduled_pipeline.py": true,
+      "scripts/scheduled_event_memory.py": true,
+      "scripts/run_scheduled_npu.py": true,
+      "scripts/power_probe.py": true,
+      "scripts/energy_windows.py": true
+    },
+    "candidate_freeze_unchanged": {
+      "scripts/replay_background_rescue.py": true,
+      "scripts/background_rescue_motion.py": true,
+      "scripts/automatic_cup_motion.py": true,
+      "scripts/event_rules_v2.py": true,
+      "scripts/event_rules_v3.py": true,
+      "scripts/event_rules_v4.py": true,
+      "scripts/release_contact.py": true,
+      "scripts/hand_exit_contact.py": true,
+      "scripts/local_motion.py": true,
+      "scripts/fusion_rules.py": true,
+      "scripts/contact_model.py": true,
+      "scripts/run_unseen_validation.py": true,
+      "scripts/replay_unseen_v3_policies.py": true,
+      "scripts/replay_frozen_rescue.py": true,
+      "scripts/stationary_contact_guard.py": true,
+      "scripts/replay_stationary_guard.py": true,
+      "scripts/scheduled_pipeline.py": true,
+      "scripts/scheduled_event_memory.py": true,
+      "scripts/run_scheduled_npu.py": true,
+      "scripts/power_probe.py": true,
+      "scripts/energy_windows.py": true,
+      "scripts/cached_local_motion.py": true,
+      "scripts/optimized_pipeline.py": true,
+      "scripts/run_latency_npu.py": true
+    },
+    "read_ground_truth": false,
+    "manual_inputs": false,
+    "same_physical_events": {
+      "library-lending-book-organization": true,
+      "wake-203": true,
+      "egodex-087": true,
+      "egodex-181": true,
+      "egodex-436": true,
+      "tableware-wiping": true
+    },
+    "runtime_calls": {
+      "optimized": {
+        "yolo": 773,
+        "contact_backbone": 773,
+        "contact_head": 7730
+      },
+      "baseline": {
+        "yolo": 773,
+        "contact_backbone": 773,
+        "contact_head": 7730
+      }
+    }
+  },
+  "original_evaluation_sha256": {
+    "scheduled-evaluation.json": "d96ec286968fd9f8c98968559e260c3fcbb0fd257c19e5b36657231132056092",
+    "latency-evaluation.json": "1ef42ee20568d07de0218c3836d302478983e96a00d20510915fca90705dee98"
+  }
+}
